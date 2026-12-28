@@ -62,8 +62,8 @@ how it finds layers with another definition, for all 19,683 programs that three 
 
 ## What is not asked
 
-- What the documentation of RDFox leaves open. Which value has a count without a key if nothing matches? What does a rule do if a calculation has
-  no value? In which order are the columns of the relation for named graphs?
+- What the documentation of RDFox leaves open. Which value has a count without a key if nothing matches? What does a rule do if BIND has
+  no value? The documentation says it for queries only. In which order are the columns of the relation for named graphs?
 - What two versions of XML Schema write differently. Is the text of a whole decimal `3` or `3.0`?
 - Whether a text and a number are equal in SPARQL RL. SPARQL lets a product decide more there.
 - Programs without an end, such as counting up forever. No time is long enough to be sure of the answer.

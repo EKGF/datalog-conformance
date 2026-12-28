@@ -275,7 +275,7 @@ title = "Dividing by zero has no value"
 level = "nonrecursive"
 needs = ["built-ins"]
 follows = ["sparql:x17-3-operator-mapping", "sparql:x17-2-2-evaluation-errors", "sparql-rl:x6-5-evaluation-of-a-rule"]
-why = "The first cake is for two: 1 / 2 is 0.5. The second is for nobody. Dividing a whole number by 0 is an error, so there is no fact for it. The documentation of RDFox does not say what an error in BIND does, so it isn't asked."
+why = "The first cake is for two: 1 / 2 is 0.5. The second is for nobody. Dividing a whole number by 0 is an error, so there is no fact for it. The documentation of RDFox says what an error in BIND does in a query, but not in a rule, so it isn't asked."
 data = '''
 ex:cake1 ex:guests 2 .
 ex:cake2 ex:guests 0 .
@@ -339,7 +339,7 @@ title = "A calculation without a value gives no fact"
 level = "nonrecursive"
 needs = ["built-ins"]
 follows = ["sparql:x17-2-2-evaluation-errors", "sparql-rl:x6-5-evaluation-of-a-rule"]
-why = "The length of an IRI has no value, so B gets nothing, not even the part of the conclusion that doesn't use it. The rule still works for A. The documentation of RDFox does not say what an error in BIND does, so it isn't asked."
+why = "The length of an IRI has no value, so B gets nothing, not even the part of the conclusion that doesn't use it. The rule still works for A. The documentation of RDFox says what an error in BIND does in a query, but not in a rule, so it isn't asked."
 data = '''
 ex:a ex:name "Ann" .
 ex:b ex:name ex:nobody .

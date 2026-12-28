@@ -185,8 +185,8 @@ class Layers(unittest.TestCase):
 
 class Texts(unittest.TestCase):
     def test_what_is_refused(self):
-        wrong = {CLASSIC: ['p(a)', 'P(a).', 'p(a) :- .', 'p() .', 'p[a].', 'triple(a, b).', 'p(X) :- q(X), X.', 'not p(a).', '"a"(b).', 'p(M) :- q(N), M = N / 2.',
-                           'p(X) :- q(X), STR(X) = "a".'],
+        wrong = {CLASSIC: ['p(a)', 'P(a).', 'p(a) :- .', 'p() .', 'p[a].', 'triple(a, b).', 'p(X) :- q(X), X.', 'not p(a).', '"a"(b).',
+                           'p(M) :- q(N), M = N / 2.', 'p(X) :- q(X), STR(X) = "a".'],
                  RDFOX: ['<p>[?x] :- <q>[?x]', '<p>(?x) :- <q>[?x] .', '[<a>, <b>] .', '<p>[<a>, <b>, <c>] .', '<p>[?x] :- NOT NOT <q>[?x] .',
                          '<p>[?x] :- AGGREGATE(<q>[?x] ON ?y BIND COUNT(?x) AS ?n) .', '<p>[?x] :- FILTER ?x > 1 .'],
                  SPARQL_RL: ['RULE { ?x <p> } WHERE { }', 'RULE { ?x <p> ?y }', 'RULE { ?x x:p ?y } WHERE { ?x <p> ?y }', '?x <p> ?y .']}
