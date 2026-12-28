@@ -1,0 +1,32 @@
+[package]
+name = "datalog-conformance"
+description = "Conformance suite for Datalog: which facts follow, asked in several ways of writing rules over RDF"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.99.1"
+license = "MIT"
+repository = "https://github.com/EKGF/datalog-conformance"
+homepage = "https://ekgf.org/datalog-conformance/"
+readme = "README.md"
+keywords = ["datalog", "rdf", "conformance", "rules", "reasoning"]
+categories = ["development-tools::testing"]
+include = ["/src/**", "/suites/**", "/tests/**", "/docs/**", "/build.rs", "/Cargo.toml", "/Cargo.lock", "/LICENSE", "/README.md"]
+# The release gate. It is closed: nothing can be released or published.
+# `publish = ["crates-io"]` opens it. See CONTRIBUTING.md.
+publish = false
+
+[dependencies]
+# From the folder next to this one until it is published. The release gate refuses the path.
+conformance-core = { version = ">=0.0.0, <0.1.0", path = "../conformance-core", features = ["drafts"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }
+
+[lints.rust]
+warnings = "deny"
+missing_docs = "deny"
+unsafe_code = "forbid"
+
+[lints.clippy]
+all = { level = "deny", priority = -1 }
+pedantic = { level = "warn", priority = -1 }
