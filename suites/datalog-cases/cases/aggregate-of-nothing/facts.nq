@@ -1,0 +1,2 @@
+<http://example.org/desk> <http://example.org/minutes> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/desk> <http://example.org/waiting> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .

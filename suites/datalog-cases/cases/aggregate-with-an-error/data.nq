@@ -1,0 +1,4 @@
+<http://example.org/anna> <http://example.org/lent> "5"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/anna> <http://example.org/lent> "some" .
+<http://example.org/ben> <http://example.org/lent> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/ben> <http://example.org/lent> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .

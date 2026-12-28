@@ -1,0 +1,3 @@
+<http://example.org/team> <http://example.org/lost> <http://example.org/match3> .
+<http://example.org/team> <http://example.org/won> <http://example.org/match1> .
+<http://example.org/team> <http://example.org/won> <http://example.org/match2> .

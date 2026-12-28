@@ -1,0 +1,3 @@
+<http://example.org/Open>[?x] :- <http://example.org/Gate>[?x], NOT <http://example.org/Guarded>[?x] .
+<http://example.org/Watched>[?x] :- <http://example.org/Open>[?x] .
+<http://example.org/Guarded>[?x] :- <http://example.org/Watched>[?x] .

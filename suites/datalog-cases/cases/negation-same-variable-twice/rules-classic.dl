@@ -1,0 +1,3 @@
+% Is `?x link ?x` a pattern for `a link b`?.
+% https://ekgf.org/datalog-conformance/classic/#layers
+link(a, b) :- <http://example.org/Place>(X), not link(X, X).

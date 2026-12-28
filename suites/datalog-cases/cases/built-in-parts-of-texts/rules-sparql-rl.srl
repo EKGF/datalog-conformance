@@ -1,0 +1,9 @@
+# Parts of a text are counted in characters, from 1.
+# https://www.w3.org/TR/2026/WD-sparql12-query-20261222/#func-substr
+# https://www.w3.org/TR/2026/WD-sparql12-query-20261222/#func-strlen
+# https://www.w3.org/TR/2026/WD-sparql12-query-20261222/#func-contains
+# https://www.w3.org/TR/2026/WD-sparql12-query-20261222/#func-strstarts
+PREFIX ex: <http://example.org/>
+RULE { ?x ex:size ?n ; ex:part ?p } WHERE { ?x ex:word ?w SET(?n := STRLEN(?w)) SET(?p := SUBSTR(?w, 2, 3)) }
+RULE { ?x a ex:Contains } WHERE { ?x ex:word ?w FILTER(CONTAINS(?w, "fé")) }
+RULE { ?x a ex:Starts } WHERE { ?x ex:word ?w FILTER(STRSTARTS(?w, "ca")) }

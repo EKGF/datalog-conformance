@@ -1,0 +1,1 @@
+<http://example.org/Big>[?x] :- <http://example.org/name>[?x, ?n], <http://example.org/guests>[?x, ?g], FILTER(STRLEN(?n) > 5 || ?g > 5) .

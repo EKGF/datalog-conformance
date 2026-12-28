@@ -84,10 +84,11 @@ Some products accept more programs than this. The suite has no question about a 
 | Text | Meaning |
 | --- | --- |
 | `X = expression` | Gives `X` the value. If `X` has a value already, it compares |
-| `=`, `!=`, `<`, `<=`, `>`, `>=` | Compares two values. Numbers are compared by value: here `1` and `1.0` are equal |
+| `=`, `!=` | Compares any two terms. Numbers are compared by value: here `1` and `1.0` are equal. A text, a number and an IRI are never equal |
+| `<`, `<=`, `>`, `>=` | Compares two numbers |
 | `+`, `-`, `*`, `( )` | Calculates with whole numbers, `*` before `+` and `-` |
 
-If a calculation has no value, such as `"a" + 1`, the rule gives nothing for that solution.
+If a calculation or a comparison has no value, such as `"a" + 1` or `"a" < 5`, the rule gives nothing for that solution.
 
 ## Safe
 

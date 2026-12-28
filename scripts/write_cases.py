@@ -25,7 +25,7 @@ from small_datalog.notations import CLASSIC, RDFOX, SPARQL_RL
 SOURCE = suite_files.ROOT / 'sources/datalog-cases'
 BASE = 'http://example.org/'
 PREFIXES = {'ex': BASE, 'rdf': 'http://www.w3.org/1999/02/22-rdf-syntax-ns#', 'owl': 'http://www.w3.org/2002/07/owl#',
-            'conf': 'urn:conformance:'}
+            'xsd': 'http://www.w3.org/2001/XMLSchema#', 'conf': 'urn:conformance:'}
 SHORT = re.compile(r'(?<![\w<?:"])(' + '|'.join(PREFIXES) + r'):([A-Za-z0-9_][A-Za-z0-9_-]*)')
 DATA, FACTS = 'data', 'facts'
 # The short names in `follows`: whose answer it is, and the page.
@@ -36,6 +36,8 @@ PAGES = {
     'rdfox-tables': (['rdfox'], 'https://docs.oxfordsemantic.tech/7.7/tuple-tables.html'),
     'classic': (['classic'], OWN + 'classic/'),
     'sparql-rl': (['sparql-rl'], 'https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/'),
+    'sparql': (['sparql-rl'], 'https://www.w3.org/TR/2026/WD-sparql12-query-20261222/'),
+    'rdfox-queries': (['rdfox'], 'https://docs.oxfordsemantic.tech/7.7/querying.html'),
     'features': (['classic', 'sparql-rl'], OWN + 'features/'),
 }
 # From small to large. Rules of one level are in all that come after it.

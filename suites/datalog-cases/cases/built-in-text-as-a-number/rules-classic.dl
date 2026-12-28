@@ -1,0 +1,5 @@
+% A text can't be added to a number.
+% https://ekgf.org/datalog-conformance/classic/#calculations
+next(X, M) :- number(X, N), M = N + 1.
+<http://example.org/Small>(X) :- number(X, N), N + 1 < 5.
+<http://example.org/Large>(X) :- number(X, N), N + 1 >= 5.

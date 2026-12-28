@@ -4,8 +4,7 @@ from __future__ import annotations
 from .facts import text_of
 from .program import QUAD, TRIPLE, Atom, Bind, Call, Filter, Fresh, Group, Item, Not, Program, Result, Rule, Skolem
 from .terms import TYPE, Iri, Term, Variable
-
-FUNCTIONS = {'CONCAT', 'STRLEN', 'UCASE', 'STR'}
+from .tokens import FUNCTIONS
 
 
 class Writer:

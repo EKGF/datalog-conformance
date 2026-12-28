@@ -1,0 +1,4 @@
+# Is `?x link ?x` a pattern for `a link b`?.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x4-3-rule-dependency
+PREFIX ex: <http://example.org/>
+RULE { ex:a ex:link ex:b } WHERE { ?x a ex:Place NOT { ?x ex:link ?x } }

@@ -11,7 +11,7 @@ Your product depends on this crate, as a development dependency. This crate depe
 
 ## The suite
 
-`DatalogSuite::datalog_cases()` has 40 cases with 124 checks. The data and the expected facts are there once for each case, and the rules in up to three
+`DatalogSuite::datalog_cases()` has 66 cases with 180 checks. The data and the expected facts are there once for each case, and the rules in up to three
 notations:
 
 | Notation | What it is |

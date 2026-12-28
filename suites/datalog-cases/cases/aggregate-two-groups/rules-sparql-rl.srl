@@ -1,0 +1,5 @@
+# Two groups in one rule, each with its own local variables.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x4-2-well-formedness-conditions
+PREFIX ex: <http://example.org/>
+RULE { ?t ex:wins ?w ; ex:losses ?l }
+WHERE { GROUP BY ?t { ?t ex:won ?m } [ ?w := COUNT(?m) ] GROUP BY ?t { ?t ex:lost ?k } [ ?l := COUNT(?k) ] }

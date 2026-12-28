@@ -73,7 +73,7 @@ async fn the_suite_is_whole() {
     let suite = DatalogSuite::datalog_cases().unwrap();
     suite.suite().verify().await.unwrap();
     let index = suite.suite().index();
-    assert_eq!(index.cases.len(), 40);
+    assert_eq!(index.cases.len(), 66);
     let path = Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("suites/datalog-cases/index.json");
     let text = std::fs::read_to_string(path).unwrap();
@@ -105,22 +105,22 @@ fn five_profiles_are_not_in_the_list_yet() {
 #[tokio::test(flavor = "multi_thread")]
 async fn each_notation_has_its_checks() {
     has(Notation::Rdfox, &[
-        ("derive", 29),
-        ("derive-fails", 5),
+        ("derive", 46),
+        ("derive-fails", 9),
         ("read", 1),
         ("refuse", 1),
     ])
     .await;
     has(Notation::Classic, &[
-        ("derive", 20),
-        ("derive-fails", 3),
+        ("derive", 25),
+        ("derive-fails", 6),
         ("read", 1),
         ("refuse", 1),
     ])
     .await;
     has(Notation::SparqlRl, &[
-        ("derive", 22),
-        ("derive-fails", 6),
+        ("derive", 44),
+        ("derive-fails", 8),
         ("read", 1),
         ("refuse", 1),
     ])
@@ -143,15 +143,15 @@ async fn each_level_has_its_checks() {
     ])
     .await;
     has(Level::Stratified, &[
-        ("derive", 39),
-        ("derive-fails", 9),
+        ("derive", 43),
+        ("derive-fails", 18),
         ("member", 6),
-        ("not-member", 3),
+        ("not-member", 6),
     ])
     .await;
     has(Level::StratifiedAggregates, &[
-        ("derive", 45),
-        ("derive-fails", 13),
+        ("derive", 59),
+        ("derive-fails", 22),
         ("not-member", 5),
     ])
     .await;
@@ -160,7 +160,7 @@ async fn each_level_has_its_checks() {
 #[tokio::test(flavor = "multi_thread")]
 async fn each_feature_has_its_checks() {
     has(Feature::BuiltIns, &[
-        ("derive", 10),
+        ("derive", 40),
         ("derive-fails", 1),
     ])
     .await;

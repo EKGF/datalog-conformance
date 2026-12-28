@@ -59,6 +59,34 @@ class Results(unittest.TestCase):
     def test_an_error_leaves_out_the_solution(self):
         self.assertEqual(new('q(X) :- p(X, N), N < 5.', 'p(a, 1). p(b, "x").'), said('q(a).'))
 
+    def calculated(self, *expressions: str) -> list[str | None]:
+        """The text of each value in SPARQL RL, or nothing for an error."""
+        found = []
+        for expression in expressions:
+            facts = new(f'RULE {{ <urn:a> <urn:v> ?v }} WHERE {{ SET(?v := {expression}) }}', notation=SPARQL_RL)
+            found.append(next((f'{fact.terms[2].text} {fact.terms[2].datatype.split("#")[1]}' for fact in facts), None))
+        return found
+
+    def test_calculations(self):
+        self.assertEqual(self.calculated('7 / 2', '1 / 8', '1 - 0.75', '1.5 * 3', '8 - 2 * 3', '1 / 0', '1 / 3', '"a" + 1'),
+                         ['3.5 decimal', '0.125 decimal', '0.25 decimal', '4.5 decimal', '2 integer', None, None, None])
+
+    def test_comparisons(self):
+        xsd = '<http://www.w3.org/2001/XMLSchema#'
+        self.assertEqual(self.calculated('1 = 1.0', f'2.5 < "3.0E0"^^{xsd}double>', '"1" = 1', 'true = 1', '"b" > "abc"', '1 < "a"',
+                                         f'"2026-01-01T01:00:00+02:00"^^{xsd}dateTime> < "2026-01-01T00:00:00Z"^^{xsd}dateTime>'),
+                         ['true boolean', 'true boolean', 'false boolean', 'false boolean', 'true boolean', None, 'true boolean'])
+
+    def test_one_side_can_decide(self):
+        error = 'STRLEN(<urn:a>) > 1'
+        self.assertEqual(self.calculated(f'{error} || true', f'true || {error}', f'{error} || false', f'{error} && false', f'{error} && true'),
+                         ['true boolean', 'true boolean', None, 'false boolean', None])
+
+    def test_texts(self):
+        self.assertEqual(self.calculated('SUBSTR("café", 2, 9)', 'STRLEN("café")', 'CONTAINS("abc", "bc")', 'STRSTARTS("abc", "bc")',
+                                         'langMatches("en-GB", "EN")', 'langMatches("eng", "en")', 'langMatches("", "en")', 'LANG("a")'),
+                         ['afé string', '4 integer', 'true boolean', 'false boolean', 'true boolean', 'false boolean', 'false boolean', ' string'])
+
     def test_a_program_without_an_end_is_stopped(self):
         outcome = run(program('n(X, M) :- n(X, N), M = N + 1.'), said('n(a, 1).'))
         self.assertFalse(outcome.is_complete)
@@ -157,7 +185,8 @@ class Layers(unittest.TestCase):
 
 class Texts(unittest.TestCase):
     def test_what_is_refused(self):
-        wrong = {CLASSIC: ['p(a)', 'P(a).', 'p(a) :- .', 'p() .', 'p[a].', 'triple(a, b).', 'p(X) :- q(X), X.', 'not p(a).', '"a"(b).'],
+        wrong = {CLASSIC: ['p(a)', 'P(a).', 'p(a) :- .', 'p() .', 'p[a].', 'triple(a, b).', 'p(X) :- q(X), X.', 'not p(a).', '"a"(b).', 'p(M) :- q(N), M = N / 2.',
+                           'p(X) :- q(X), STR(X) = "a".'],
                  RDFOX: ['<p>[?x] :- <q>[?x]', '<p>(?x) :- <q>[?x] .', '[<a>, <b>] .', '<p>[<a>, <b>, <c>] .', '<p>[?x] :- NOT NOT <q>[?x] .',
                          '<p>[?x] :- AGGREGATE(<q>[?x] ON ?y BIND COUNT(?x) AS ?n) .', '<p>[?x] :- FILTER ?x > 1 .'],
                  SPARQL_RL: ['RULE { ?x <p> } WHERE { }', 'RULE { ?x <p> ?y }', 'RULE { ?x x:p ?y } WHERE { ?x <p> ?y }', '?x <p> ?y .']}

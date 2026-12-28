@@ -1,0 +1,3 @@
+% NOT reads a value that the rule calculated.
+% https://ekgf.org/datalog-conformance/classic/#calculations
+<http://example.org/room-beside>(R, N) :- taken(R, N), not taken(R, M), M = N + 1.

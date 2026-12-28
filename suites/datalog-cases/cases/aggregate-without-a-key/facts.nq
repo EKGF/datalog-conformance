@@ -1,0 +1,2 @@
+<http://example.org/fleet> <http://example.org/boats> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/fleet> <http://example.org/places> "8"^^<http://www.w3.org/2001/XMLSchema#integer> .

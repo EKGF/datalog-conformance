@@ -1,0 +1,4 @@
+# One side of `||` is true, and the other has no value.
+# https://www.w3.org/TR/2026/WD-sparql12-query-20261222/#x17-2-expression-evaluation
+PREFIX ex: <http://example.org/>
+RULE { ?x a ex:Big } WHERE { ?x ex:name ?n ; ex:guests ?g FILTER(STRLEN(?n) > 5 || ?g > 5) }

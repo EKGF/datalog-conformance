@@ -1,0 +1,2 @@
+<http://example.org/wins>[?t, ?w], <http://example.org/losses>[?t, ?l] :-
+    AGGREGATE(<http://example.org/won>[?t, ?m] ON ?t BIND COUNT(?m) AS ?w), AGGREGATE(<http://example.org/lost>[?t, ?m] ON ?t BIND COUNT(?m) AS ?l) .

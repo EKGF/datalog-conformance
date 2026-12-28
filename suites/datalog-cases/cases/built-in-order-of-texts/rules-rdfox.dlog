@@ -1,0 +1,2 @@
+<http://example.org/BeforeNine>[?x] :- <http://example.org/label>[?x, ?t], FILTER(?t < "9") .
+<http://example.org/BeforePear>[?x] :- <http://example.org/label>[?x, ?t], FILTER(?t < "pear") .

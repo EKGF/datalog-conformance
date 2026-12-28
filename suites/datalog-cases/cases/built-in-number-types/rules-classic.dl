@@ -1,0 +1,5 @@
+% Whole numbers, decimals and doubles are compared by value.
+% https://ekgf.org/datalog-conformance/classic/#calculations
+<http://example.org/Same>(X) :- weight(X, W), 2 = W.
+<http://example.org/Lighter>(X) :- weight(X, W), W < 2.
+<http://example.org/Heavier>(X) :- weight(X, W), W > 2.

@@ -1,0 +1,4 @@
+% An IRI, a text and a number are never equal.
+% https://ekgf.org/datalog-conformance/classic/#calculations
+<http://example.org/Differs>(X) :- left(X, L), right(X, R), L != R.
+<http://example.org/Equal>(X) :- left(X, L), right(X, R), L = R.

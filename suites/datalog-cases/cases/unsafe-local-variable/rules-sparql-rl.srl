@@ -1,0 +1,4 @@
+# A local variable of NOT has no value outside.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x4-2-well-formedness-conditions
+PREFIX ex: <http://example.org/>
+RULE { ?x ex:misses ?y } WHERE { ?x a ex:Person NOT { ?x ex:has ?y } }

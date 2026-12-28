@@ -1,0 +1,5 @@
+# Dividing whole numbers gives a decimal, and nothing is cut off.
+# https://www.w3.org/TR/2026/WD-sparql12-query-20261222/#x17-3-operator-mapping
+PREFIX ex: <http://example.org/>
+RULE { ?x ex:each ?e ; ex:whole ?w }
+WHERE { ?x ex:metres ?m ; ex:pieces ?n ; ex:knot ?k SET(?e := ?m / ?n) SET(?w := ?m + ?k) }

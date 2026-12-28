@@ -1,0 +1,2 @@
+<http://example.org/each>[?x, ?e], <http://example.org/whole>[?x, ?w] :-
+    <http://example.org/metres>[?x, ?m], <http://example.org/pieces>[?x, ?n], <http://example.org/knot>[?x, ?k], BIND(?m / ?n AS ?e), BIND(?m + ?k AS ?w) .

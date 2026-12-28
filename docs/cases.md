@@ -7,20 +7,20 @@ description: What the suite datalog-cases asks, where its answers come from, and
 
 # The cases
 
-The suite `datalog-cases` has 40 small cases with 124 checks. This is a first version, not a complete test of Datalog.
+The suite `datalog-cases` has 66 small cases with 180 checks. This is a first version, not a complete test of Datalog.
 
 | Name starts with | Cases | What it asks |
 | --- | --- | --- |
 | `rule-` | 5 | Do atoms match and join as they should? |
 | `recursion-` | 2 | Do rules run until nothing is new? |
-| `negation-` | 6 | NOT, and the layers that it needs |
-| `aggregate-` | 4 | Count, sum, least and greatest for each group |
-| `built-in-` | 4 | Filters, whole numbers and texts |
+| `negation-` | 12 | NOT, and the layers that it needs |
+| `aggregate-` | 10 | Count, sum, least and greatest for each group, and groups with an error or without a key |
+| `built-in-` | 17 | Filters, numbers, moments, texts and languages, and calculations without a value |
 | `graph-` | 3 | Named graphs |
 | `n-ary-` | 3 | Facts with three terms, and the relation of all triples |
 | `skolem-` | 3 | New nodes |
 | `equality-` | 5 | `owl:sameAs`, with and without equality |
-| `unsafe-` | 3 | Variables without a value |
+| `unsafe-` | 4 | Variables without a value |
 | `text-` | 2 | Texts that are right or wrong |
 
 ## One case
@@ -40,7 +40,7 @@ It has a check for each notation: `recursion-path/rdfox`, `recursion-path/classi
 
 A notation is left out if it can't say this, or if its description leaves the answer open. `why` in the source of the case says so. One case has two right
 answers: a rule that counts up to 4 from its own conclusions works in two notations. In SPARQL RL a rule with a calculation can't read
-its own conclusion, so there it fails.
+its own conclusion, so there it fails. Two cases about NOT have two answers too, because the descriptions say it differently. Their `why` says how.
 
 ## Where the answers come from
 
@@ -64,5 +64,7 @@ how it finds layers with another definition, for all 19,683 programs that three 
 
 - What the documentation of RDFox leaves open. Which value has a count without a key if nothing matches? What does a rule do if a calculation has
   no value? In which order are the columns of the relation for named graphs?
+- What two versions of XML Schema write differently. Is the text of a whole decimal `3` or `3.0`?
+- Whether a text and a number are equal in SPARQL RL. SPARQL lets a product decide more there.
 - Programs without an end, such as counting up forever. No time is long enough to be sure of the answer.
 - The order in which facts are found, and how fast.

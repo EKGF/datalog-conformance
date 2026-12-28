@@ -1,0 +1,4 @@
+# A variable that is only inside NOT, and is not declared.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x4-2-well-formedness-conditions
+PREFIX ex: <http://example.org/>
+RULE { ?x a ex:Keyless } WHERE { ?x a ex:Person NOT { ?x ex:has-key ?k } }

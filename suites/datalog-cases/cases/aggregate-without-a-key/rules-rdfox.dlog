@@ -1,0 +1,1 @@
+<http://example.org/boats>[<http://example.org/fleet>, ?n], <http://example.org/places>[<http://example.org/fleet>, ?s] :- AGGREGATE(<http://example.org/seats>[?b, ?p] BIND COUNT(?b) AS ?n BIND SUM(?p) AS ?s) .

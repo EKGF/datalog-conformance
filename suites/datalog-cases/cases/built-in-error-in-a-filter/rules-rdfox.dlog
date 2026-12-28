@@ -1,0 +1,2 @@
+<http://example.org/Long>[?x] :- <http://example.org/name>[?x, ?n], FILTER(STRLEN(?n) > 5) .
+<http://example.org/Short>[?x] :- <http://example.org/name>[?x, ?n], FILTER(STRLEN(?n) <= 5) .

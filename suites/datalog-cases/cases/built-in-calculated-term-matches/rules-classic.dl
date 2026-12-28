@@ -1,0 +1,3 @@
+% A calculated number is the same term as one in the data.
+% https://ekgf.org/datalog-conformance/classic/#calculations
+next(X, Y) :- number(X, N), M = N + 1, number(Y, M).

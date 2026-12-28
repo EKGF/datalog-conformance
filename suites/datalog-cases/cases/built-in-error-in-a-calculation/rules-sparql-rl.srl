@@ -1,0 +1,5 @@
+# A calculation without a value gives no fact.
+# https://www.w3.org/TR/2026/WD-sparql12-query-20261222/#x17-2-2-evaluation-errors
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x6-5-evaluation-of-a-rule
+PREFIX ex: <http://example.org/>
+RULE { ?x ex:length ?l ; a ex:Named } WHERE { ?x ex:name ?n SET(?l := STRLEN(?n)) }

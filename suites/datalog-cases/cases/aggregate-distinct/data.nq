@@ -1,0 +1,6 @@
+<http://example.org/coat> <http://example.org/colour> <http://example.org/red> .
+<http://example.org/hat> <http://example.org/colour> <http://example.org/red> .
+<http://example.org/shoe> <http://example.org/colour> <http://example.org/blue> .
+<http://example.org/shop> <http://example.org/sold> <http://example.org/coat> .
+<http://example.org/shop> <http://example.org/sold> <http://example.org/hat> .
+<http://example.org/shop> <http://example.org/sold> <http://example.org/shoe> .

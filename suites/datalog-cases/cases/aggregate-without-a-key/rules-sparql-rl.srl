@@ -1,0 +1,4 @@
+# Without a key, all solutions are one group.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x6-5-evaluation-of-a-rule
+PREFIX ex: <http://example.org/>
+RULE { ex:fleet ex:boats ?n ; ex:places ?s } WHERE { GROUP { ?b ex:seats ?p } [ ?n := COUNT(?b), ?s := SUM(?p) ] }

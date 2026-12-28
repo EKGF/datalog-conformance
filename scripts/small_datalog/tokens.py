@@ -20,8 +20,8 @@ TOKENS = re.compile(r'''
 ''', re.VERBOSE)
 ESCAPES = {'\\"': '"', '\\\\': '\\', '\\n': '\n', '\\r': '\r', '\\t': '\t'}
 # From weak to strong.
-OPERATORS = (('||',), ('&&',), ('=', '!=', '<', '<=', '>', '>='), ('+', '-'), ('*',))
-FUNCTIONS = {'CONCAT', 'STRLEN', 'UCASE', 'STR'}
+OPERATORS = (('||',), ('&&',), ('=', '!=', '<', '<=', '>', '>='), ('+', '-'), ('*', '/'))
+FUNCTIONS = {'CONCAT', 'STRLEN', 'UCASE', 'STR', 'SUBSTR', 'CONTAINS', 'STRSTARTS', 'LANG', 'langMatches'}
 
 
 class CannotRead(Exception):
@@ -39,6 +39,7 @@ class Tokens:
 
     # Text to leave out before cutting, such as remarks.
     remarks: re.Pattern[str] | None = None
+    operators, functions = OPERATORS, FUNCTIONS
 
     def __init__(self, text: str) -> None:
         self.prefixes: dict[str, str] = {}
@@ -113,10 +114,10 @@ class Tokens:
         return self.iri()
 
     def expression(self, level: int = 0) -> Expression:
-        if level == len(OPERATORS):
+        if level == len(self.operators):
             return self.operand()
         left = self.expression(level + 1)
-        while self.next().kind == 'sign' and self.next().text in OPERATORS[level]:
+        while self.next().kind == 'sign' and self.next().text in self.operators[level]:
             left = Call(self.take().text, (left, self.expression(level + 1)))
         return left
 
@@ -125,7 +126,7 @@ class Tokens:
             inside = self.expression()
             self.need(')')
             return inside
-        if self.next().kind == 'name' and self.next().text in FUNCTIONS:
+        if self.next().kind == 'name' and self.next().text in self.functions:
             name = self.take().text
             self.need('(')
             return Call(name, tuple(self.many(self.expression, ')')))

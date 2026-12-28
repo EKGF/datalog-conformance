@@ -1,0 +1,3 @@
+<http://example.org/English>[?x] :- <http://example.org/says>[?x, ?t], FILTER(langMatches(LANG(?t), "en")) .
+<http://example.org/Dutch>[?x] :- <http://example.org/says>[?x, ?t], FILTER(LANG(?t) = "nl") .
+<http://example.org/NoLanguage>[?x] :- <http://example.org/says>[?x, ?t], FILTER(LANG(?t) = "") .

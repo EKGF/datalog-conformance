@@ -5,7 +5,7 @@ import re
 
 from .program import QUAD, TRIPLE, Atom, Bind, Call, Filter, Item, Not, Program, Rule
 from .terms import Iri, Term, Variable
-from .tokens import CannotRead, Tokens
+from .tokens import OPERATORS, CannotRead, Tokens
 
 # The names of the two relations for facts of RDF, with their number of terms.
 RELATIONS = {TRIPLE: 3, QUAD: 4}
@@ -14,6 +14,7 @@ COMPARISONS = ('=', '!=', '<', '<=', '>', '>=')
 
 class Reader(Tokens):
     remarks = re.compile(r'%[^\n]*')
+    operators, functions = (*OPERATORS[:-1], ('*',)), frozenset()
 
     def __init__(self, text: str, base: str) -> None:
         super().__init__(text)

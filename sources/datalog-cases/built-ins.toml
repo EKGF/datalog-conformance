@@ -98,3 +98,326 @@ RULE { ?x ex:tick ?m } WHERE { ?x ex:tick ?n FILTER(?n < 4) SET(?m := ?n + 1) }
 facts = '''
 ex:clock ex:tick 2 , 3 , 4 .
 '''
+
+[[case]]
+id = "built-in-number-types"
+title = "Whole numbers, decimals and doubles are compared by value"
+level = "nonrecursive"
+needs = ["built-ins"]
+follows = ["rdfox-queries:operators", "classic:calculations", "sparql:x17-3-operator-mapping"]
+why = "2, 2.0 and 2.0E0 have three datatypes and one value: not more than 2, and not less. 1.5 is less, and 2.5 is more."
+data = '''
+ex:a ex:weight 2 .
+ex:b ex:weight 2.0 .
+ex:c ex:weight 2.0E0 .
+ex:d ex:weight 1.5 .
+ex:e ex:weight 2.5E0 .
+'''
+rdfox = '''
+ex:Same[?x] :- ex:weight[?x, ?w], FILTER(?w = 2) .
+ex:Lighter[?x] :- ex:weight[?x, ?w], FILTER(?w < 2) .
+ex:Heavier[?x] :- ex:weight[?x, ?w], FILTER(?w > 2) .
+'''
+classic = '''
+ex:Same(X) :- weight(X, W), 2 = W.
+ex:Lighter(X) :- weight(X, W), W < 2.
+ex:Heavier(X) :- weight(X, W), W > 2.
+'''
+sparql-rl = '''
+RULE { ?x a ex:Same } WHERE { ?x ex:weight ?w FILTER(?w = 2) }
+RULE { ?x a ex:Lighter } WHERE { ?x ex:weight ?w FILTER(?w < 2) }
+RULE { ?x a ex:Heavier } WHERE { ?x ex:weight ?w FILTER(?w > 2) }
+'''
+facts = '''
+ex:a a ex:Same .
+ex:b a ex:Same .
+ex:c a ex:Same .
+ex:d a ex:Lighter .
+ex:e a ex:Heavier .
+'''
+
+[[case]]
+id = "built-in-moments"
+title = "Moments are compared as moments, and not as texts"
+level = "nonrecursive"
+needs = ["built-ins"]
+follows = ["rdfox-queries:operators", "sparql:x17-3-operator-mapping"]
+why = "The gate closes at 12:00 in UTC. 13:30 two hours ahead of UTC is 11:30 there, so it is in time, although its text comes later. 11:30 one hour behind UTC is 12:30 there, so it is late. 14:00 two hours ahead is exactly 12:00."
+data = '''
+ex:anna ex:came "2026-05-01T13:30:00+02:00"^^xsd:dateTime .
+ex:ben ex:came "2026-05-01T11:30:00-01:00"^^xsd:dateTime .
+ex:cas ex:came "2026-05-01T14:00:00+02:00"^^xsd:dateTime .
+'''
+rdfox = '''
+ex:Early[?x] :- ex:came[?x, ?t], FILTER(?t < "2026-05-01T12:00:00Z"^^xsd:dateTime) .
+ex:JustInTime[?x] :- ex:came[?x, ?t], FILTER(?t = "2026-05-01T12:00:00Z"^^xsd:dateTime) .
+ex:Late[?x] :- ex:came[?x, ?t], FILTER(?t > "2026-05-01T12:00:00Z"^^xsd:dateTime) .
+'''
+sparql-rl = '''
+RULE { ?x a ex:Early } WHERE { ?x ex:came ?t FILTER(?t < "2026-05-01T12:00:00Z"^^xsd:dateTime) }
+RULE { ?x a ex:JustInTime } WHERE { ?x ex:came ?t FILTER(?t = "2026-05-01T12:00:00Z"^^xsd:dateTime) }
+RULE { ?x a ex:Late } WHERE { ?x ex:came ?t FILTER(?t > "2026-05-01T12:00:00Z"^^xsd:dateTime) }
+'''
+facts = '''
+ex:anna a ex:Early .
+ex:cas a ex:JustInTime .
+ex:ben a ex:Late .
+'''
+
+[[case]]
+id = "built-in-order-of-texts"
+title = "Texts are compared character by character"
+level = "nonrecursive"
+needs = ["built-ins"]
+follows = ["rdfox-queries:operators", "sparql:x17-3-operator-mapping"]
+why = "`10` comes before `9`, because the character 1 comes before 9. `pear` comes after `9`, and `9` is not before itself. The start of a text comes before the whole text. All characters here have the same order in every usual collation."
+data = '''
+ex:a ex:label "10" .
+ex:b ex:label "9" .
+ex:c ex:label "pear" .
+ex:d ex:label "pea" .
+'''
+rdfox = '''
+ex:BeforeNine[?x] :- ex:label[?x, ?t], FILTER(?t < "9") .
+ex:BeforePear[?x] :- ex:label[?x, ?t], FILTER(?t < "pear") .
+'''
+sparql-rl = '''
+RULE { ?x a ex:BeforeNine } WHERE { ?x ex:label ?t FILTER(?t < "9") }
+RULE { ?x a ex:BeforePear } WHERE { ?x ex:label ?t FILTER(?t < "pear") }
+'''
+facts = '''
+ex:a a ex:BeforeNine , ex:BeforePear .
+ex:b a ex:BeforePear .
+ex:d a ex:BeforePear .
+'''
+
+[[case]]
+id = "built-in-languages"
+title = "The language of a text"
+level = "nonrecursive"
+needs = ["built-ins"]
+follows = ["rdfox-queries:functions-on-terms", "rdfox-queries:iri-and-string-functions", "sparql:func-lang", "sparql:func-langMatches"]
+why = "`en` fits English of any region, such as `en-gb`. It does not fit `nl` or a text without a language. For the text without a language, LANG gives an empty text."
+data = '''
+ex:a ex:says "hello"@en .
+ex:b ex:says "good day"@en-gb .
+ex:c ex:says "dag"@nl .
+ex:d ex:says "hm" .
+'''
+rdfox = '''
+ex:English[?x] :- ex:says[?x, ?t], FILTER(langMatches(LANG(?t), "en")) .
+ex:Dutch[?x] :- ex:says[?x, ?t], FILTER(LANG(?t) = "nl") .
+ex:NoLanguage[?x] :- ex:says[?x, ?t], FILTER(LANG(?t) = "") .
+'''
+sparql-rl = '''
+RULE { ?x a ex:English } WHERE { ?x ex:says ?t FILTER(langMatches(LANG(?t), "en")) }
+RULE { ?x a ex:Dutch } WHERE { ?x ex:says ?t FILTER(LANG(?t) = "nl") }
+RULE { ?x a ex:NoLanguage } WHERE { ?x ex:says ?t FILTER(LANG(?t) = "") }
+'''
+facts = '''
+ex:a a ex:English .
+ex:b a ex:English .
+ex:c a ex:Dutch .
+ex:d a ex:NoLanguage .
+'''
+
+[[case]]
+id = "built-in-parts-of-texts"
+title = "Parts of a text are counted in characters, from 1"
+level = "nonrecursive"
+needs = ["built-ins"]
+follows = ["rdfox-queries:iri-and-string-functions", "sparql:func-substr", "sparql:func-strlen", "sparql:func-contains", "sparql:func-strstarts"]
+why = "`café` has 4 characters, although it takes 5 bytes in UTF-8. Three characters from the second one are `afé`. It contains `fé` and starts with `ca`. `tea` has neither, and three characters from its second one are only `ea`."
+data = '''
+ex:a ex:word "café" .
+ex:b ex:word "tea" .
+'''
+rdfox = '''
+ex:size[?x, ?n], ex:part[?x, ?p] :- ex:word[?x, ?w], BIND(STRLEN(?w) AS ?n), BIND(SUBSTR(?w, 2, 3) AS ?p) .
+ex:Contains[?x] :- ex:word[?x, ?w], FILTER(CONTAINS(?w, "fé")) .
+ex:Starts[?x] :- ex:word[?x, ?w], FILTER(STRSTARTS(?w, "ca")) .
+'''
+sparql-rl = '''
+RULE { ?x ex:size ?n ; ex:part ?p } WHERE { ?x ex:word ?w SET(?n := STRLEN(?w)) SET(?p := SUBSTR(?w, 2, 3)) }
+RULE { ?x a ex:Contains } WHERE { ?x ex:word ?w FILTER(CONTAINS(?w, "fé")) }
+RULE { ?x a ex:Starts } WHERE { ?x ex:word ?w FILTER(STRSTARTS(?w, "ca")) }
+'''
+facts = '''
+ex:a ex:size 4 ; ex:part "afé" ; a ex:Contains , ex:Starts .
+ex:b ex:size 3 ; ex:part "ea" .
+'''
+
+[[case]]
+id = "built-in-division"
+title = "Dividing whole numbers gives a decimal, and nothing is cut off"
+level = "nonrecursive"
+needs = ["built-ins"]
+follows = ["rdfox-queries:operators", "sparql:x17-3-operator-mapping"]
+why = "7 / 2 is 3.5, an xsd:decimal. A whole number and a decimal give a decimal too: 7 + 0.25 is 7.25. Results such as 6 / 2 are not asked, because the two versions of XML Schema write that decimal differently, as 3.0 and 3."
+data = '''
+ex:rope ex:metres 7 ; ex:pieces 2 ; ex:knot 0.25 .
+'''
+rdfox = '''
+ex:each[?x, ?e], ex:whole[?x, ?w] :-
+    ex:metres[?x, ?m], ex:pieces[?x, ?n], ex:knot[?x, ?k], BIND(?m / ?n AS ?e), BIND(?m + ?k AS ?w) .
+'''
+sparql-rl = '''
+RULE { ?x ex:each ?e ; ex:whole ?w }
+WHERE { ?x ex:metres ?m ; ex:pieces ?n ; ex:knot ?k SET(?e := ?m / ?n) SET(?w := ?m + ?k) }
+'''
+facts = '''
+ex:rope ex:each 3.5 ; ex:whole 7.25 .
+'''
+
+[[case]]
+id = "built-in-division-by-zero"
+title = "Dividing by zero has no value"
+level = "nonrecursive"
+needs = ["built-ins"]
+follows = ["sparql:x17-3-operator-mapping", "sparql:x17-2-2-evaluation-errors", "sparql-rl:x6-5-evaluation-of-a-rule"]
+why = "The first cake is for two: 1 / 2 is 0.5. The second is for nobody. Dividing a whole number by 0 is an error, so there is no fact for it. The documentation of RDFox does not say what an error in BIND does, so it isn't asked."
+data = '''
+ex:cake1 ex:guests 2 .
+ex:cake2 ex:guests 0 .
+'''
+sparql-rl = '''
+RULE { ?x ex:share ?s } WHERE { ?x ex:guests ?n SET(?s := 1 / ?n) }
+'''
+facts = '''
+ex:cake1 ex:share 0.5 .
+'''
+
+[[case]]
+id = "built-in-error-in-a-filter"
+title = "A filter without a value is not true, and its opposite is not true either"
+level = "nonrecursive"
+needs = ["built-ins"]
+follows = ["rdfox:filter-atom", "sparql:x17-2-2-evaluation-errors", "sparql-rl:x6-5-evaluation-of-a-rule"]
+why = "The name of Ann has 3 characters. The name of B is an IRI and not a text, so its length has no value. It is not long and not short, and both filters fail for it."
+data = '''
+ex:a ex:name "Ann" .
+ex:b ex:name ex:nobody .
+'''
+rdfox = '''
+ex:Long[?x] :- ex:name[?x, ?n], FILTER(STRLEN(?n) > 5) .
+ex:Short[?x] :- ex:name[?x, ?n], FILTER(STRLEN(?n) <= 5) .
+'''
+sparql-rl = '''
+RULE { ?x a ex:Long } WHERE { ?x ex:name ?n FILTER(STRLEN(?n) > 5) }
+RULE { ?x a ex:Short } WHERE { ?x ex:name ?n FILTER(STRLEN(?n) <= 5) }
+'''
+facts = '''
+ex:a a ex:Short .
+'''
+
+[[case]]
+id = "built-in-error-beside-or"
+title = "One side of `||` is true, and the other has no value"
+level = "nonrecursive"
+needs = ["built-ins"]
+follows = ["rdfox-queries:operators", "sparql:x17-2-expression-evaluation"]
+why = "The length of an IRI has no value. But for B the other side is true, and that is enough. For C the other side is false, so nothing is known. For A, the length decides."
+data = '''
+ex:a ex:name "Annabel" ; ex:guests 1 .
+ex:b ex:name ex:nobody ; ex:guests 9 .
+ex:c ex:name ex:nobody ; ex:guests 1 .
+'''
+rdfox = '''
+ex:Big[?x] :- ex:name[?x, ?n], ex:guests[?x, ?g], FILTER(STRLEN(?n) > 5 || ?g > 5) .
+'''
+sparql-rl = '''
+RULE { ?x a ex:Big } WHERE { ?x ex:name ?n ; ex:guests ?g FILTER(STRLEN(?n) > 5 || ?g > 5) }
+'''
+facts = '''
+ex:a a ex:Big .
+ex:b a ex:Big .
+'''
+
+[[case]]
+id = "built-in-error-in-a-calculation"
+title = "A calculation without a value gives no fact"
+level = "nonrecursive"
+needs = ["built-ins"]
+follows = ["sparql:x17-2-2-evaluation-errors", "sparql-rl:x6-5-evaluation-of-a-rule"]
+why = "The length of an IRI has no value, so B gets nothing, not even the part of the conclusion that doesn't use it. The rule still works for A. The documentation of RDFox does not say what an error in BIND does, so it isn't asked."
+data = '''
+ex:a ex:name "Ann" .
+ex:b ex:name ex:nobody .
+'''
+sparql-rl = '''
+RULE { ?x ex:length ?l ; a ex:Named } WHERE { ?x ex:name ?n SET(?l := STRLEN(?n)) }
+'''
+facts = '''
+ex:a ex:length 3 ; a ex:Named .
+'''
+
+[[case]]
+id = "built-in-text-as-a-number"
+title = "A text can't be added to a number"
+level = "nonrecursive"
+needs = ["built-ins"]
+follows = ["classic:calculations"]
+why = "`\"two\" + 1` has no value. So B gets nothing: no next number, and it is not small and not large. The rules still work for A. SPARQL lets a product give these operators more meaning, so the draft of SPARQL RL isn't asked."
+data = '''
+ex:a ex:number 2 .
+ex:b ex:number "two" .
+'''
+classic = '''
+next(X, M) :- number(X, N), M = N + 1.
+ex:Small(X) :- number(X, N), N + 1 < 5.
+ex:Large(X) :- number(X, N), N + 1 >= 5.
+'''
+facts = '''
+ex:a ex:next 3 ; a ex:Small .
+'''
+
+[[case]]
+id = "built-in-calculated-term-matches"
+title = "A calculated number is the same term as one in the data"
+level = "nonrecursive"
+needs = ["built-ins"]
+origin = "inference-engine: a_calculated_value_is_the_same_term_or_another_one"
+follows = ["rdfox:bind-atom", "classic:calculations", "sparql-rl:x6-5-evaluation-of-a-rule"]
+why = "Page 2 is followed by 3, and there is a page 3. Page 3 would be followed by 4, and there is none."
+data = '''
+ex:page2 ex:number 2 .
+ex:page3 ex:number 3 .
+'''
+rdfox = '''
+ex:next[?x, ?y] :- ex:number[?x, ?n], BIND(?n + 1 AS ?m), ex:number[?y, ?m] .
+'''
+classic = '''
+next(X, Y) :- number(X, N), M = N + 1, number(Y, M).
+'''
+sparql-rl = '''
+RULE { ?x ex:next ?y } WHERE { ?x ex:number ?n SET(?m := ?n + 1) ?y ex:number ?m }
+'''
+facts = '''
+ex:page2 ex:next ex:page3 .
+'''
+
+[[case]]
+id = "built-in-terms-of-two-kinds"
+title = "An IRI, a text and a number are never equal"
+level = "nonrecursive"
+needs = ["built-ins"]
+follows = ["rdfox-queries:operators", "classic:calculations"]
+why = "The documentation of RDFox says that `=` and `!=` compare terms of any two kinds. A text, a number and an IRI are three different things. So `!=` is true for each two of them, and `=` only for a term with itself. In SPARQL 1.2 the answer for two literals can also be an error, so SPARQL RL isn't asked."
+data = '''
+ex:a ex:left ex:five ; ex:right "5" .
+ex:b ex:left "5" ; ex:right 5 .
+ex:c ex:left ex:five ; ex:right ex:five .
+'''
+rdfox = '''
+ex:Differs[?x] :- ex:left[?x, ?l], ex:right[?x, ?r], FILTER(?l != ?r) .
+ex:Equal[?x] :- ex:left[?x, ?l], ex:right[?x, ?r], FILTER(?l = ?r) .
+'''
+classic = '''
+ex:Differs(X) :- left(X, L), right(X, R), L != R.
+ex:Equal(X) :- left(X, L), right(X, R), L = R.
+'''
+facts = '''
+ex:a a ex:Differs .
+ex:b a ex:Differs .
+ex:c a ex:Equal .
+'''

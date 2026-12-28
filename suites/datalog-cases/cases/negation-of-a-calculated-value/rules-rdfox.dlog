@@ -1,0 +1,1 @@
+<http://example.org/room-beside>[?r, ?n] :- <http://example.org/taken>[?r, ?n], NOT <http://example.org/taken>[?r, ?m], BIND(?n + 1 AS ?m) .

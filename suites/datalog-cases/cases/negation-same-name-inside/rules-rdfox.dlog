@@ -1,0 +1,1 @@
+<http://example.org/only-sings>[?x, ?y] :- <http://example.org/sings>[?x, ?y], NOT EXISTS ?y IN <http://example.org/dances>[?x, ?y] .

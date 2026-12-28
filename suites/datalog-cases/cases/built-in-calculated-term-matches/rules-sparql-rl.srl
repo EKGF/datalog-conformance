@@ -1,0 +1,4 @@
+# A calculated number is the same term as one in the data.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x6-5-evaluation-of-a-rule
+PREFIX ex: <http://example.org/>
+RULE { ?x ex:next ?y } WHERE { ?x ex:number ?n SET(?m := ?n + 1) ?y ex:number ?m }

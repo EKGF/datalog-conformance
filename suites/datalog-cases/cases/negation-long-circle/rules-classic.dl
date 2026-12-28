@@ -1,0 +1,5 @@
+% A circle through three rules with one NOT has no layers.
+% https://ekgf.org/datalog-conformance/classic/#layers
+<http://example.org/Open>(X) :- <http://example.org/Gate>(X), not <http://example.org/Guarded>(X).
+<http://example.org/Watched>(X) :- <http://example.org/Open>(X).
+<http://example.org/Guarded>(X) :- <http://example.org/Watched>(X).

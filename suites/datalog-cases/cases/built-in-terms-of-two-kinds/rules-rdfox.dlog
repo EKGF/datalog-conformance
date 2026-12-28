@@ -1,0 +1,2 @@
+<http://example.org/Differs>[?x] :- <http://example.org/left>[?x, ?l], <http://example.org/right>[?x, ?r], FILTER(?l != ?r) .
+<http://example.org/Equal>[?x] :- <http://example.org/left>[?x, ?l], <http://example.org/right>[?x, ?r], FILTER(?l = ?r) .

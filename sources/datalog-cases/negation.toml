@@ -151,3 +151,149 @@ ex:Wins(X) :- move(X, Y), not ex:Wins(Y).
 sparql-rl = '''
 RULE { ?x a ex:Wins } WHERE { ?x ex:move ?y NOT { ?y a ex:Wins } }
 '''
+
+[[case]]
+id = "negation-long-circle"
+title = "A circle through three rules with one NOT has no layers"
+level = "stratified"
+fails = ["rdfox", "classic", "sparql-rl"]
+not-member = ["stratified"]
+origin = "datalog-structural-model: tests/stratification_conformance.rs"
+follows = ["rdfox:restrictions-on-rule-sets", "classic:layers", "sparql-rl:x4-4-stratification"]
+why = "`Open` waits for `Guarded`, `Guarded` comes from `Watched`, and `Watched` comes from `Open`. No rule names itself, but the first one still waits for its own conclusion."
+data = '''
+ex:gate a ex:Gate .
+'''
+rdfox = '''
+ex:Open[?x] :- ex:Gate[?x], NOT ex:Guarded[?x] .
+ex:Watched[?x] :- ex:Open[?x] .
+ex:Guarded[?x] :- ex:Watched[?x] .
+'''
+classic = '''
+ex:Open(X) :- ex:Gate(X), not ex:Guarded(X).
+ex:Watched(X) :- ex:Open(X).
+ex:Guarded(X) :- ex:Watched(X).
+'''
+sparql-rl = '''
+RULE { ?x a ex:Open } WHERE { ?x a ex:Gate NOT { ?x a ex:Guarded } }
+RULE { ?x a ex:Watched } WHERE { ?x a ex:Open }
+RULE { ?x a ex:Guarded } WHERE { ?x a ex:Watched }
+'''
+
+[[case]]
+id = "negation-same-variable-twice"
+title = "Is `?x link ?x` a pattern for `a link b`?"
+level = "stratified"
+fails = ["rdfox", "classic"]
+origin = "datalog-structural-model: tests/tuple_dependencies.rs"
+follows = ["rdfox:restrictions-on-rule-sets", "classic:layers", "sparql-rl:x4-3-rule-dependency"]
+why = "The rule concludes `a link b` and looks for something that is linked to itself. SPARQL RL says that a variable that is there twice has one value, so no fact is both, and the rule doesn't wait for itself. The one place is not linked to itself, so the link is made. The documentation of RDFox replaces each variable by the mark ANY before it compares. Then the two patterns can be the same, and the rule waits for itself. The classic definition looks only at the predicate."
+data = '''
+ex:hall a ex:Place .
+'''
+rdfox = '''
+ex:link[ex:a, ex:b] :- ex:Place[?x], NOT ex:link[?x, ?x] .
+'''
+classic = '''
+link(a, b) :- ex:Place(X), not link(X, X).
+'''
+sparql-rl = '''
+RULE { ex:a ex:link ex:b } WHERE { ?x a ex:Place NOT { ?x ex:link ?x } }
+'''
+facts = '''
+ex:a ex:link ex:b .
+'''
+
+[[case]]
+id = "negation-of-a-calculated-value"
+title = "NOT reads a value that the rule calculated"
+level = "stratified"
+needs = ["built-ins"]
+origin = "inference-engine: not_depends_on_none_to_many_values"
+follows = ["rdfox:bind-atom", "rdfox:negation", "classic:calculations", "sparql-rl:x6-5-evaluation-of-a-rule"]
+why = "Seat 1 has seat 2 beside it, which is taken. Seat 2 has seat 3 beside it, and seat 4 has seat 5: both are free. So there is room beside 2 and 4."
+data = '''
+ex:row ex:taken 1 , 2 , 4 .
+'''
+rdfox = '''
+ex:room-beside[?r, ?n] :- ex:taken[?r, ?n], NOT ex:taken[?r, ?m], BIND(?n + 1 AS ?m) .
+'''
+classic = '''
+ex:room-beside(R, N) :- taken(R, N), not taken(R, M), M = N + 1.
+'''
+sparql-rl = '''
+RULE { ?r ex:room-beside ?n } WHERE { ?r ex:taken ?n SET(?m := ?n + 1) NOT { ?r ex:taken ?m } }
+'''
+facts = '''
+ex:row ex:room-beside 2 , 4 .
+'''
+
+[[case]]
+id = "negation-with-a-condition"
+title = "A filter inside NOT compares with a value from outside"
+level = "stratified"
+needs = ["built-ins"]
+origin = "inference-engine: a_condition_in_a_not_reads_the_outer_variables"
+follows = ["rdfox:negation", "rdfox:filter-atom", "sparql-rl:x4-2-well-formedness-conditions"]
+why = "A box is good for all if no item is larger. Item 7 is larger than box 5, and not larger than box 9."
+data = '''
+ex:box5 ex:holds 5 .
+ex:box9 ex:holds 9 .
+ex:item3 ex:size 3 .
+ex:item7 ex:size 7 .
+'''
+rdfox = '''
+ex:GoodForAll[?b] :- ex:holds[?b, ?h], NOT EXISTS ?i, ?s IN (ex:size[?i, ?s], FILTER(?s > ?h)) .
+'''
+sparql-rl = '''
+RULE { ?b a ex:GoodForAll } WHERE { ?b ex:holds ?h NOT { ?i ex:size ?s FILTER(?s > ?h) } }
+'''
+facts = '''
+ex:box9 a ex:GoodForAll .
+'''
+
+[[case]]
+id = "negation-same-name-inside"
+title = "A local variable of NOT is another one than the variable with its name outside"
+level = "stratified"
+origin = "datalog-structural-model: tests/scoped_negation.rs"
+follows = ["rdfox:negation", "sparql-rl:x4-2-well-formedness-conditions"]
+why = "Anna sings and dances, and Ben only sings. The rule asks for somebody who sings and has no dance at all: Ben. If ?y were one variable, NOT would ask for a dance with the name of the song, and Anna would be found too. SPARQL RL does not allow the same name, so its rule has another one."
+data = '''
+ex:anna ex:sings ex:song ; ex:dances ex:waltz .
+ex:ben ex:sings ex:song .
+'''
+rdfox = '''
+ex:only-sings[?x, ?y] :- ex:sings[?x, ?y], NOT EXISTS ?y IN ex:dances[?x, ?y] .
+'''
+sparql-rl = '''
+RULE { ?x ex:only-sings ?y } WHERE { ?x ex:sings ?y NOT { ?x ex:dances ?z } }
+'''
+facts = '''
+ex:ben ex:only-sings ex:song .
+'''
+
+[[case]]
+id = "negation-undeclared-variable"
+title = "A variable that is only inside NOT, and is not declared"
+level = "stratified"
+fails = ["rdfox", "classic"]
+origin = "datalog-structural-model: tests/scoped_negation.rs"
+follows = ["rdfox:negation", "classic:safe", "sparql-rl:x4-2-well-formedness-conditions"]
+why = "In SPARQL RL, a variable that is only inside NOT stands for anything. So the rule finds who has no key at all: Ben. The documentation of RDFox asks that such a variable is in the list after EXISTS, and here it isn't. The classic notation has no way to declare one."
+data = '''
+ex:anna a ex:Person ; ex:has-key ex:key1 .
+ex:ben a ex:Person .
+'''
+rdfox = '''
+ex:Keyless[?x] :- ex:Person[?x], NOT ex:has-key[?x, ?k] .
+'''
+classic = '''
+ex:Keyless(X) :- ex:Person(X), not ex:has-key(X, K).
+'''
+sparql-rl = '''
+RULE { ?x a ex:Keyless } WHERE { ?x a ex:Person NOT { ?x ex:has-key ?k } }
+'''
+facts = '''
+ex:ben a ex:Keyless .
+'''

@@ -1,0 +1,2 @@
+<http://example.org/row> <http://example.org/room-beside> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/row> <http://example.org/room-beside> "4"^^<http://www.w3.org/2001/XMLSchema#integer> .

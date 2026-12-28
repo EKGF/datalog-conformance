@@ -1,0 +1,6 @@
+# Dividing by zero has no value.
+# https://www.w3.org/TR/2026/WD-sparql12-query-20261222/#x17-3-operator-mapping
+# https://www.w3.org/TR/2026/WD-sparql12-query-20261222/#x17-2-2-evaluation-errors
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x6-5-evaluation-of-a-rule
+PREFIX ex: <http://example.org/>
+RULE { ?x ex:share ?s } WHERE { ?x ex:guests ?n SET(?s := 1 / ?n) }

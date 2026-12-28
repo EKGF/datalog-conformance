@@ -1,0 +1,4 @@
+# A sum with a text has no value, and only that group is left out.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x6-4-evaluation-of-an-aggregate-function
+PREFIX ex: <http://example.org/>
+RULE { ?x ex:total ?s ; ex:entries ?n } WHERE { GROUP BY ?x { ?x ex:lent ?v } [ ?s := SUM(?v), ?n := COUNT(?v) ] }

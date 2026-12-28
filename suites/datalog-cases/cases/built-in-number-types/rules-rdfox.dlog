@@ -1,0 +1,3 @@
+<http://example.org/Same>[?x] :- <http://example.org/weight>[?x, ?w], FILTER(?w = 2) .
+<http://example.org/Lighter>[?x] :- <http://example.org/weight>[?x, ?w], FILTER(?w < 2) .
+<http://example.org/Heavier>[?x] :- <http://example.org/weight>[?x, ?w], FILTER(?w > 2) .

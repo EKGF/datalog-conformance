@@ -1,0 +1,1 @@
+<http://example.org/link>[<http://example.org/a>, <http://example.org/b>] :- <http://example.org/Place>[?x], NOT <http://example.org/link>[?x, ?x] .

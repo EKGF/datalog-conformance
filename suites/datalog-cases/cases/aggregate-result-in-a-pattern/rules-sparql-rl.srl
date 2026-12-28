@@ -1,0 +1,4 @@
+# The result of a group joins with a fact.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x6-5-evaluation-of-a-rule
+PREFIX ex: <http://example.org/>
+RULE { ?x a ex:Full } WHERE { GROUP BY ?x { ?x ex:carries ?p } [ ?n := COUNT(?p) ] ?x ex:has-seats ?n }

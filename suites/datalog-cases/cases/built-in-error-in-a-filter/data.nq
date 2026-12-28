@@ -1,0 +1,2 @@
+<http://example.org/a> <http://example.org/name> "Ann" .
+<http://example.org/b> <http://example.org/name> <http://example.org/nobody> .

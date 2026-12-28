@@ -1,0 +1,4 @@
+# NOT reads a value that the rule calculated.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x6-5-evaluation-of-a-rule
+PREFIX ex: <http://example.org/>
+RULE { ?r ex:room-beside ?n } WHERE { ?r ex:taken ?n SET(?m := ?n + 1) NOT { ?r ex:taken ?m } }

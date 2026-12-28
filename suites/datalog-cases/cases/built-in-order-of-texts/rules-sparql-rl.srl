@@ -1,0 +1,5 @@
+# Texts are compared character by character.
+# https://www.w3.org/TR/2026/WD-sparql12-query-20261222/#x17-3-operator-mapping
+PREFIX ex: <http://example.org/>
+RULE { ?x a ex:BeforeNine } WHERE { ?x ex:label ?t FILTER(?t < "9") }
+RULE { ?x a ex:BeforePear } WHERE { ?x ex:label ?t FILTER(?t < "pear") }

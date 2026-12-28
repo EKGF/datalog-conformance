@@ -1,0 +1,3 @@
+<http://example.org/duck> <http://example.org/seats> "4"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/goose> <http://example.org/seats> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/swan> <http://example.org/seats> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .

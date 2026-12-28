@@ -1,0 +1,7 @@
+# Moments are compared as moments, and not as texts.
+# https://www.w3.org/TR/2026/WD-sparql12-query-20261222/#x17-3-operator-mapping
+PREFIX ex: <http://example.org/>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+RULE { ?x a ex:Early } WHERE { ?x ex:came ?t FILTER(?t < "2026-05-01T12:00:00Z"^^xsd:dateTime) }
+RULE { ?x a ex:JustInTime } WHERE { ?x ex:came ?t FILTER(?t = "2026-05-01T12:00:00Z"^^xsd:dateTime) }
+RULE { ?x a ex:Late } WHERE { ?x ex:came ?t FILTER(?t > "2026-05-01T12:00:00Z"^^xsd:dateTime) }

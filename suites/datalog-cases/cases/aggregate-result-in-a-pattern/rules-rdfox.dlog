@@ -1,0 +1,1 @@
+<http://example.org/Full>[?x] :- AGGREGATE(<http://example.org/carries>[?x, ?p] ON ?x BIND COUNT(?p) AS ?n), <http://example.org/has-seats>[?x, ?n] .

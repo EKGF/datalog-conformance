@@ -1,0 +1,3 @@
+<http://example.org/size>[?x, ?n], <http://example.org/part>[?x, ?p] :- <http://example.org/word>[?x, ?w], BIND(STRLEN(?w) AS ?n), BIND(SUBSTR(?w, 2, 3) AS ?p) .
+<http://example.org/Contains>[?x] :- <http://example.org/word>[?x, ?w], FILTER(CONTAINS(?w, "fé")) .
+<http://example.org/Starts>[?x] :- <http://example.org/word>[?x, ?w], FILTER(STRSTARTS(?w, "ca")) .

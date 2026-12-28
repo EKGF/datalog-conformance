@@ -1,0 +1,1 @@
+<http://example.org/next>[?x, ?y] :- <http://example.org/number>[?x, ?n], BIND(?n + 1 AS ?m), <http://example.org/number>[?y, ?m] .

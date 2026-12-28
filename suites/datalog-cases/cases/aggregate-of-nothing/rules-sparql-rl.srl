@@ -1,0 +1,7 @@
+# Without a key there is a group even if nothing matches.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x6-5-evaluation-of-a-rule
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x6-4-evaluation-of-an-aggregate-function
+PREFIX ex: <http://example.org/>
+RULE { ?d ex:waiting ?n } WHERE { ?d a ex:Desk . GROUP { ?p ex:waits ?t } [ ?n := COUNT(?p) ] }
+RULE { ?d ex:minutes ?s } WHERE { ?d a ex:Desk . GROUP { ?p ex:waits ?t } [ ?s := SUM(?t) ] }
+RULE { ?d ex:shortest ?m } WHERE { ?d a ex:Desk . GROUP { ?p ex:waits ?t } [ ?m := MIN(?t) ] }

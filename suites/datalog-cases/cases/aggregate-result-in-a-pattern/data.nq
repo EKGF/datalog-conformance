@@ -1,0 +1,5 @@
+<http://example.org/bus> <http://example.org/carries> <http://example.org/cas> .
+<http://example.org/bus> <http://example.org/has-seats> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/van> <http://example.org/carries> <http://example.org/anna> .
+<http://example.org/van> <http://example.org/carries> <http://example.org/ben> .
+<http://example.org/van> <http://example.org/has-seats> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .

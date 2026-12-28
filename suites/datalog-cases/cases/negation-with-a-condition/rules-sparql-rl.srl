@@ -1,0 +1,4 @@
+# A filter inside NOT compares with a value from outside.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x4-2-well-formedness-conditions
+PREFIX ex: <http://example.org/>
+RULE { ?b a ex:GoodForAll } WHERE { ?b ex:holds ?h NOT { ?i ex:size ?s FILTER(?s > ?h) } }

@@ -1,0 +1,2 @@
+<http://example.org/all>[?s, ?n], <http://example.org/colours>[?s, ?m] :-
+    AGGREGATE(<http://example.org/sold>[?s, ?x], <http://example.org/colour>[?x, ?c] ON ?s BIND COUNT(?c) AS ?n BIND COUNT(DISTINCT ?c) AS ?m) .

@@ -93,3 +93,128 @@ ex:linked[?x, ?n] :- AGGREGATE(ex:linked[?x, ?y] ON ?x BIND COUNT(?y) AS ?n) .
 sparql-rl = '''
 RULE { ?x ex:linked ?n } WHERE { GROUP BY ?x { ?x ex:linked ?y } [ ?n := COUNT(?y) ] }
 '''
+
+[[case]]
+id = "aggregate-distinct"
+title = "DISTINCT counts each value once"
+level = "stratified-aggregates"
+follows = ["rdfox:aggregate", "sparql-rl:x6-4-evaluation-of-an-aggregate-function"]
+why = "The shop sold three things in two colours."
+data = '''
+ex:shop ex:sold ex:hat , ex:coat , ex:shoe .
+ex:hat ex:colour ex:red .
+ex:coat ex:colour ex:red .
+ex:shoe ex:colour ex:blue .
+'''
+rdfox = '''
+ex:all[?s, ?n], ex:colours[?s, ?m] :-
+    AGGREGATE(ex:sold[?s, ?x], ex:colour[?x, ?c] ON ?s BIND COUNT(?c) AS ?n BIND COUNT(DISTINCT ?c) AS ?m) .
+'''
+sparql-rl = '''
+RULE { ?s ex:all ?n ; ex:colours ?m }
+WHERE { GROUP BY ?s { ?s ex:sold ?x . ?x ex:colour ?c } [ ?n := COUNT(?c), ?m := COUNT(DISTINCT ?c) ] }
+'''
+facts = '''
+ex:shop ex:all 3 ; ex:colours 2 .
+'''
+
+[[case]]
+id = "aggregate-without-a-key"
+title = "Without a key, all solutions are one group"
+level = "stratified-aggregates"
+origin = "inference-engine: a_group_without_keys_is_always_there"
+follows = ["rdfox:aggregate", "sparql-rl:x6-5-evaluation-of-a-rule"]
+why = "There are three boats with 2, 4 and 2 seats: 8 seats together. The two boats with 2 seats are two solutions."
+data = '''
+ex:swan ex:seats 2 .
+ex:duck ex:seats 4 .
+ex:goose ex:seats 2 .
+'''
+rdfox = '''
+ex:boats[ex:fleet, ?n], ex:places[ex:fleet, ?s] :- AGGREGATE(ex:seats[?b, ?p] BIND COUNT(?b) AS ?n BIND SUM(?p) AS ?s) .
+'''
+sparql-rl = '''
+RULE { ex:fleet ex:boats ?n ; ex:places ?s } WHERE { GROUP { ?b ex:seats ?p } [ ?n := COUNT(?b), ?s := SUM(?p) ] }
+'''
+facts = '''
+ex:fleet ex:boats 3 ; ex:places 8 .
+'''
+
+[[case]]
+id = "aggregate-of-nothing"
+title = "Without a key there is a group even if nothing matches"
+level = "stratified-aggregates"
+origin = "inference-engine: a_group_without_keys_is_always_there"
+follows = ["sparql-rl:x6-5-evaluation-of-a-rule", "sparql-rl:x6-4-evaluation-of-an-aggregate-function"]
+why = "Nobody waits. The one group is empty, so the count is 0 and the sum is 0. The least value of nothing is an error, so that rule gives nothing. The documentation of RDFox does not say it for rules, so it isn't asked."
+data = '''
+ex:desk a ex:Desk .
+'''
+sparql-rl = '''
+RULE { ?d ex:waiting ?n } WHERE { ?d a ex:Desk . GROUP { ?p ex:waits ?t } [ ?n := COUNT(?p) ] }
+RULE { ?d ex:minutes ?s } WHERE { ?d a ex:Desk . GROUP { ?p ex:waits ?t } [ ?s := SUM(?t) ] }
+RULE { ?d ex:shortest ?m } WHERE { ?d a ex:Desk . GROUP { ?p ex:waits ?t } [ ?m := MIN(?t) ] }
+'''
+facts = '''
+ex:desk ex:waiting 0 ; ex:minutes 0 .
+'''
+
+[[case]]
+id = "aggregate-with-an-error"
+title = "A sum with a text has no value, and only that group is left out"
+level = "stratified-aggregates"
+origin = "inference-engine: an_error_leaves_out_the_group"
+follows = ["sparql-rl:x6-4-evaluation-of-an-aggregate-function"]
+why = "The list of Anna has 5 and the text \"some\". They can't be added, so she has no total. She has no count either, because one error leaves out the whole group. Ben has 2 and 3. The documentation of RDFox does not say it, so it isn't asked."
+data = '''
+ex:anna ex:lent 5 , "some" .
+ex:ben ex:lent 2 , 3 .
+'''
+sparql-rl = '''
+RULE { ?x ex:total ?s ; ex:entries ?n } WHERE { GROUP BY ?x { ?x ex:lent ?v } [ ?s := SUM(?v), ?n := COUNT(?v) ] }
+'''
+facts = '''
+ex:ben ex:total 5 ; ex:entries 2 .
+'''
+
+[[case]]
+id = "aggregate-two-groups"
+title = "Two groups in one rule, each with its own local variables"
+level = "stratified-aggregates"
+follows = ["rdfox:aggregate", "sparql-rl:x4-2-well-formedness-conditions"]
+why = "The team won two matches and lost one. ?m is another variable in each group. If it were one, no match would be both, and there would be no fact. SPARQL RL does not allow the same name twice, so its rule has two names."
+data = '''
+ex:team ex:won ex:match1 , ex:match2 ; ex:lost ex:match3 .
+'''
+rdfox = '''
+ex:wins[?t, ?w], ex:losses[?t, ?l] :-
+    AGGREGATE(ex:won[?t, ?m] ON ?t BIND COUNT(?m) AS ?w), AGGREGATE(ex:lost[?t, ?m] ON ?t BIND COUNT(?m) AS ?l) .
+'''
+sparql-rl = '''
+RULE { ?t ex:wins ?w ; ex:losses ?l }
+WHERE { GROUP BY ?t { ?t ex:won ?m } [ ?w := COUNT(?m) ] GROUP BY ?t { ?t ex:lost ?k } [ ?l := COUNT(?k) ] }
+'''
+facts = '''
+ex:team ex:wins 2 ; ex:losses 1 .
+'''
+
+[[case]]
+id = "aggregate-result-in-a-pattern"
+title = "The result of a group joins with a fact"
+level = "stratified-aggregates"
+origin = "inference-engine: the_rest_of_the_rule_uses_the_results"
+follows = ["rdfox:aggregate", "sparql-rl:x6-5-evaluation-of-a-rule"]
+why = "The van has 2 seats and 2 people, so it is full. The bus has 3 seats and 1 person."
+data = '''
+ex:van ex:has-seats 2 ; ex:carries ex:anna , ex:ben .
+ex:bus ex:has-seats 3 ; ex:carries ex:cas .
+'''
+rdfox = '''
+ex:Full[?x] :- AGGREGATE(ex:carries[?x, ?p] ON ?x BIND COUNT(?p) AS ?n), ex:has-seats[?x, ?n] .
+'''
+sparql-rl = '''
+RULE { ?x a ex:Full } WHERE { GROUP BY ?x { ?x ex:carries ?p } [ ?n := COUNT(?p) ] ?x ex:has-seats ?n }
+'''
+facts = '''
+ex:van a ex:Full .
+'''

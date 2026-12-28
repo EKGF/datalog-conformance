@@ -1,0 +1,7 @@
+# The language of a text.
+# https://www.w3.org/TR/2026/WD-sparql12-query-20261222/#func-lang
+# https://www.w3.org/TR/2026/WD-sparql12-query-20261222/#func-langMatches
+PREFIX ex: <http://example.org/>
+RULE { ?x a ex:English } WHERE { ?x ex:says ?t FILTER(langMatches(LANG(?t), "en")) }
+RULE { ?x a ex:Dutch } WHERE { ?x ex:says ?t FILTER(LANG(?t) = "nl") }
+RULE { ?x a ex:NoLanguage } WHERE { ?x ex:says ?t FILTER(LANG(?t) = "") }

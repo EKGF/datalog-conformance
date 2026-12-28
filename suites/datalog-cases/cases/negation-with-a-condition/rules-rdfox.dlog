@@ -1,0 +1,1 @@
+<http://example.org/GoodForAll>[?b] :- <http://example.org/holds>[?b, ?h], NOT EXISTS ?i, ?s IN (<http://example.org/size>[?i, ?s], FILTER(?s > ?h)) .

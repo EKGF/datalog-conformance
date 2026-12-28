@@ -111,3 +111,21 @@ RULE { ?x a ex:Alone } WHERE { ?x a ex:Person NOT { ?x ex:knows ?y . ?y ex:knows
 RULE { ?x ex:friends ?n } WHERE { GROUP BY ?x { ?x ex:knows ?y } [ ?n := COUNT(DISTINCT ?y) ] }
 RULE { [] ex:key-of ?x } WHERE { ?x a ex:Person }
 '''
+
+[[case]]
+id = "unsafe-local-variable"
+title = "A local variable of NOT has no value outside"
+level = "stratified"
+fails = ["rdfox", "sparql-rl"]
+origin = "datalog-structural-model: tests/scoped_negation.rs"
+follows = ["rdfox:negation", "sparql-rl:x4-2-well-formedness-conditions"]
+why = "NOT says that there is no ?y. So the conclusion can't name one."
+data = '''
+ex:anna a ex:Person .
+'''
+rdfox = '''
+ex:misses[?x, ?y] :- ex:Person[?x], NOT EXISTS ?y IN ex:has[?x, ?y] .
+'''
+sparql-rl = '''
+RULE { ?x ex:misses ?y } WHERE { ?x a ex:Person NOT { ?x ex:has ?y } }
+'''

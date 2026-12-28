@@ -1,0 +1,4 @@
+<http://example.org/box5> <http://example.org/holds> "5"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/box9> <http://example.org/holds> "9"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/item3> <http://example.org/size> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/item7> <http://example.org/size> "7"^^<http://www.w3.org/2001/XMLSchema#integer> .

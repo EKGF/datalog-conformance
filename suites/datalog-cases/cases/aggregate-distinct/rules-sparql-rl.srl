@@ -1,0 +1,5 @@
+# DISTINCT counts each value once.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x6-4-evaluation-of-an-aggregate-function
+PREFIX ex: <http://example.org/>
+RULE { ?s ex:all ?n ; ex:colours ?m }
+WHERE { GROUP BY ?s { ?s ex:sold ?x . ?x ex:colour ?c } [ ?n := COUNT(?c), ?m := COUNT(DISTINCT ?c) ] }

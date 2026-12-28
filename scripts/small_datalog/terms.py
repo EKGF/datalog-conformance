@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+from datetime import datetime
 from decimal import Decimal
 
 RDF = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#'
@@ -31,13 +32,17 @@ class Literal:
     datatype: str = XSD + 'string'
     language: str | None = None
 
-    def value(self) -> int | Decimal | bool | str:
+    def value(self) -> int | Decimal | float | bool | str | datetime:
         """The value of the few datatypes that the cases calculate with."""
         match self.datatype.removeprefix(XSD):
             case 'integer':
                 return int(self.text)
             case 'decimal':
                 return Decimal(self.text)
+            case 'double':
+                return float(self.text)
+            case 'dateTime' if self.text.endswith('Z') or self.text[-6:-5] in {'+', '-'}:
+                return datetime.fromisoformat(self.text)
             case 'boolean' if self.text in ('true', 'false'):
                 return self.text == 'true'
             case 'string':
@@ -45,12 +50,15 @@ class Literal:
         raise CannotCalculate(f'no value for {self}')
 
     @classmethod
-    def of(cls, value: int | bool | str) -> Literal:
+    def of(cls, value: int | Decimal | bool | str) -> Literal:
         match value:
             case bool():
                 return cls(str(value).lower(), XSD + 'boolean')
             case int():
                 return cls(str(value), XSD + 'integer')
+            case Decimal() if value != value.to_integral_value():
+                # The two versions of XML Schema write whole decimals differently, so no case has one as a result.
+                return cls(f'{value.normalize():f}', XSD + 'decimal')
             case str():
                 return cls(value)
         raise CannotCalculate(f'no way to write {value!r}')

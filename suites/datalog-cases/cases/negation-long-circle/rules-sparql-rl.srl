@@ -1,0 +1,6 @@
+# A circle through three rules with one NOT has no layers.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x4-4-stratification
+PREFIX ex: <http://example.org/>
+RULE { ?x a ex:Open } WHERE { ?x a ex:Gate NOT { ?x a ex:Guarded } }
+RULE { ?x a ex:Watched } WHERE { ?x a ex:Open }
+RULE { ?x a ex:Guarded } WHERE { ?x a ex:Watched }

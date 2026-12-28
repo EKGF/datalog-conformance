@@ -1,0 +1,6 @@
+<http://example.org/a> <http://example.org/left> <http://example.org/five> .
+<http://example.org/a> <http://example.org/right> "5" .
+<http://example.org/b> <http://example.org/left> "5" .
+<http://example.org/b> <http://example.org/right> "5"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/c> <http://example.org/left> <http://example.org/five> .
+<http://example.org/c> <http://example.org/right> <http://example.org/five> .

@@ -1,0 +1,6 @@
+# A filter without a value is not true, and its opposite is not true either.
+# https://www.w3.org/TR/2026/WD-sparql12-query-20261222/#x17-2-2-evaluation-errors
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x6-5-evaluation-of-a-rule
+PREFIX ex: <http://example.org/>
+RULE { ?x a ex:Long } WHERE { ?x ex:name ?n FILTER(STRLEN(?n) > 5) }
+RULE { ?x a ex:Short } WHERE { ?x ex:name ?n FILTER(STRLEN(?n) <= 5) }

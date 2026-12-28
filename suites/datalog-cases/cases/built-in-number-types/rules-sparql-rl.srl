@@ -1,0 +1,6 @@
+# Whole numbers, decimals and doubles are compared by value.
+# https://www.w3.org/TR/2026/WD-sparql12-query-20261222/#x17-3-operator-mapping
+PREFIX ex: <http://example.org/>
+RULE { ?x a ex:Same } WHERE { ?x ex:weight ?w FILTER(?w = 2) }
+RULE { ?x a ex:Lighter } WHERE { ?x ex:weight ?w FILTER(?w < 2) }
+RULE { ?x a ex:Heavier } WHERE { ?x ex:weight ?w FILTER(?w > 2) }
