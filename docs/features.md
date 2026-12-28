@@ -45,8 +45,7 @@ An extra goes with any level. A check that needs one is in no level: a product w
 | `datalog-skolem-terms` | New nodes, made from other terms |
 | `datalog-equality` | `owl:sameAs` is real equality |
 
-Four of these names and `datalog-classic-syntax` are not in the [list of profiles](https://ekgf.org/conformance-profiles/) yet. Only `datalog-built-ins` is. The runner
-says so in a note, and the checks count as usual.
+The names come from the [list of profiles](https://ekgf.org/conformance-profiles/), which says more about each of them.
 
 ## Equality
 

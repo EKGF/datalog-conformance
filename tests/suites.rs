@@ -80,28 +80,6 @@ async fn the_suite_is_whole() {
     assert_eq!(index.to_json().unwrap(), text);
 }
 
-/// These names are proposals. When the list of profiles has them, this test
-/// fails, and can go.
-#[test]
-fn five_profiles_are_not_in_the_list_yet() {
-    let suite = DatalogSuite::datalog_cases().unwrap();
-    let unlisted: BTreeSet<_> = suite
-        .suite()
-        .index()
-        .unlisted_profiles()
-        .iter()
-        .map(|unlisted| unlisted.token.to_string())
-        .collect();
-    let expected = [
-        "datalog-classic-syntax",
-        "datalog-equality",
-        "datalog-n-ary",
-        "datalog-named-graphs",
-        "datalog-skolem-terms",
-    ];
-    assert_eq!(unlisted, expected.map(str::to_owned).into());
-}
-
 #[tokio::test(flavor = "multi_thread")]
 async fn each_notation_has_its_checks() {
     has(Notation::Rdfox, &[
