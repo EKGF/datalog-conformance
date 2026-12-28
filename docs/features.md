@@ -72,6 +72,22 @@ every fact for each name, and some only for one of them. Is `a owl:sameAs a` a f
 
 Say *failure* only if your product decided that these rules can't be used. A crash, an endless loop or an internal error never passes.
 
+Some products find an unsafe rule while they read the text, and refuse it there. The worker must still answer `failure`: only that passes `derive-fails`.
+`refused` is an answer to the question whether a text is in the notation, and here it is. An `error` with `syntax` says that your product can't read
+a text that is right. If your product has one exception for both, look at its message or its code. If that says nothing either, answer `unsupported`: a
+worker that calls every syntax error a failure would also pass when the product can't read the notation at all.
+
+### SPARQL RL: our own choice
+
+The draft of SPARQL RL says that rules must be *well-formed* and have layers, and it defines results only for such rules. It does not say that
+a product must report an error. This suite does ask for a clear *failure*. That is our choice, and not a rule of the draft. The reason: if a product says nothing, its answer
+looks like a right one, and nobody sees that the facts have no meaning.
+
+The names of these eight checks end in `sparql-rl-suite-choice`, so a report shows them. A product that fails them can still do all that the draft
+asks for.
+
+### Which rules have layers?
+
 In which layer a rule belongs is not the same question everywhere. A door without `state shut` gets `state open`: does that rule wait for itself? The
 textbooks look at the predicate `state` and say yes. RDFox and SPARQL RL look at the whole pattern and say no. So the case
 `negation-by-value` is asked in those two notations, and not in the classic one.

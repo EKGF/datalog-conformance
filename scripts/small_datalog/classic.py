@@ -3,7 +3,7 @@ from __future__ import annotations
 
 import re
 
-from .program import QUAD, TRIPLE, Atom, Bind, Call, Filter, Item, Not, Program, Rule
+from .program import QUAD, TRIPLE, Atom, Bind, Call, Filter, Item, Not, Program, Rule, WholeNumbers
 from .terms import Iri, Term, Variable
 from .tokens import OPERATORS, CannotRead, Tokens
 
@@ -15,6 +15,7 @@ COMPARISONS = ('=', '!=', '<', '<=', '>', '>=')
 class Reader(Tokens):
     remarks = re.compile(r'%[^\n]*')
     operators, functions = (*OPERATORS[:-1], ('*',)), frozenset()
+    calculation = WholeNumbers
 
     def __init__(self, text: str, base: str) -> None:
         super().__init__(text)

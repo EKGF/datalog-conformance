@@ -84,14 +84,14 @@ async fn the_suite_is_whole() {
 async fn each_notation_has_its_checks() {
     has(Notation::Rdfox, &[
         ("derive", 46),
-        ("derive-fails", 9),
+        ("derive-fails", 8),
         ("read", 1),
         ("refuse", 1),
     ])
     .await;
     has(Notation::Classic, &[
         ("derive", 25),
-        ("derive-fails", 6),
+        ("derive-fails", 5),
         ("read", 1),
         ("refuse", 1),
     ])
@@ -122,14 +122,14 @@ async fn each_level_has_its_checks() {
     .await;
     has(Level::Stratified, &[
         ("derive", 43),
-        ("derive-fails", 18),
+        ("derive-fails", 16),
         ("member", 6),
         ("not-member", 6),
     ])
     .await;
     has(Level::StratifiedAggregates, &[
         ("derive", 59),
-        ("derive-fails", 22),
+        ("derive-fails", 20),
         ("not-member", 5),
     ])
     .await;

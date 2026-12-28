@@ -74,10 +74,22 @@ the same RDF term. So `1` and `1.0` are not the same in an atom.
 ## Layers
 
 A rule with `not p(X)` waits until all facts of `p` are found. If a predicate waits for itself, directly or through others, there are no layers and the
-program can't be used. That is the definition of the textbooks, which looks only at the names of predicates. Here `triple(S, p, O)` with a fixed
-predicate counts as `p`, and with a variable as every predicate.
+program can't be used. That is the definition of the textbooks, which looks only at the names of predicates. The number of terms belongs to the
+name: `p(X)` and `p(X, Y)` are two predicates.
 
-Some products accept more programs than this. The suite has no question about a program for which these definitions disagree.
+The names for all triples and quads need a rule of their own:
+
+| Atom | Counts as |
+| --- | --- |
+| `triple(S, road, O)` | `road` with two terms |
+| `triple(S, rdf:type, town)` | `town` with one term |
+| `triple(S, rdf:type, C)`, with a variable `C` | every predicate with one term |
+| `triple(S, P, O)`, with a variable `P` | every predicate with one or two terms |
+| `quad(S, P, O, G)` | the one predicate `quad`, whatever its terms are. It is apart from all others |
+
+So a rule that concludes `quad(S, P, O, g1)` and has `not quad(S, P, O, g2)` waits for itself.
+
+Some products accept more programs than this. The suite has no question about a program for which these definitions of layers disagree.
 
 ## Calculations
 
@@ -87,6 +99,12 @@ Some products accept more programs than this. The suite has no question about a 
 | `=`, `!=` | Compares any two terms. Numbers are compared by value: here `1` and `1.0` are equal. A text, a number and an IRI are never equal |
 | `<`, `<=`, `>`, `>=` | Compares two numbers |
 | `+`, `-`, `*`, `( )` | Calculates with whole numbers, `*` before `+` and `-` |
+
+A whole number is an `xsd:integer`. The result of `+`, `-` and `*` is one too, in its usual form: `3` or `-3`, and never `03` or `+3`. So a
+calculated `3` is the same term as a `3` in the data. `X = Y` calculates nothing, and gives `X` the same term as `Y`.
+
+`+`, `-` and `*` are not defined for numbers of other types, such as `1.5`. Products give them different types and forms. The suite never asks
+it, and its small evaluator stops with an error. Comparing such numbers is defined, by value.
 
 If a calculation or a comparison has no value, such as `"a" + 1` or `"a" < 5`, the rule gives nothing for that solution.
 

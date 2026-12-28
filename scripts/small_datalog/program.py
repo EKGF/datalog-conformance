@@ -33,6 +33,10 @@ class Call:
     arguments: tuple[Expression, ...]
 
 
+class WholeNumbers(Call):
+    """An operator that is defined only for whole numbers, as in the classic notation."""
+
+
 Expression = Call | Term
 
 

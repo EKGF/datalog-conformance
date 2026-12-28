@@ -5,9 +5,12 @@ import operator
 from datetime import datetime
 from decimal import Context, Decimal, DecimalException, DivisionByZero, Inexact, InvalidOperation
 
-from .program import Call, Expression, Result
-from .terms import Bindings, CannotCalculate, Iri, Literal, Term, Variable
+from .program import Call, Expression, Result, WholeNumbers
+from .terms import XSD, Bindings, CannotCalculate, Iri, Literal, NotDefined, Term, Variable
 
+OTHER_NUMBERS = {XSD + name for name in (
+    'decimal', 'float', 'double', 'nonPositiveInteger', 'negativeInteger', 'long', 'int', 'short', 'byte', 'nonNegativeInteger',
+    'positiveInteger', 'unsignedLong', 'unsignedInt', 'unsignedShort', 'unsignedByte')}
 NUMBERS = {'+': operator.add, '-': operator.sub, '*': operator.mul}
 # A division without an end is an error here, so no case can depend on the number of digits.
 EXACT = Context(prec=30, traps=[Inexact, InvalidOperation, DivisionByZero])
@@ -23,7 +26,10 @@ def value_of(expression: Expression, bindings: Bindings) -> Term:
         case Call('||', arguments):
             return Literal.of(connected(arguments, bindings, decides=True))
         case Call(name, arguments):
-            return apply(name, [value_of(argument, bindings) for argument in arguments])
+            terms = [value_of(argument, bindings) for argument in arguments]
+            if isinstance(expression, WholeNumbers) and any(isinstance(term, Literal) and term.datatype in OTHER_NUMBERS for term in terms):
+                raise NotDefined(f'{name} of {terms}')
+            return apply(name, terms)
     return expression
 
 

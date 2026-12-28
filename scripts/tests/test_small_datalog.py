@@ -11,7 +11,7 @@ from small_datalog.evaluate import run
 from small_datalog.layers import can_match, layers
 from small_datalog.notations import CLASSIC, NOTATIONS, RDFOX, SPARQL_RL
 from small_datalog.program import TRIPLE, Atom, EqualityConflict, NoLayers, Not, Program, Rule, Unsafe
-from small_datalog.terms import TYPE, Blank, Iri, Literal, Variable
+from small_datalog.terms import TYPE, Blank, Iri, Literal, NotDefined, Variable
 from small_datalog.tokens import CannotRead
 
 BASE = 'http://example.org/'
@@ -76,6 +76,14 @@ class Results(unittest.TestCase):
         self.assertEqual(self.calculated('1 = 1.0', f'2.5 < "3.0E0"^^{xsd}double>', '"1" = 1', 'true = 1', '"b" > "abc"', '1 < "a"',
                                          f'"2026-01-01T01:00:00+02:00"^^{xsd}dateTime> < "2026-01-01T00:00:00Z"^^{xsd}dateTime>'),
                          ['true boolean', 'true boolean', 'false boolean', 'false boolean', 'true boolean', None, 'true boolean'])
+
+    def test_the_classic_notation_calculates_only_with_whole_numbers(self):
+        integer = '<http://www.w3.org/2001/XMLSchema#integer>'
+        self.assertEqual(new('q(M) :- p(N), M = N * 2 - 5.', f'p(1). p("04"^^{integer}).'), said(f'q("-3"^^{integer}). q(3).'))
+        self.assertEqual(new('q(N) :- p(N), N < 2.', 'p(1.5). p(2.5).'), said('q(1.5).'))
+        for text in ('q(M) :- p(N), M = N + 1.', 'q(N) :- p(N), 2 * N > 1.'):
+            with self.subTest(text), self.assertRaises(NotDefined):
+                new(text, 'p(1.5).')
 
     def test_one_side_can_decide(self):
         error = 'STRLEN(<urn:a>) > 1'
@@ -168,6 +176,21 @@ class Layers(unittest.TestCase):
                 self.assertEqual(found, expected, (signs, way))
             good += expected
         self.assertEqual((3 ** 9, 0 < good < 3 ** 9), (19_683, True))
+
+    def test_the_names_for_all_triples_and_quads(self):
+        type_ = f'<{TYPE.value}>'
+        circles = {
+            'triple(X, road, X) :- item(X), not road(X, X).': True, f'triple(X, {type_}, town) :- item(X), not town(X).': True,
+            f'triple(X, {type_}, X) :- item(X), not town(X).': True, f'triple(X, {type_}, X) :- item(X, X), not road(X, X).': False,
+            'triple(X, X, X) :- item(X, X, X), not road(X, X).': True, 'triple(X, X, X) :- item(X, X, X), not town(X).': True,
+            'quad(X, p, X, a) :- item(X), not quad(X, q, X, b).': True, 'quad(X, p, X, a) :- item(X), not p(X, X).': False,
+            'p(X, X) :- item(X), not p(X).': False}
+        for text, is_circle in circles.items():
+            with self.subTest(text):
+                if is_circle:
+                    self.assertRaises(NoLayers, layers, program(text))
+                else:
+                    layers(program(text))
 
     def test_the_ways_differ(self):
         """`state open` never matches `state shut`, but it is the same predicate."""

@@ -76,7 +76,7 @@
           "corrected": null
         },
         {
-          "id": "aggregate-circle/sparql-rl",
+          "id": "aggregate-circle/sparql-rl-suite-choice",
           "kind": "derive-fails",
           "data": "data",
           "rules": "rules-sparql-rl",
@@ -1152,7 +1152,7 @@
           "corrected": null
         },
         {
-          "id": "built-in-counter/sparql-rl",
+          "id": "built-in-counter/sparql-rl-suite-choice",
           "kind": "derive-fails",
           "data": "data",
           "rules": "rules-sparql-rl",
@@ -3605,7 +3605,7 @@
           "corrected": null
         },
         {
-          "id": "negation-circle/sparql-rl",
+          "id": "negation-circle/sparql-rl-suite-choice",
           "kind": "derive-fails",
           "data": "data",
           "rules": "rules-sparql-rl",
@@ -3838,7 +3838,7 @@
           "corrected": null
         },
         {
-          "id": "negation-long-circle/sparql-rl",
+          "id": "negation-long-circle/sparql-rl-suite-choice",
           "kind": "derive-fails",
           "data": "data",
           "rules": "rules-sparql-rl",
@@ -4068,24 +4068,6 @@
           "derived_from": null
         },
         {
-          "name": "rules-rdfox",
-          "path": "cases/negation-same-variable-twice/rules-rdfox.dlog",
-          "media_type": "application/x.datalog",
-          "base": "http://example.org/",
-          "declared_encoding": null,
-          "sha256": "081c65fa50a0b870839268b86fd4d3fc23efe2ed951b68555d44150f4b2db473",
-          "derived_from": null
-        },
-        {
-          "name": "rules-classic",
-          "path": "cases/negation-same-variable-twice/rules-classic.dl",
-          "media_type": "application/x-datalog-classic",
-          "base": "http://example.org/",
-          "declared_encoding": null,
-          "sha256": "fff6f179bc94bc835709c2f9a697e4e951f206d7d2af1278680e8b160fbe4b85",
-          "derived_from": null
-        },
-        {
           "name": "rules-sparql-rl",
           "path": "cases/negation-same-variable-twice/rules-sparql-rl.srl",
           "media_type": "application/sparql-rl",
@@ -4106,36 +4088,6 @@
       ],
       "imports": [],
       "checks": [
-        {
-          "id": "negation-same-variable-twice/rdfox",
-          "kind": "derive-fails",
-          "data": "data",
-          "rules": "rules-rdfox",
-          "profiles": [
-            "compat-rdfox-7.7-datalog",
-            "datalog-stratified",
-            "datalog-stratified-aggregates"
-          ],
-          "semantics": [],
-          "recognized_datatypes": null,
-          "errata": [],
-          "corrected": null
-        },
-        {
-          "id": "negation-same-variable-twice/classic",
-          "kind": "derive-fails",
-          "data": "data",
-          "rules": "rules-classic",
-          "profiles": [
-            "datalog-classic-syntax",
-            "datalog-stratified",
-            "datalog-stratified-aggregates"
-          ],
-          "semantics": [],
-          "recognized_datatypes": null,
-          "errata": [],
-          "corrected": null
-        },
         {
           "id": "negation-same-variable-twice/sparql-rl",
           "kind": "derive",
@@ -5763,7 +5715,7 @@
           "corrected": null
         },
         {
-          "id": "unsafe-conclusion/sparql-rl",
+          "id": "unsafe-conclusion/sparql-rl-suite-choice",
           "kind": "derive-fails",
           "data": "data",
           "rules": "rules-sparql-rl",
@@ -5833,7 +5785,7 @@
           "corrected": null
         },
         {
-          "id": "unsafe-inside-a-group/sparql-rl",
+          "id": "unsafe-inside-a-group/sparql-rl-suite-choice",
           "kind": "derive-fails",
           "data": "data",
           "rules": "rules-sparql-rl",
@@ -5901,7 +5853,7 @@
           "corrected": null
         },
         {
-          "id": "unsafe-local-variable/sparql-rl",
+          "id": "unsafe-local-variable/sparql-rl-suite-choice",
           "kind": "derive-fails",
           "data": "data",
           "rules": "rules-sparql-rl",
@@ -5994,7 +5946,7 @@
           "corrected": null
         },
         {
-          "id": "unsafe-not/sparql-rl",
+          "id": "unsafe-not/sparql-rl-suite-choice",
           "kind": "derive-fails",
           "data": "data",
           "rules": "rules-sparql-rl",

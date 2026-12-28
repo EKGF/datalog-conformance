@@ -40,6 +40,7 @@ class Tokens:
     # Text to leave out before cutting, such as remarks.
     remarks: re.Pattern[str] | None = None
     operators, functions = OPERATORS, FUNCTIONS
+    calculation: type[Call] = Call
 
     def __init__(self, text: str) -> None:
         self.prefixes: dict[str, str] = {}
@@ -118,7 +119,7 @@ class Tokens:
             return self.operand()
         left = self.expression(level + 1)
         while self.next().kind == 'sign' and self.next().text in self.operators[level]:
-            left = Call(self.take().text, (left, self.expression(level + 1)))
+            left = self.calculation(self.take().text, (left, self.expression(level + 1)))
         return left
 
     def operand(self) -> Expression:

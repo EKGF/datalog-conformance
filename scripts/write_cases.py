@@ -132,8 +132,10 @@ class Case:
                 fields = {'premise': rules, 'premise_alternatives': [], 'goal': FACTS, 'goal_alternatives': []}
                 return [check(notation.name, self.kind, fields, self.profiles(notation))]
         fails = notation.name in self.fails
+        # The draft of SPARQL RL gives such rules no meaning, but does not ask for a failure. The name of the check says so in every report.
+        name = f'{notation.name}-suite-choice' if fails and notation.media_type == SPARQL_RL else notation.name
         fields = {'data': DATA, 'rules': rules} | ({} if fails else {'facts': FACTS})
-        return [check(notation.name, 'derive-fails' if fails else 'derive', fields, self.profiles(notation)),
+        return [check(name, 'derive-fails' if fails else 'derive', fields, self.profiles(notation)),
                 *(check(f'{notation.name}-{kind}-{level}', kind, {'documents': [rules], 'profile': f'datalog-{level}'}, [f'datalog-{level}'])
                   for kind, levels in self.labels.items() for level in levels)]
 

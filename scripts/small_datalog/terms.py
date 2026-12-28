@@ -69,6 +69,10 @@ class Variable:
     name: str
 
 
+class NotDefined(Exception):
+    """The notation does not say what this is. So no answer can be right, and the evaluator stops."""
+
+
 class CannotCalculate(Exception):
     """An expression has no value."""
 

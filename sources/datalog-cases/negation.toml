@@ -184,18 +184,11 @@ RULE { ?x a ex:Guarded } WHERE { ?x a ex:Watched }
 id = "negation-same-variable-twice"
 title = "Is `?x link ?x` a pattern for `a link b`?"
 level = "stratified"
-fails = ["rdfox", "classic"]
 origin = "datalog-structural-model: tests/tuple_dependencies.rs"
-follows = ["rdfox:restrictions-on-rule-sets", "classic:layers", "sparql-rl:x4-3-rule-dependency"]
-why = "The rule concludes `a link b` and looks for something that is linked to itself. SPARQL RL says that a variable that is there twice has one value, so no fact is both, and the rule doesn't wait for itself. The one place is not linked to itself, so the link is made. The documentation of RDFox replaces each variable by the mark ANY before it compares. Then the two patterns can be the same, and the rule waits for itself. The classic definition looks only at the predicate."
+follows = ["sparql-rl:x4-3-rule-dependency"]
+why = "The rule concludes `a link b` and looks for something that is linked to itself. SPARQL RL says that a variable that is there twice has one value, so no fact is both, and the rule doesn't wait for itself. The one place is not linked to itself, so the link is made. The documentation of RDFox can be read both ways here, and the classic definition looks only at the predicate. So those two aren't asked."
 data = '''
 ex:hall a ex:Place .
-'''
-rdfox = '''
-ex:link[ex:a, ex:b] :- ex:Place[?x], NOT ex:link[?x, ?x] .
-'''
-classic = '''
-link(a, b) :- ex:Place(X), not link(X, X).
 '''
 sparql-rl = '''
 RULE { ex:a ex:link ex:b } WHERE { ?x a ex:Place NOT { ?x ex:link ?x } }

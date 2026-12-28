@@ -7,7 +7,7 @@ description: What the suite datalog-cases asks, where its answers come from, and
 
 # The cases
 
-The suite `datalog-cases` has 66 small cases with 180 checks. This is a first version, not a complete test of Datalog.
+The suite `datalog-cases` has 66 small cases with 178 checks. This is a first version, not a complete test of Datalog.
 
 | Name starts with | Cases | What it asks |
 | --- | --- | --- |
@@ -40,7 +40,11 @@ It has a check for each notation: `recursion-path/rdfox`, `recursion-path/classi
 
 A notation is left out if it can't say this, or if its description leaves the answer open. `why` in the source of the case says so. One case has two right
 answers: a rule that counts up to 4 from its own conclusions works in two notations. In SPARQL RL a rule with a calculation can't read
-its own conclusion, so there it fails. Two cases about NOT have two answers too, because the descriptions say it differently. Their `why` says how.
+its own conclusion, so there it fails. `negation-undeclared-variable` has two answers too, because the descriptions
+say it differently. Its `why` says how.
+
+The name of a check can end in `sparql-rl-suite-choice`. Then the draft of SPARQL RL doesn't ask for a failure, but this suite does.
+[Rules that can't be used](../features/#rules-that-cant-be-used) says why.
 
 ## Where the answers come from
 
@@ -64,6 +68,9 @@ how it finds layers with another definition, for all 19,683 programs that three 
 
 - What the documentation of RDFox leaves open. Which value has a count without a key if nothing matches? What does a rule do if BIND has
   no value? The documentation says it for queries only. In which order are the columns of the relation for named graphs?
+- Whether a rule waits for itself if a variable is twice in a pattern, in RDFox's notation and the classic one. Can `NOT ex:link[?x, ?x]` be about
+  the fact `a link b`? The documentation of RDFox can be read both ways: it writes the same mark for each variable, and it also compares patterns as
+  logic does, where one variable has one value. SPARQL RL says that it is one value, so `negation-same-variable-twice` is asked there only.
 - What two versions of XML Schema write differently. Is the text of a whole decimal `3` or `3.0`?
 - Whether a text and a number are equal in SPARQL RL. SPARQL lets a product decide more there.
 - Programs without an end, such as counting up forever. No time is long enough to be sure of the answer.

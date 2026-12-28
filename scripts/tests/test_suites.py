@@ -31,7 +31,7 @@ class Suite(unittest.TestCase):
         cls.checks = [check for case in cls.index['cases'] for check in case['checks']]
 
     def test_the_numbers(self):
-        self.assertEqual((len(self.index['cases']), len(self.checks)), (66, 180))
+        self.assertEqual((len(self.index['cases']), len(self.checks)), (66, 178))
 
     def test_every_file_is_named_and_has_its_checksum(self):
         named = {document['path']: document['sha256'] for case in self.index['cases'] for document in case['documents']}
@@ -55,6 +55,11 @@ class Suite(unittest.TestCase):
                      'skolem-terms', 'equality'):
             found = notations[f'datalog-{name}']
             self.assertTrue('rdfox' in found and len(found) > 1, name)
+
+    def test_the_failures_of_sparql_rl_say_whose_choice_they_are(self):
+        fails = [check['id'] for check in self.checks if check['kind'] == 'derive-fails' and 'sparql12-rl' in check['profiles']]
+        marked = [check['id'] for check in self.checks if check['id'].endswith('/sparql-rl-suite-choice')]
+        self.assertEqual((fails, len(marked)), (marked, 8))
 
     def test_an_extra_is_in_no_level(self):
         extras = {'datalog-built-ins', 'datalog-named-graphs', 'datalog-n-ary', 'datalog-skolem-terms', 'datalog-equality'}

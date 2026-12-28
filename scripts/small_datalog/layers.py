@@ -5,7 +5,8 @@ The ways of writing rules look at this with different eyes:
 - `names`: a rule waits for every rule about the same predicate. That is the definition of the textbooks.
 - `rules`: a rule waits for another one if a pattern in its body can match a head of the other. SPARQL 1.2 RL, 4.3 and 4.4.
 - `patterns`: the same, but on a graph of patterns instead of rules, as the documentation of RDFox explains in "Restrictions on Rule
-  Sets". Two patterns that can match the same fact are linked, whichever rule they are in.
+  Sets". Two patterns that can match the same fact are linked, whichever rule they are in. What a variable means that is twice in a
+  pattern is open there. Here it is ANY twice, and no case depends on it.
 """
 from __future__ import annotations
 
