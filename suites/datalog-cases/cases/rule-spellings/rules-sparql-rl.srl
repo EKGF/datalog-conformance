@@ -1,0 +1,8 @@
+# Each way to spell an atom means the same triple.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x7-6-grammar
+PREFIX ex: <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+RULE { ?x ex:mark ex:short } WHERE { ?x a ex:Person ; ex:knows ?y }
+RULE { ?x ex:mark ex:long } WHERE { ?x ex:knows ?y . }
+RULE { ?x ex:mark ex:short-class } WHERE { ?x a ex:Person }
+RULE { ?x ex:mark ex:long-class } WHERE { ?x rdf:type ex:Person }

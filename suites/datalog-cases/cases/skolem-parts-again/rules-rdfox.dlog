@@ -1,0 +1,2 @@
+<http://example.org/Visit>[?v] :- <http://example.org/came-on>[?x, ?d], SKOLEM("visit", ?x, ?d, ?v) .
+<http://example.org/visitor>[?v, ?x], <http://example.org/day>[?v, ?d] :- <http://example.org/Visit>[?v], SKOLEM("visit", ?x, ?d, ?v) .

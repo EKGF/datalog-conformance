@@ -1,0 +1,4 @@
+<http://example.org/anna> <http://example.org/household> _:c14n1 .
+<http://example.org/ben> <http://example.org/household> _:c14n1 .
+_:c14n0 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Garden> .
+_:c14n1 <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Household> .

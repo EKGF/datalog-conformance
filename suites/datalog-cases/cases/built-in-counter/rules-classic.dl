@@ -1,0 +1,3 @@
+% A rule that makes new numbers from its own conclusions, up to 4.
+% https://ekgf.org/datalog-conformance/classic/#calculations
+tick(X, M) :- tick(X, N), N < 4, M = N + 1.

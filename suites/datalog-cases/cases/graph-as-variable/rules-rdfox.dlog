@@ -1,0 +1,1 @@
+<http://example.org/seen>[?x, ?g] :- <http://example.org/Present>[?x] ?g .

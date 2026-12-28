@@ -1,0 +1,4 @@
+% Numbers are compared by value.
+% https://ekgf.org/datalog-conformance/classic/#calculations
+<http://example.org/Minor>(X) :- age(X, N), N < 18.
+<http://example.org/Adult>(X) :- age(X, N), N >= 18.

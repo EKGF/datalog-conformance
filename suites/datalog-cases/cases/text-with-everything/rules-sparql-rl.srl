@@ -1,0 +1,8 @@
+# One text with every part of the notation that the cases use.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x7-6-grammar
+PREFIX ex: <http://example.org/>
+DATA { ex:anna a ex:Person ; ex:age 30 }
+RULE { ?x ex:adult true ; ex:label ?l } WHERE { ?x a ex:Person ; ex:age ?n FILTER(?n >= 18 && ?n < 150) SET(?l := CONCAT("adult ", STR(?x))) }
+RULE { ?x a ex:Alone } WHERE { ?x a ex:Person NOT { ?x ex:knows ?y . ?y ex:knows ?x } }
+RULE { ?x ex:friends ?n } WHERE { GROUP BY ?x { ?x ex:knows ?y } [ ?n := COUNT(DISTINCT ?y) ] }
+RULE { [] ex:key-of ?x } WHERE { ?x a ex:Person }

@@ -1,0 +1,120 @@
+# owl:sameAs: a predicate like any other, or real equality.
+
+[[case]]
+id = "equality-is-off"
+title = "Without equality, owl:sameAs is a predicate like any other"
+level = "nonrecursive"
+follows = ["rdfox-stores:equality", "classic:equality", "sparql-rl:x6-6-evaluation-of-a-rule-set"]
+why = "The rule reads the one fact with owl:sameAs. Nothing is turned round, and the name is not copied."
+data = '''
+ex:anna owl:sameAs ex:ann ; ex:name "Anna" .
+'''
+rdfox = '''
+ex:alias[?x, ?y] :- owl:sameAs[?x, ?y] .
+'''
+classic = '''
+alias(X, Y) :- owl:sameAs(X, Y).
+'''
+sparql-rl = '''
+RULE { ?x ex:alias ?y } WHERE { ?x owl:sameAs ?y }
+'''
+facts = '''
+ex:anna ex:alias ex:ann .
+'''
+
+[[case]]
+id = "equality-copies-facts"
+title = "With equality, all that is said of one is true of the other"
+kind = "entails"
+follows = ["rdfox-stores:equality", "rdfox:equality", "features:equality"]
+why = "Two names for one person. The program says one thing with each name, so both hold for both. The rule needs both, and so it holds for both."
+rdfox = '''
+owl:sameAs[ex:anna, ex:ann] .
+ex:Doctor[ex:anna] .
+ex:lives-in[ex:ann, ex:ghent] .
+ex:doctor-in[?x, ?y] :- ex:Doctor[?x], ex:lives-in[?x, ?y] .
+'''
+classic = '''
+owl:sameAs(anna, ann).
+ex:Doctor(anna).
+ex:lives-in(ann, ghent).
+ex:doctor-in(X, Y) :- ex:Doctor(X), ex:lives-in(X, Y).
+'''
+sparql-rl = '''
+DATA { ex:anna owl:sameAs ex:ann ; a ex:Doctor . ex:ann ex:lives-in ex:ghent }
+RULE { ?x ex:doctor-in ?y } WHERE { ?x a ex:Doctor ; ex:lives-in ?y }
+'''
+facts = '''
+ex:ann owl:sameAs ex:anna ; a ex:Doctor ; ex:doctor-in ex:ghent .
+ex:anna ex:lives-in ex:ghent ; ex:doctor-in ex:ghent .
+'''
+
+[[case]]
+id = "equality-from-a-rule"
+title = "A rule finds that two names are one thing"
+kind = "entails"
+origin = "inference-engine: rules_can_conclude_equality"
+follows = ["rdfox-stores:equality", "rdfox:equality", "features:equality"]
+why = "Who has the same passport is the same person. Three entries share it two by two, so all three are one, and the visa of the third is also that of the first."
+rdfox = '''
+ex:passport[ex:e1, "P1"] .
+ex:passport[ex:e2, "P1"] .
+ex:passport[ex:e2, "P2"] .
+ex:passport[ex:e3, "P2"] .
+ex:visa[ex:e3, ex:v] .
+owl:sameAs[?x, ?y] :- ex:passport[?x, ?p], ex:passport[?y, ?p] .
+'''
+classic = '''
+passport(ex:e1, "P1").
+passport(ex:e2, "P1").
+passport(ex:e2, "P2").
+passport(ex:e3, "P2").
+visa(ex:e3, v).
+owl:sameAs(X, Y) :- passport(X, P), passport(Y, P).
+'''
+sparql-rl = '''
+DATA { ex:e1 ex:passport "P1" . ex:e2 ex:passport "P1" , "P2" . ex:e3 ex:passport "P2" ; ex:visa ex:v }
+RULE { ?x owl:sameAs ?y } WHERE { ?x ex:passport ?p . ?y ex:passport ?p }
+'''
+facts = '''
+ex:e1 owl:sameAs ex:e3 ; ex:visa ex:v .
+'''
+
+[[case]]
+id = "equality-has-no-more"
+title = "Equality of two things says nothing about a third"
+kind = "not-entails"
+follows = ["rdfox-stores:equality", "rdfox:equality", "features:equality"]
+why = "Anna and Ann are one. Ben knows her, which does not make Ben the same."
+rdfox = '''
+owl:sameAs[ex:anna, ex:ann] .
+ex:knows[ex:ben, ex:ann] .
+ex:Doctor[ex:anna] .
+'''
+classic = '''
+owl:sameAs(anna, ann).
+knows(ben, ann).
+ex:Doctor(anna).
+'''
+sparql-rl = '''
+DATA { ex:anna owl:sameAs ex:ann ; a ex:Doctor . ex:ben ex:knows ex:ann }
+'''
+facts = '''
+ex:ben a ex:Doctor .
+'''
+
+[[case]]
+id = "equality-with-not"
+title = "NOT does not go together with equality"
+level = "stratified"
+needs = ["equality"]
+fails = ["rdfox"]
+origin = "datalog-structural-model: src/ir/tests/equality_mode.rs"
+follows = ["rdfox:equality"]
+why = "The documentation says that a program with NOT or an aggregate is refused when equality is on. Other systems may define it, so only RDFox's notation is asked."
+data = '''
+ex:anna a ex:Guest .
+'''
+rdfox = '''
+ex:Late[?x] :- ex:Guest[?x], NOT ex:Paid[?x] .
+'''

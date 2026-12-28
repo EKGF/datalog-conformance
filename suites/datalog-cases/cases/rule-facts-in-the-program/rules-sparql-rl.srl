@@ -1,0 +1,5 @@
+# Facts in the program are conclusions, and rules use them.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x7-6-grammar
+PREFIX ex: <http://example.org/>
+DATA { ex:ben a ex:Member . ex:cas a ex:Member }
+RULE { ?x ex:has ex:card } WHERE { ?x a ex:Member }

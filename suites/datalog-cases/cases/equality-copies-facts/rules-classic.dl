@@ -1,0 +1,6 @@
+% With equality, all that is said of one is true of the other.
+% https://ekgf.org/datalog-conformance/features/#equality
+<http://www.w3.org/2002/07/owl#sameAs>(anna, ann).
+<http://example.org/Doctor>(anna).
+<http://example.org/lives-in>(ann, ghent).
+<http://example.org/doctor-in>(X, Y) :- <http://example.org/Doctor>(X), <http://example.org/lives-in>(X, Y).

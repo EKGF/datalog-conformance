@@ -1,0 +1,4 @@
+# Multiplication comes before addition.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x6-5-evaluation-of-a-rule
+PREFIX ex: <http://example.org/>
+RULE { ?x ex:total ?t } WHERE { ?x ex:pieces ?n ; ex:price ?p ; ex:sending ?s SET(?t := ?s + ?n * ?p) }

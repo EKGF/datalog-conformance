@@ -1,0 +1,3 @@
+% Read facts with three terms.
+% https://ekgf.org/datalog-conformance/classic/#facts
+<http://example.org/bus-to>(X, Y) :- trip(X, Y, bus).

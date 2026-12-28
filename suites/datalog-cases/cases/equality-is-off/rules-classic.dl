@@ -1,0 +1,3 @@
+% Without equality, owl:sameAs is a predicate like any other.
+% https://ekgf.org/datalog-conformance/classic/#equality
+alias(X, Y) :- <http://www.w3.org/2002/07/owl#sameAs>(X, Y).

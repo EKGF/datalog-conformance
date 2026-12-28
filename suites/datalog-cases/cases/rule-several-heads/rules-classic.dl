@@ -1,0 +1,5 @@
+% A rule can have more than one conclusion.
+% https://ekgf.org/datalog-conformance/classic/#rules
+employs(Y, X) :- <http://example.org/employed-by>(X, Y).
+<http://example.org/Employee>(X) :- <http://example.org/employed-by>(X, _).
+active(X, true) :- <http://example.org/employed-by>(X, _).

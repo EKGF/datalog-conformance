@@ -1,0 +1,1 @@
+<http://example.org/grandparent>[?x, ?z] :- <http://example.org/parent>[?x, ?y], <http://example.org/parent>[?y, ?z] .

@@ -1,0 +1,6 @@
+# A rule finds that two names are one thing.
+# https://ekgf.org/datalog-conformance/features/#equality
+PREFIX ex: <http://example.org/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+DATA { ex:e1 ex:passport "P1" . ex:e2 ex:passport "P1" , "P2" . ex:e3 ex:passport "P2" ; ex:visa ex:v }
+RULE { ?x owl:sameAs ?y } WHERE { ?x ex:passport ?p . ?y ex:passport ?p }

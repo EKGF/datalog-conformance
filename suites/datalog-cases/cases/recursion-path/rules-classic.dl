@@ -1,0 +1,4 @@
+% All places that can be reached, on a map with a circle.
+% https://ekgf.org/datalog-conformance/classic/#meaning
+reaches(X, Y) :- road(X, Y).
+reaches(X, Z) :- reaches(X, Y), road(Y, Z).

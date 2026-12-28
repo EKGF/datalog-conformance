@@ -1,0 +1,2 @@
+<http://example.org/reaches>[?x, ?y] :- <http://example.org/road>[?x, ?y] .
+<http://example.org/reaches>[?x, ?z] :- <http://example.org/reaches>[?x, ?y], <http://example.org/road>[?y, ?z] .

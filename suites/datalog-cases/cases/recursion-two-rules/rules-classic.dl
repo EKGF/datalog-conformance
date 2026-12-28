@@ -1,0 +1,4 @@
+% Two rules that need each other.
+% https://ekgf.org/datalog-conformance/classic/#meaning
+<http://example.org/Odd>(Y) :- <http://example.org/Even>(X), next(X, Y).
+<http://example.org/Even>(Y) :- <http://example.org/Odd>(X), next(X, Y).

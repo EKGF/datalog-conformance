@@ -1,0 +1,3 @@
+<http://example.org/kim> <http://example.org/age> "9"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/lee> <http://example.org/age> "18"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/max> <http://example.org/age> "70"^^<http://www.w3.org/2001/XMLSchema#integer> .

@@ -1,0 +1,1 @@
+<http://example.org/Wins>[?x] :- <http://example.org/move>[?x, ?y], NOT <http://example.org/Wins>[?y] .

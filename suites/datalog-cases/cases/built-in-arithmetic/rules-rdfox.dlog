@@ -1,0 +1,1 @@
+<http://example.org/total>[?x, ?t] :- <http://example.org/pieces>[?x, ?n], <http://example.org/price>[?x, ?p], <http://example.org/sending>[?x, ?s], BIND(?s + ?n * ?p AS ?t) .

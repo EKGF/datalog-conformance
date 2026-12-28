@@ -1,0 +1,153 @@
+# NOT, and the layers that it needs.
+
+[[case]]
+id = "negation-absent-fact"
+title = "NOT holds if the fact is absent"
+level = "stratified"
+follows = ["rdfox:negation-as-failure", "classic:not", "sparql-rl:x6-5-evaluation-of-a-rule"]
+why = "Anna and Ben are guests. Only Ben has paid, so Anna gets a reminder."
+data = '''
+ex:anna a ex:Guest .
+ex:ben a ex:Guest , ex:Paid .
+'''
+rdfox = '''
+ex:gets[?x, ex:reminder] :- ex:Guest[?x], NOT ex:Paid[?x] .
+'''
+classic = '''
+gets(X, reminder) :- ex:Guest(X), not ex:Paid(X).
+'''
+sparql-rl = '''
+RULE { ?x ex:gets ex:reminder } WHERE { ?x a ex:Guest NOT { ?x a ex:Paid } }
+'''
+facts = '''
+ex:anna ex:gets ex:reminder .
+'''
+
+[[case]]
+id = "negation-after-recursion"
+title = "NOT waits until the recursion before it is done"
+level = "stratified"
+member = ["stratified"]
+not-member = ["positive"]
+follows = ["rdfox:negation-as-failure", "rdfox:restrictions-on-rule-sets", "classic:layers", "sparql-rl:x4-4-stratification"]
+why = "From the depot, b and c can be reached, c only in two steps. d has only a road out. So d is cut off. If NOT is looked at too early, c is wrongly cut off as well."
+data = '''
+ex:depot ex:road ex:b .
+ex:b ex:road ex:c .
+ex:d ex:road ex:c .
+ex:b a ex:Town .
+ex:c a ex:Town .
+ex:d a ex:Town .
+'''
+rdfox = '''
+ex:CutOff[?x] :- ex:Town[?x], NOT ex:Served[?x] .
+ex:Served[?y] :- ex:Served[?x], ex:road[?x, ?y] .
+ex:Served[?y] :- ex:road[ex:depot, ?y] .
+'''
+classic = '''
+ex:CutOff(X) :- ex:Town(X), not ex:Served(X).
+ex:Served(Y) :- ex:Served(X), road(X, Y).
+ex:Served(Y) :- road(depot, Y).
+'''
+sparql-rl = '''
+RULE { ?x a ex:CutOff } WHERE { ?x a ex:Town NOT { ?x a ex:Served } }
+RULE { ?y a ex:Served } WHERE { ?x a ex:Served ; ex:road ?y }
+RULE { ?y a ex:Served } WHERE { ex:depot ex:road ?y }
+'''
+facts = '''
+ex:b a ex:Served .
+ex:c a ex:Served .
+ex:d a ex:CutOff .
+'''
+
+[[case]]
+id = "negation-three-layers"
+title = "Three layers, written from the last to the first"
+level = "stratified"
+follows = ["rdfox:restrictions-on-rule-sets", "classic:layers", "sparql-rl:x4-4-stratification"]
+why = "The item is no `a`, so it is `b`. So it is not `c`. So it is `d`. The order of the rules in the text means nothing."
+data = '''
+ex:item a ex:Item .
+'''
+rdfox = '''
+ex:D[?x] :- ex:Item[?x], NOT ex:C[?x] .
+ex:C[?x] :- ex:Item[?x], NOT ex:B[?x] .
+ex:B[?x] :- ex:Item[?x], NOT ex:A[?x] .
+'''
+classic = '''
+ex:D(X) :- ex:Item(X), not ex:C(X).
+ex:C(X) :- ex:Item(X), not ex:B(X).
+ex:B(X) :- ex:Item(X), not ex:A(X).
+'''
+sparql-rl = '''
+RULE { ?x a ex:D } WHERE { ?x a ex:Item NOT { ?x a ex:C } }
+RULE { ?x a ex:C } WHERE { ?x a ex:Item NOT { ?x a ex:B } }
+RULE { ?x a ex:B } WHERE { ?x a ex:Item NOT { ?x a ex:A } }
+'''
+facts = '''
+ex:item a ex:B , ex:D .
+'''
+
+[[case]]
+id = "negation-local-variable"
+title = "NOT with a variable of its own: no value at all may fit"
+level = "stratified"
+follows = ["rdfox:negation", "sparql-rl:x4-2-well-formedness-conditions"]
+why = "Anna has a child that is a minor and one that is not. Ben has only a child that is not. Cas has none. So Ben and Cas have no minor child. In the classic notation a variable in a NOT has to have a value, so it isn't asked."
+data = '''
+ex:anna a ex:Person ; ex:child ex:kim , ex:lee .
+ex:ben a ex:Person ; ex:child ex:max .
+ex:cas a ex:Person .
+ex:kim a ex:Minor .
+'''
+rdfox = '''
+ex:Free[?x] :- ex:Person[?x], NOT EXISTS ?y IN (ex:child[?x, ?y], ex:Minor[?y]) .
+'''
+sparql-rl = '''
+RULE { ?x a ex:Free } WHERE { ?x a ex:Person NOT { ?x ex:child ?y . ?y a ex:Minor } }
+'''
+facts = '''
+ex:ben a ex:Free .
+ex:cas a ex:Free .
+'''
+
+[[case]]
+id = "negation-by-value"
+title = "One predicate in two layers: a door without `shut` is `open`"
+level = "stratified"
+follows = ["rdfox:restrictions-on-rule-sets", "sparql-rl:x4-3-rule-dependency"]
+why = "The rule adds `state open` and looks for `state shut`. No fact is both, so the rule doesn't wait for itself. The left door is shut, so only the right one is open. In the classic notation, layers belong to predicates. There the rule waits for itself, so it isn't asked."
+data = '''
+ex:left a ex:Door ; ex:state ex:shut .
+ex:right a ex:Door .
+'''
+rdfox = '''
+ex:state[?x, ex:open] :- ex:Door[?x], NOT ex:state[?x, ex:shut] .
+'''
+sparql-rl = '''
+RULE { ?x ex:state ex:open } WHERE { ?x a ex:Door NOT { ?x ex:state ex:shut } }
+'''
+facts = '''
+ex:right ex:state ex:open .
+'''
+
+[[case]]
+id = "negation-circle"
+title = "A rule that waits for its own conclusion has no layers"
+level = "stratified"
+fails = ["rdfox", "classic", "sparql-rl"]
+not-member = ["stratified", "stratified-aggregates"]
+follows = ["rdfox:restrictions-on-rule-sets", "classic:layers", "sparql-rl:x4-4-stratification"]
+why = "Who wins depends on who doesn't win. No order of the rules is right, whatever the data is."
+data = '''
+ex:a ex:move ex:b .
+'''
+rdfox = '''
+ex:Wins[?x] :- ex:move[?x, ?y], NOT ex:Wins[?y] .
+'''
+classic = '''
+ex:Wins(X) :- move(X, Y), not ex:Wins(Y).
+'''
+sparql-rl = '''
+RULE { ?x a ex:Wins } WHERE { ?x ex:move ?y NOT { ?y a ex:Wins } }
+'''

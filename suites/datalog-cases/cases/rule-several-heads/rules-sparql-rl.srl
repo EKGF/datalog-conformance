@@ -1,0 +1,4 @@
+# A rule can have more than one conclusion.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x6-5-evaluation-of-a-rule
+PREFIX ex: <http://example.org/>
+RULE { ?y ex:employs ?x . ?x a ex:Employee ; ex:active true } WHERE { ?x ex:employed-by ?y }

@@ -1,0 +1,3 @@
+% A variable has a value only inside NOT.
+% https://ekgf.org/datalog-conformance/classic/#safe
+<http://example.org/Stranger>(X) :- not <http://example.org/Person>(X).

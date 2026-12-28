@@ -1,0 +1,3 @@
+% Read one named graph and write to another.
+% https://ekgf.org/datalog-conformance/classic/#facts
+quad(X, gets, Y, final) :- quad(X, asks, Y, draft).

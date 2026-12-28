@@ -1,0 +1,4 @@
+# A variable has a value only inside NOT.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x4-2-well-formedness-conditions
+PREFIX ex: <http://example.org/>
+RULE { ?x a ex:Stranger } WHERE { NOT { ?x a ex:Person } }

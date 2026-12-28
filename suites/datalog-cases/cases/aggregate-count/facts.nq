@@ -1,0 +1,3 @@
+<http://example.org/birch> <http://example.org/stands-in> <http://example.org/east-park> .
+<http://example.org/east-park> <http://example.org/trees> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/west-park> <http://example.org/trees> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .

@@ -1,0 +1,7 @@
+# A conclusion with three terms.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x6-5-evaluation-of-a-rule
+PREFIX ex: <http://example.org/>
+PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX conf: <urn:conformance:>
+RULE { [] conf:predicate ex:result ; rdf:_1 ?x ; rdf:_2 ?c ; rdf:_3 ?m }
+WHERE { ?x ex:took ?e . ?e ex:about ?c ; ex:mark ?m }

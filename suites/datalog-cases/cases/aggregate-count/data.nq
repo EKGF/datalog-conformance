@@ -1,0 +1,5 @@
+<http://example.org/ash> <http://example.org/stands-in> <http://example.org/west-park> .
+<http://example.org/birch> <http://example.org/in-grove> <http://example.org/grove> .
+<http://example.org/elm> <http://example.org/stands-in> <http://example.org/east-park> .
+<http://example.org/grove> <http://example.org/lies-in> <http://example.org/east-park> .
+<http://example.org/oak> <http://example.org/stands-in> <http://example.org/east-park> .

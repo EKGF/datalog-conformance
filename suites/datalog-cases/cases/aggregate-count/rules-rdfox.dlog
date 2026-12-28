@@ -1,0 +1,2 @@
+<http://example.org/trees>[?p, ?n] :- AGGREGATE(<http://example.org/stands-in>[?t, ?p] ON ?p BIND COUNT(?t) AS ?n) .
+<http://example.org/stands-in>[?t, ?p] :- <http://example.org/in-grove>[?t, ?g], <http://example.org/lies-in>[?g, ?p] .

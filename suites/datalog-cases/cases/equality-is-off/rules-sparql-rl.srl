@@ -1,0 +1,5 @@
+# Without equality, owl:sameAs is a predicate like any other.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x6-6-evaluation-of-a-rule-set
+PREFIX ex: <http://example.org/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+RULE { ?x ex:alias ?y } WHERE { ?x owl:sameAs ?y }

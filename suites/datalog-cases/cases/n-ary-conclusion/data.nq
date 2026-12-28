@@ -1,0 +1,3 @@
+<http://example.org/anna> <http://example.org/took> <http://example.org/exam> .
+<http://example.org/exam> <http://example.org/about> <http://example.org/logic> .
+<http://example.org/exam> <http://example.org/mark> "8"^^<http://www.w3.org/2001/XMLSchema#integer> .

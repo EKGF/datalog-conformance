@@ -1,0 +1,5 @@
+# Texts: join, count the characters, and capitals.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x6-5-evaluation-of-a-rule
+PREFIX ex: <http://example.org/>
+RULE { ?r ex:code ?c ; ex:length ?n ; ex:sign ?s }
+WHERE { ?r ex:wing ?w ; ex:door ?d SET(?c := CONCAT(?w, "-", ?d)) SET(?n := STRLEN(?c)) SET(?s := UCASE(?c)) }

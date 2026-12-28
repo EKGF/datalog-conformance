@@ -1,0 +1,3 @@
+<http://example.org/D>[?x] :- <http://example.org/Item>[?x], NOT <http://example.org/C>[?x] .
+<http://example.org/C>[?x] :- <http://example.org/Item>[?x], NOT <http://example.org/B>[?x] .
+<http://example.org/B>[?x] :- <http://example.org/Item>[?x], NOT <http://example.org/A>[?x] .

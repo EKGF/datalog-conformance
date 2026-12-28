@@ -1,0 +1,7 @@
+<http://example.org/anna> <http://example.org/child> <http://example.org/kim> .
+<http://example.org/anna> <http://example.org/child> <http://example.org/lee> .
+<http://example.org/anna> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Person> .
+<http://example.org/ben> <http://example.org/child> <http://example.org/max> .
+<http://example.org/ben> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Person> .
+<http://example.org/cas> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Person> .
+<http://example.org/kim> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Minor> .

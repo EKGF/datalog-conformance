@@ -1,0 +1,5 @@
+% Three layers, written from the last to the first.
+% https://ekgf.org/datalog-conformance/classic/#layers
+<http://example.org/D>(X) :- <http://example.org/Item>(X), not <http://example.org/C>(X).
+<http://example.org/C>(X) :- <http://example.org/Item>(X), not <http://example.org/B>(X).
+<http://example.org/B>(X) :- <http://example.org/Item>(X), not <http://example.org/A>(X).

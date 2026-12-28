@@ -1,0 +1,2 @@
+<http://example.org/Proud>[?x] :- <http://example.org/likes>[?x, ?x] .
+<http://example.org/TeaDrinker>[?x] :- <http://example.org/likes>[?x, <http://example.org/tea>] .

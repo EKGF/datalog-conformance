@@ -1,0 +1,5 @@
+% Equality of two things says nothing about a third.
+% https://ekgf.org/datalog-conformance/features/#equality
+<http://www.w3.org/2002/07/owl#sameAs>(anna, ann).
+knows(ben, ann).
+<http://example.org/Doctor>(anna).

@@ -1,0 +1,4 @@
+# A rule that waits for its own conclusion has no layers.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x4-4-stratification
+PREFIX ex: <http://example.org/>
+RULE { ?x a ex:Wins } WHERE { ?x ex:move ?y NOT { ?y a ex:Wins } }

@@ -1,0 +1,203 @@
+# Facts that are not triples in the default graph: named graphs, predicates with any number of terms, and new nodes.
+
+[[case]]
+id = "graph-read-and-write"
+title = "Read one named graph and write to another"
+level = "nonrecursive"
+needs = ["named-graphs"]
+follows = ["rdfox:named-graph-atom", "classic:facts"]
+why = "Only the graph `draft` is read, so only Anna is approved. The conclusion is in the graph `final`."
+data = '''
+ex:draft { ex:anna ex:asks ex:leave . }
+ex:old { ex:ben ex:asks ex:leave . }
+'''
+rdfox = '''
+ex:gets[?x, ?y] ex:final :- ex:asks[?x, ?y] ex:draft .
+'''
+classic = '''
+quad(X, gets, Y, final) :- quad(X, asks, Y, draft).
+'''
+facts = '''
+ex:final { ex:anna ex:gets ex:leave . }
+'''
+
+[[case]]
+id = "graph-as-variable"
+title = "The name of the graph is a variable"
+level = "nonrecursive"
+needs = ["named-graphs"]
+follows = ["rdfox:named-graph-atom", "classic:facts"]
+why = "Each graph says who is in it. The rule tells in the default graph where each person was found: Anna twice, Ben once."
+data = '''
+ex:monday { ex:anna a ex:Present . }
+ex:friday { ex:anna a ex:Present . ex:ben a ex:Present . }
+'''
+rdfox = '''
+ex:seen[?x, ?g] :- ex:Present[?x] ?g .
+'''
+classic = '''
+seen(X, G) :- quad(X, rdf:type, ex:Present, G).
+'''
+facts = '''
+ex:anna ex:seen ex:monday , ex:friday .
+ex:ben ex:seen ex:friday .
+'''
+
+[[case]]
+id = "graph-default-is-apart"
+title = "An atom without a graph reads only the default graph"
+level = "nonrecursive"
+needs = ["named-graphs"]
+follows = ["rdfox:default-graph-atom", "classic:facts"]
+why = "Ben is a member only in the named graph, so only Anna gets a card. Some systems let the default graph show all graphs together; then Ben gets one too."
+data = '''
+ex:anna a ex:Member .
+ex:archive { ex:ben a ex:Member . }
+'''
+rdfox = '''
+ex:has[?x, ex:card] :- ex:Member[?x] .
+'''
+classic = '''
+has(X, card) :- ex:Member(X).
+'''
+facts = '''
+ex:anna ex:has ex:card .
+'''
+
+[[case]]
+id = "n-ary-read"
+title = "Read facts with three terms"
+level = "nonrecursive"
+needs-of = { classic = ["n-ary"] }
+follows = ["rdfox:named-graphs-and-n-ary-relations", "classic:facts", "sparql-rl:x6-5-evaluation-of-a-rule"]
+why = "There are two trips: from a to b by bus, and from b to c by train. Only the first is by bus. In RDF, each trip is a node with three numbered places."
+data = '''
+_:t1 conf:predicate ex:trip ; rdf:_1 ex:a ; rdf:_2 ex:b ; rdf:_3 ex:bus .
+_:t2 conf:predicate ex:trip ; rdf:_1 ex:b ; rdf:_2 ex:c ; rdf:_3 ex:train .
+'''
+rdfox = '''
+ex:bus-to[?x, ?y] :- conf:predicate[?t, ex:trip], rdf:_1[?t, ?x], rdf:_2[?t, ?y], rdf:_3[?t, ex:bus] .
+'''
+classic = '''
+ex:bus-to(X, Y) :- trip(X, Y, bus).
+'''
+sparql-rl = '''
+RULE { ?x ex:bus-to ?y } WHERE { ?t conf:predicate ex:trip ; rdf:_1 ?x ; rdf:_2 ?y ; rdf:_3 ex:bus }
+'''
+facts = '''
+ex:a ex:bus-to ex:b .
+'''
+
+[[case]]
+id = "n-ary-conclusion"
+title = "A conclusion with three terms"
+level = "nonrecursive"
+needs = ["skolem-terms"]
+needs-of = { classic = ["n-ary"] }
+follows = ["rdfox-tables:skolem", "classic:facts", "sparql-rl:x6-5-evaluation-of-a-rule"]
+why = "One person, one course and one mark are one fact with three terms. In RDF, that fact is a new node with three numbered places."
+data = '''
+ex:anna ex:took ex:exam .
+ex:exam ex:about ex:logic ; ex:mark 8 .
+'''
+rdfox = '''
+conf:predicate[?r, ex:result], rdf:_1[?r, ?x], rdf:_2[?r, ?c], rdf:_3[?r, ?m] :-
+    ex:took[?x, ?e], ex:about[?e, ?c], ex:mark[?e, ?m], SKOLEM("result", ?x, ?c, ?m, ?r) .
+'''
+classic = '''
+result(X, C, M) :- took(X, E), about(E, C), mark(E, M).
+'''
+sparql-rl = '''
+RULE { [] conf:predicate ex:result ; rdf:_1 ?x ; rdf:_2 ?c ; rdf:_3 ?m }
+WHERE { ?x ex:took ?e . ?e ex:about ?c ; ex:mark ?m }
+'''
+facts = '''
+_:r conf:predicate ex:result ; rdf:_1 ex:anna ; rdf:_2 ex:logic ; rdf:_3 8 .
+'''
+
+[[case]]
+id = "n-ary-all-triples"
+title = "The relation of all triples, with the predicate as a term"
+level = "nonrecursive"
+needs = ["n-ary"]
+follows = ["rdfox:named-graphs-and-n-ary-relations", "classic:facts"]
+why = "The data uses two predicates, and one of them twice. Each is marked once."
+data = '''
+ex:a ex:p ex:b .
+ex:b ex:p ex:c .
+ex:c ex:q 1 .
+'''
+rdfox = '''
+ex:Used[?p] :- DefaultTriples(?s, ?p, ?o), FILTER(?p != rdf:type) .
+'''
+classic = '''
+ex:Used(P) :- triple(S, P, O), P != rdf:type.
+'''
+facts = '''
+ex:p a ex:Used .
+ex:q a ex:Used .
+'''
+
+[[case]]
+id = "skolem-new-node"
+title = "A new node for each solution"
+level = "nonrecursive"
+needs = ["skolem-terms"]
+origin = "inference-engine: a_blank_node_in_a_head_is_new_for_each_solution"
+follows = ["rdfox-tables:skolem", "sparql-rl:x6-5-evaluation-of-a-rule"]
+why = "There are two people without a file. Each gets one node, and the two nodes differ."
+data = '''
+ex:anna a ex:Patient .
+ex:ben a ex:Patient .
+'''
+rdfox = '''
+ex:File[?f], ex:of[?f, ?x] :- ex:Patient[?x], SKOLEM("file", ?x, ?f) .
+'''
+sparql-rl = '''
+RULE { [] a ex:File ; ex:of ?x } WHERE { ?x a ex:Patient }
+'''
+facts = '''
+_:a a ex:File ; ex:of ex:anna .
+_:b a ex:File ; ex:of ex:ben .
+'''
+
+[[case]]
+id = "skolem-same-parts"
+title = "The same parts give the same node, in every rule"
+level = "nonrecursive"
+needs = ["skolem-terms"]
+follows = ["rdfox-tables:skolem"]
+why = "Anna and Ben live in one house, so both rules make one node for it. Another text at the start gives another node, although the house is the same. A new node in SPARQL RL is never the same as one of another rule, so it isn't asked."
+data = '''
+ex:anna ex:lives-in ex:house .
+ex:ben ex:lives-in ex:house .
+'''
+rdfox = '''
+ex:household[?x, ?h] :- ex:lives-in[?x, ?p], SKOLEM("household", ?p, ?h) .
+ex:Household[?h] :- ex:lives-in[?x, ?p], SKOLEM("household", ?p, ?h) .
+ex:Garden[?g] :- ex:lives-in[?x, ?p], SKOLEM("garden", ?p, ?g) .
+'''
+facts = '''
+ex:anna ex:household _:h .
+ex:ben ex:household _:h .
+_:h a ex:Household .
+_:g a ex:Garden .
+'''
+
+[[case]]
+id = "skolem-parts-again"
+title = "From a new node back to its parts"
+level = "nonrecursive"
+needs = ["skolem-terms"]
+follows = ["rdfox-tables:skolem"]
+why = "The node was made from Anna and Monday, so both can be found again. Only this node was made with the text `visit`."
+data = '''
+ex:anna ex:came-on ex:monday .
+'''
+rdfox = '''
+ex:Visit[?v] :- ex:came-on[?x, ?d], SKOLEM("visit", ?x, ?d, ?v) .
+ex:visitor[?v, ?x], ex:day[?v, ?d] :- ex:Visit[?v], SKOLEM("visit", ?x, ?d, ?v) .
+'''
+facts = '''
+_:v a ex:Visit ; ex:visitor ex:anna ; ex:day ex:monday .
+'''

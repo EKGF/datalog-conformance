@@ -1,0 +1,5 @@
+# Count for each key, also over conclusions of other rules.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x4-3-rule-dependency
+PREFIX ex: <http://example.org/>
+RULE { ?p ex:trees ?n } WHERE { GROUP BY ?p { ?t ex:stands-in ?p } [ ?n := COUNT(?t) ] }
+RULE { ?t ex:stands-in ?p } WHERE { ?t ex:in-grove ?g . ?g ex:lies-in ?p }

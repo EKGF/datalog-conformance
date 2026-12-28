@@ -1,0 +1,6 @@
+<http://example.org/b> <http://example.org/road> <http://example.org/c> .
+<http://example.org/b> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Town> .
+<http://example.org/c> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Town> .
+<http://example.org/d> <http://example.org/road> <http://example.org/c> .
+<http://example.org/d> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Town> .
+<http://example.org/depot> <http://example.org/road> <http://example.org/b> .

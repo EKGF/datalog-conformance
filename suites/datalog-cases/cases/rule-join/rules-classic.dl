@@ -1,0 +1,3 @@
+% Two atoms with the same variable are joined.
+% https://ekgf.org/datalog-conformance/classic/#meaning
+grandparent(X, Z) :- parent(X, Y), parent(Y, Z).

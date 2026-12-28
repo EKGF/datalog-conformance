@@ -1,0 +1,7 @@
+<http://example.org/Person>[<http://example.org/anna>] .
+[<http://example.org/anna>, <http://example.org/age>, 30] .
+<http://example.org/adult>[?x, true], [?x, <http://example.org/label>, ?l] <http://example.org/labels> :-
+    <http://example.org/Person>[?x], [?x, <http://example.org/age>, ?n], FILTER(?n >= 18 && ?n < 150), BIND(CONCAT("adult ", STR(?x)) AS ?l) .
+<http://example.org/Alone>[?x] :- <http://example.org/Person>[?x], NOT EXISTS ?y, ?g IN (<http://example.org/knows>[?x, ?y], <http://example.org/knows>[?y, ?x] ?g) .
+<http://example.org/friends>[?x, ?n] :- AGGREGATE(<http://example.org/knows>[?x, ?y], <http://example.org/Person>[?y] ON ?x BIND COUNT(DISTINCT ?y) AS ?n) .
+<http://example.org/key>[?x, ?k] :- <http://example.org/Person>[?x], NOT <http://example.org/Alone>[?x], SKOLEM("key", ?x, ?k) .

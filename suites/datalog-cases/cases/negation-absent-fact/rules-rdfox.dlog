@@ -1,0 +1,1 @@
+<http://example.org/gets>[?x, <http://example.org/reminder>] :- <http://example.org/Guest>[?x], NOT <http://example.org/Paid>[?x] .

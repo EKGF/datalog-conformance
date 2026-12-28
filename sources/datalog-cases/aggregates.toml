@@ -1,0 +1,95 @@
+# Counting and adding up. The classic notation has no aggregates, because the systems that use it do not agree on one way to write them.
+
+[[case]]
+id = "aggregate-count"
+title = "Count for each key, also over conclusions of other rules"
+level = "stratified-aggregates"
+follows = ["rdfox:aggregate", "rdfox:aggregation", "sparql-rl:x4-3-rule-dependency"]
+why = "In the east park stand the oak and the elm, and the birch through its grove: three. In the west park stands the ash: one. The birch is only counted if the second rule is done before."
+data = '''
+ex:oak ex:stands-in ex:east-park .
+ex:elm ex:stands-in ex:east-park .
+ex:birch ex:in-grove ex:grove .
+ex:grove ex:lies-in ex:east-park .
+ex:ash ex:stands-in ex:west-park .
+'''
+rdfox = '''
+ex:trees[?p, ?n] :- AGGREGATE(ex:stands-in[?t, ?p] ON ?p BIND COUNT(?t) AS ?n) .
+ex:stands-in[?t, ?p] :- ex:in-grove[?t, ?g], ex:lies-in[?g, ?p] .
+'''
+sparql-rl = '''
+RULE { ?p ex:trees ?n } WHERE { GROUP BY ?p { ?t ex:stands-in ?p } [ ?n := COUNT(?t) ] }
+RULE { ?t ex:stands-in ?p } WHERE { ?t ex:in-grove ?g . ?g ex:lies-in ?p }
+'''
+facts = '''
+ex:birch ex:stands-in ex:east-park .
+ex:east-park ex:trees 3 .
+ex:west-park ex:trees 1 .
+'''
+
+[[case]]
+id = "aggregate-functions"
+title = "The sum, the least and the greatest value of each group"
+level = "stratified-aggregates"
+follows = ["rdfox:aggregate", "sparql-rl:x6-5-evaluation-of-a-rule"]
+why = "Order 1 has the prices 5, 7 and 5 on three lines: 17 together, at least 5 and at most 7. Both lines with 5 count, because they are different solutions. Order 2 has one line of 4."
+data = '''
+ex:order1 ex:line ex:line1 , ex:line2 , ex:line3 .
+ex:line1 ex:price 5 .
+ex:line2 ex:price 7 .
+ex:line3 ex:price 5 .
+ex:order2 ex:line ex:line4 .
+ex:line4 ex:price 4 .
+'''
+rdfox = '''
+ex:total[?o, ?sum], ex:least[?o, ?min], ex:most[?o, ?max] :-
+    AGGREGATE(ex:line[?o, ?l], ex:price[?l, ?p] ON ?o BIND SUM(?p) AS ?sum BIND MIN(?p) AS ?min BIND MAX(?p) AS ?max) .
+'''
+sparql-rl = '''
+RULE { ?o ex:total ?sum ; ex:least ?min ; ex:most ?max }
+WHERE { GROUP BY ?o { ?o ex:line ?l . ?l ex:price ?p } [ ?sum := SUM(?p), ?min := MIN(?p), ?max := MAX(?p) ] }
+'''
+origin = "inference-engine: each_function_reads_the_solutions_of_its_group"
+facts = '''
+ex:order1 ex:total 17 ; ex:least 5 ; ex:most 7 .
+ex:order2 ex:total 4 ; ex:least 4 ; ex:most 4 .
+'''
+
+[[case]]
+id = "aggregate-key-without-solutions"
+title = "A key without solutions has no group, so there is no count of 0"
+level = "stratified-aggregates"
+follows = ["rdfox:aggregate", "sparql-rl:x6-5-evaluation-of-a-rule"]
+why = "Groups are made from the solutions of the atoms. Club two has no member, so it is in no solution."
+data = '''
+ex:one a ex:Club ; ex:member ex:anna .
+ex:two a ex:Club .
+'''
+rdfox = '''
+ex:members[?c, ?n] :- ex:Club[?c], AGGREGATE(ex:member[?c, ?x] ON ?c BIND COUNT(?x) AS ?n) .
+'''
+sparql-rl = '''
+RULE { ?c ex:members ?n } WHERE { ?c a ex:Club . GROUP BY ?c { ?c ex:member ?x } [ ?n := COUNT(?x) ] }
+'''
+facts = '''
+ex:one ex:members 1 .
+'''
+
+[[case]]
+id = "aggregate-circle"
+title = "A rule that counts its own conclusions has no layers"
+level = "stratified-aggregates"
+fails = ["rdfox", "sparql-rl"]
+not-member = ["stratified-aggregates"]
+origin = "datalog-structural-model: src/ir/tests/aggregates.rs"
+follows = ["rdfox:restrictions-on-rule-sets", "sparql-rl:x4-4-stratification"]
+why = "Each new `linked` fact changes the number, and each new number is a new `linked` fact."
+data = '''
+ex:a ex:linked ex:b .
+'''
+rdfox = '''
+ex:linked[?x, ?n] :- AGGREGATE(ex:linked[?x, ?y] ON ?x BIND COUNT(?y) AS ?n) .
+'''
+sparql-rl = '''
+RULE { ?x ex:linked ?n } WHERE { GROUP BY ?x { ?x ex:linked ?y } [ ?n := COUNT(?y) ] }
+'''

@@ -1,0 +1,1 @@
+<http://example.org/one> <http://example.org/members> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .

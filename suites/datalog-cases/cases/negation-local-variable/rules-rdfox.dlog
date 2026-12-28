@@ -1,0 +1,1 @@
+<http://example.org/Free>[?x] :- <http://example.org/Person>[?x], NOT EXISTS ?y IN (<http://example.org/child>[?x, ?y], <http://example.org/Minor>[?y]) .

@@ -1,0 +1,4 @@
+# A key without solutions has no group, so there is no count of 0.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x6-5-evaluation-of-a-rule
+PREFIX ex: <http://example.org/>
+RULE { ?c ex:members ?n } WHERE { ?c a ex:Club . GROUP BY ?c { ?c ex:member ?x } [ ?n := COUNT(?x) ] }

@@ -1,0 +1,8 @@
+% A rule finds that two names are one thing.
+% https://ekgf.org/datalog-conformance/features/#equality
+passport(<http://example.org/e1>, "P1").
+passport(<http://example.org/e2>, "P1").
+passport(<http://example.org/e2>, "P2").
+passport(<http://example.org/e3>, "P2").
+visa(<http://example.org/e3>, v).
+<http://www.w3.org/2002/07/owl#sameAs>(X, Y) :- passport(X, P), passport(Y, P).

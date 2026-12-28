@@ -1,0 +1,3 @@
+<http://example.org/CutOff>[?x] :- <http://example.org/Town>[?x], NOT <http://example.org/Served>[?x] .
+<http://example.org/Served>[?y] :- <http://example.org/Served>[?x], <http://example.org/road>[?x, ?y] .
+<http://example.org/Served>[?y] :- <http://example.org/road>[<http://example.org/depot>, ?y] .

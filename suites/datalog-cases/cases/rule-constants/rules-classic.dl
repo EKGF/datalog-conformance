@@ -1,0 +1,4 @@
+% A constant matches only itself, and a variable that is there twice matches only one term.
+% https://ekgf.org/datalog-conformance/classic/#meaning
+<http://example.org/Proud>(X) :- likes(X, X).
+<http://example.org/TeaDrinker>(X) :- likes(X, tea).

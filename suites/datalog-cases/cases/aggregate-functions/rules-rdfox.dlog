@@ -1,0 +1,2 @@
+<http://example.org/total>[?o, ?sum], <http://example.org/least>[?o, ?min], <http://example.org/most>[?o, ?max] :-
+    AGGREGATE(<http://example.org/line>[?o, ?l], <http://example.org/price>[?l, ?p] ON ?o BIND SUM(?p) AS ?sum BIND MIN(?p) AS ?min BIND MAX(?p) AS ?max) .

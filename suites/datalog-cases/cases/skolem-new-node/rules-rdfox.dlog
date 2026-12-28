@@ -1,0 +1,1 @@
+<http://example.org/File>[?f], <http://example.org/of>[?f, ?x] :- <http://example.org/Patient>[?x], SKOLEM("file", ?x, ?f) .

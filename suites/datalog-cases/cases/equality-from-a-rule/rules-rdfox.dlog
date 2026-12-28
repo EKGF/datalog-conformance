@@ -1,0 +1,6 @@
+<http://example.org/passport>[<http://example.org/e1>, "P1"] .
+<http://example.org/passport>[<http://example.org/e2>, "P1"] .
+<http://example.org/passport>[<http://example.org/e2>, "P2"] .
+<http://example.org/passport>[<http://example.org/e3>, "P2"] .
+<http://example.org/visa>[<http://example.org/e3>, <http://example.org/v>] .
+<http://www.w3.org/2002/07/owl#sameAs>[?x, ?y] :- <http://example.org/passport>[?x, ?p], <http://example.org/passport>[?y, ?p] .

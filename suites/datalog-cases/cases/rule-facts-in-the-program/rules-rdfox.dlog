@@ -1,0 +1,3 @@
+<http://example.org/Member>[<http://example.org/ben>] .
+<http://example.org/Member>[<http://example.org/cas>] .
+<http://example.org/has>[?x, <http://example.org/card>] :- <http://example.org/Member>[?x] .

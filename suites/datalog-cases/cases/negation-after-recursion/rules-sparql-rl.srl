@@ -1,0 +1,6 @@
+# NOT waits until the recursion before it is done.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x4-4-stratification
+PREFIX ex: <http://example.org/>
+RULE { ?x a ex:CutOff } WHERE { ?x a ex:Town NOT { ?x a ex:Served } }
+RULE { ?y a ex:Served } WHERE { ?x a ex:Served ; ex:road ?y }
+RULE { ?y a ex:Served } WHERE { ex:depot ex:road ?y }

@@ -1,0 +1,1 @@
+<http://example.org/knows>[?x, ?y] :- <http://example.org/Person>[?x] .

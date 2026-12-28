@@ -1,0 +1,1 @@
+<http://example.org/linked>[?x, ?n] :- AGGREGATE(<http://example.org/linked>[?x, ?y] ON ?x BIND COUNT(?y) AS ?n) .

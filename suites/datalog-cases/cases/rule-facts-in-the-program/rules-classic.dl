@@ -1,0 +1,5 @@
+% Facts in the program are conclusions, and rules use them.
+% https://ekgf.org/datalog-conformance/classic/#rules
+<http://example.org/Member>(ben).
+<http://example.org/Member>(cas).
+has(X, card) :- <http://example.org/Member>(X).

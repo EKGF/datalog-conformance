@@ -1,0 +1,5 @@
+# A constant matches only itself, and a variable that is there twice matches only one term.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x6-5-evaluation-of-a-rule
+PREFIX ex: <http://example.org/>
+RULE { ?x a ex:Proud } WHERE { ?x ex:likes ?x }
+RULE { ?x a ex:TeaDrinker } WHERE { ?x ex:likes ex:tea }

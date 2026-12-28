@@ -1,0 +1,2 @@
+<http://example.org/Minor>[?x] :- <http://example.org/age>[?x, ?n], FILTER(?n < 18) .
+<http://example.org/Adult>[?x] :- <http://example.org/age>[?x, ?n], FILTER(?n >= 18) .

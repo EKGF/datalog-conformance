@@ -1,0 +1,4 @@
+# A rule that counts its own conclusions has no layers.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x4-4-stratification
+PREFIX ex: <http://example.org/>
+RULE { ?x ex:linked ?n } WHERE { GROUP BY ?x { ?x ex:linked ?y } [ ?n := COUNT(?y) ] }

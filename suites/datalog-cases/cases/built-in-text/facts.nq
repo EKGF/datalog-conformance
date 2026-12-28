@@ -1,0 +1,3 @@
+<http://example.org/kitchen> <http://example.org/code> "north-k2" .
+<http://example.org/kitchen> <http://example.org/length> "8"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/kitchen> <http://example.org/sign> "NORTH-K2" .

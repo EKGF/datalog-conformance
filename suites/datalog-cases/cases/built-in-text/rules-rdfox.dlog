@@ -1,0 +1,2 @@
+<http://example.org/code>[?r, ?c], <http://example.org/length>[?r, ?n], <http://example.org/sign>[?r, ?s] :-
+    <http://example.org/wing>[?r, ?w], <http://example.org/door>[?r, ?d], BIND(CONCAT(?w, "-", ?d) AS ?c), BIND(STRLEN(?c) AS ?n), BIND(UCASE(?c) AS ?s) .

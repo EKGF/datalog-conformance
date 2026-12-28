@@ -1,0 +1,3 @@
+<http://example.org/household>[?x, ?h] :- <http://example.org/lives-in>[?x, ?p], SKOLEM("household", ?p, ?h) .
+<http://example.org/Household>[?h] :- <http://example.org/lives-in>[?x, ?p], SKOLEM("household", ?p, ?h) .
+<http://example.org/Garden>[?g] :- <http://example.org/lives-in>[?x, ?p], SKOLEM("garden", ?p, ?g) .

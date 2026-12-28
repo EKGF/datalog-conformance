@@ -1,0 +1,4 @@
+# A new node for each solution.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x6-5-evaluation-of-a-rule
+PREFIX ex: <http://example.org/>
+RULE { [] a ex:File ; ex:of ?x } WHERE { ?x a ex:Patient }

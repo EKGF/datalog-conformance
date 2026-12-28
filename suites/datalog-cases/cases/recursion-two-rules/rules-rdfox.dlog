@@ -1,0 +1,2 @@
+<http://example.org/Odd>[?y] :- <http://example.org/Even>[?x], <http://example.org/next>[?x, ?y] .
+<http://example.org/Even>[?y] :- <http://example.org/Odd>[?x], <http://example.org/next>[?x, ?y] .

@@ -1,0 +1,1 @@
+<http://example.org/bus-to>[?x, ?y] :- <urn:conformance:predicate>[?t, <http://example.org/trip>], <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1>[?t, ?x], <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2>[?t, ?y], <http://www.w3.org/1999/02/22-rdf-syntax-ns#_3>[?t, <http://example.org/bus>] .

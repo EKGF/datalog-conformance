@@ -1,0 +1,5 @@
+# Equality of two things says nothing about a third.
+# https://ekgf.org/datalog-conformance/features/#equality
+PREFIX ex: <http://example.org/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+DATA { ex:anna owl:sameAs ex:ann ; a ex:Doctor . ex:ben ex:knows ex:ann }

@@ -1,0 +1,197 @@
+# Rules without NOT, aggregates or calculations: matching, and running until nothing is new.
+
+[[case]]
+id = "rule-join"
+title = "Two atoms with the same variable are joined"
+level = "nonrecursive"
+follows = ["rdfox:datalog", "classic:meaning", "sparql-rl:x6-5-evaluation-of-a-rule"]
+why = "Anna is a parent of Ben and Ben of Cas, so Anna is a grandparent of Cas. Ben has no grandchild, because Cas has no child."
+data = '''
+ex:anna ex:parent ex:ben .
+ex:ben ex:parent ex:cas .
+'''
+rdfox = '''
+ex:grandparent[?x, ?z] :- ex:parent[?x, ?y], ex:parent[?y, ?z] .
+'''
+classic = '''
+grandparent(X, Z) :- parent(X, Y), parent(Y, Z).
+'''
+sparql-rl = '''
+RULE { ?x ex:grandparent ?z } WHERE { ?x ex:parent ?y . ?y ex:parent ?z }
+'''
+facts = '''
+ex:anna ex:grandparent ex:cas .
+'''
+
+[[case]]
+id = "rule-spellings"
+title = "Each way to spell an atom means the same triple"
+level = "nonrecursive"
+follows = ["rdfox:default-graph-atom", "classic:facts", "sparql-rl:x7-6-grammar"]
+why = "All rules read the one triple `anna knows ben` or the type of Anna, and each adds a mark of its own. So a mark is lost if one spelling means something else."
+data = '''
+ex:anna a ex:Person ; ex:knows ex:ben .
+'''
+rdfox = '''
+ex:mark[?x, ex:short] :- ex:knows[?x, ?y] .
+[?x, ex:mark, ex:long] :- [?x, ex:knows, ?y] .
+ex:mark[?x, ex:short-class] :- ex:Person[?x] .
+ex:mark[?x, ex:long-class] :- [?x, rdf:type, ex:Person] .
+'''
+classic = '''
+mark(X, short) :- knows(X, _).
+triple(X, mark, long) :- triple(X, knows, _).
+mark(X, ex:short-class) :- ex:Person(X).
+mark(X, ex:long-class) :- triple(X, rdf:type, ex:Person).
+'''
+sparql-rl = '''
+RULE { ?x ex:mark ex:short } WHERE { ?x a ex:Person ; ex:knows ?y }
+RULE { ?x ex:mark ex:long } WHERE { ?x ex:knows ?y . }
+RULE { ?x ex:mark ex:short-class } WHERE { ?x a ex:Person }
+RULE { ?x ex:mark ex:long-class } WHERE { ?x rdf:type ex:Person }
+'''
+facts = '''
+ex:anna ex:mark ex:short , ex:long , ex:short-class , ex:long-class .
+'''
+
+[[case]]
+id = "rule-several-heads"
+title = "A rule can have more than one conclusion"
+level = "nonrecursive"
+follows = ["rdfox:datalog", "classic:rules", "sparql-rl:x6-5-evaluation-of-a-rule"]
+why = "Ben is employed by Acme. That gives one triple about Acme and two about Ben. The classic notation has one conclusion for each rule, so there are three rules."
+data = '''
+ex:ben ex:employed-by ex:acme .
+'''
+rdfox = '''
+ex:employs[?y, ?x], ex:Employee[?x], ex:active[?x, true] :- ex:employed-by[?x, ?y] .
+'''
+classic = '''
+employs(Y, X) :- ex:employed-by(X, Y).
+ex:Employee(X) :- ex:employed-by(X, _).
+active(X, true) :- ex:employed-by(X, _).
+'''
+sparql-rl = '''
+RULE { ?y ex:employs ?x . ?x a ex:Employee ; ex:active true } WHERE { ?x ex:employed-by ?y }
+'''
+facts = '''
+ex:acme ex:employs ex:ben .
+ex:ben a ex:Employee ; ex:active true .
+'''
+
+[[case]]
+id = "rule-constants"
+title = "A constant matches only itself, and a variable that is there twice matches only one term"
+level = "nonrecursive"
+follows = ["rdfox:datalog", "classic:meaning", "sparql-rl:x6-5-evaluation-of-a-rule"]
+why = "Only Anna likes herself. Only Ben likes tea: the text \"tea\" that Cas likes is another term than the IRI."
+data = '''
+ex:anna ex:likes ex:anna .
+ex:ben ex:likes ex:tea , ex:anna .
+ex:cas ex:likes "tea" .
+'''
+rdfox = '''
+ex:Proud[?x] :- ex:likes[?x, ?x] .
+ex:TeaDrinker[?x] :- ex:likes[?x, ex:tea] .
+'''
+classic = '''
+ex:Proud(X) :- likes(X, X).
+ex:TeaDrinker(X) :- likes(X, tea).
+'''
+sparql-rl = '''
+RULE { ?x a ex:Proud } WHERE { ?x ex:likes ?x }
+RULE { ?x a ex:TeaDrinker } WHERE { ?x ex:likes ex:tea }
+'''
+facts = '''
+ex:anna a ex:Proud .
+ex:ben a ex:TeaDrinker .
+'''
+
+[[case]]
+id = "rule-facts-in-the-program"
+title = "Facts in the program are conclusions, and rules use them"
+level = "nonrecursive"
+follows = ["rdfox:datalog", "classic:rules", "sparql-rl:x7-6-grammar"]
+why = "The program says that Ben and Cas are members. The data has Ben already, so only Cas is new. Both get a card."
+data = '''
+ex:ben a ex:Member .
+'''
+rdfox = '''
+ex:Member[ex:ben] .
+ex:Member[ex:cas] .
+ex:has[?x, ex:card] :- ex:Member[?x] .
+'''
+classic = '''
+ex:Member(ben).
+ex:Member(cas).
+has(X, card) :- ex:Member(X).
+'''
+sparql-rl = '''
+DATA { ex:ben a ex:Member . ex:cas a ex:Member }
+RULE { ?x ex:has ex:card } WHERE { ?x a ex:Member }
+'''
+facts = '''
+ex:cas a ex:Member .
+ex:ben ex:has ex:card .
+ex:cas ex:has ex:card .
+'''
+
+[[case]]
+id = "recursion-path"
+title = "All places that can be reached, on a map with a circle"
+level = "positive"
+member = ["positive", "stratified"]
+not-member = ["nonrecursive"]
+follows = ["rdfox:datalog", "classic:meaning", "sparql-rl:x6-6-evaluation-of-a-rule-set"]
+why = "a, b and c are a circle, so each of them reaches all three and d. d leads nowhere. That is 3 times 4 facts."
+data = '''
+ex:a ex:road ex:b .
+ex:b ex:road ex:c .
+ex:c ex:road ex:a , ex:d .
+'''
+rdfox = '''
+ex:reaches[?x, ?y] :- ex:road[?x, ?y] .
+ex:reaches[?x, ?z] :- ex:reaches[?x, ?y], ex:road[?y, ?z] .
+'''
+classic = '''
+reaches(X, Y) :- road(X, Y).
+reaches(X, Z) :- reaches(X, Y), road(Y, Z).
+'''
+sparql-rl = '''
+RULE { ?x ex:reaches ?y } WHERE { ?x ex:road ?y }
+RULE { ?x ex:reaches ?z } WHERE { ?x ex:reaches ?y . ?y ex:road ?z }
+'''
+facts = '''
+ex:a ex:reaches ex:a , ex:b , ex:c , ex:d .
+ex:b ex:reaches ex:a , ex:b , ex:c , ex:d .
+ex:c ex:reaches ex:a , ex:b , ex:c , ex:d .
+'''
+
+[[case]]
+id = "recursion-two-rules"
+title = "Two rules that need each other"
+level = "positive"
+follows = ["rdfox:datalog", "classic:meaning", "sparql-rl:x6-6-evaluation-of-a-rule-set"]
+why = "Step 0 is even. Each next step is the other one: 1 is odd, 2 is even, 3 is odd."
+data = '''
+ex:step-0 a ex:Even ; ex:next ex:step-1 .
+ex:step-1 ex:next ex:step-2 .
+ex:step-2 ex:next ex:step-3 .
+'''
+rdfox = '''
+ex:Odd[?y] :- ex:Even[?x], ex:next[?x, ?y] .
+ex:Even[?y] :- ex:Odd[?x], ex:next[?x, ?y] .
+'''
+classic = '''
+ex:Odd(Y) :- ex:Even(X), next(X, Y).
+ex:Even(Y) :- ex:Odd(X), next(X, Y).
+'''
+sparql-rl = '''
+RULE { ?y a ex:Odd } WHERE { ?x a ex:Even ; ex:next ?y }
+RULE { ?y a ex:Even } WHERE { ?x a ex:Odd ; ex:next ?y }
+'''
+facts = '''
+ex:step-1 a ex:Odd .
+ex:step-2 a ex:Even .
+ex:step-3 a ex:Odd .
+'''

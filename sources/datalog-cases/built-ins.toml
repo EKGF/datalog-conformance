@@ -1,0 +1,100 @@
+# Filters and calculated values.
+
+[[case]]
+id = "built-in-comparison"
+title = "Numbers are compared by value"
+level = "nonrecursive"
+needs = ["built-ins"]
+follows = ["rdfox:filter-atom", "classic:calculations", "sparql-rl:x6-5-evaluation-of-a-rule"]
+why = "9 is less than 18, and 18 and 70 are not. As texts, \"9\" would come after \"18\"."
+data = '''
+ex:kim ex:age 9 .
+ex:lee ex:age 18 .
+ex:max ex:age 70 .
+'''
+rdfox = '''
+ex:Minor[?x] :- ex:age[?x, ?n], FILTER(?n < 18) .
+ex:Adult[?x] :- ex:age[?x, ?n], FILTER(?n >= 18) .
+'''
+classic = '''
+ex:Minor(X) :- age(X, N), N < 18.
+ex:Adult(X) :- age(X, N), N >= 18.
+'''
+sparql-rl = '''
+RULE { ?x a ex:Minor } WHERE { ?x ex:age ?n FILTER(?n < 18) }
+RULE { ?x a ex:Adult } WHERE { ?x ex:age ?n FILTER(?n >= 18) }
+'''
+facts = '''
+ex:kim a ex:Minor .
+ex:lee a ex:Adult .
+ex:max a ex:Adult .
+'''
+
+[[case]]
+id = "built-in-arithmetic"
+title = "Multiplication comes before addition"
+level = "nonrecursive"
+needs = ["built-ins"]
+follows = ["rdfox:bind-atom", "classic:calculations", "sparql-rl:x6-5-evaluation-of-a-rule"]
+why = "3 pieces of 4 with 5 for sending is 3 * 4 + 5 = 17. Whole numbers give an xsd:integer."
+data = '''
+ex:order ex:pieces 3 ; ex:price 4 ; ex:sending 5 .
+'''
+rdfox = '''
+ex:total[?x, ?t] :- ex:pieces[?x, ?n], ex:price[?x, ?p], ex:sending[?x, ?s], BIND(?s + ?n * ?p AS ?t) .
+'''
+classic = '''
+total(X, T) :- pieces(X, N), price(X, P), sending(X, S), T = S + N * P.
+'''
+sparql-rl = '''
+RULE { ?x ex:total ?t } WHERE { ?x ex:pieces ?n ; ex:price ?p ; ex:sending ?s SET(?t := ?s + ?n * ?p) }
+'''
+facts = '''
+ex:order ex:total 17 .
+'''
+
+[[case]]
+id = "built-in-text"
+title = "Texts: join, count the characters, and capitals"
+level = "nonrecursive"
+needs = ["built-ins"]
+follows = ["rdfox:built-in-functions", "sparql-rl:x6-5-evaluation-of-a-rule"]
+why = "`north` and `k2` with a hyphen between have 5 + 1 + 2 = 8 characters. A hyphen and a digit have no capital. The classic notation has no functions for texts."
+data = '''
+ex:kitchen ex:wing "north" ; ex:door "k2" .
+'''
+rdfox = '''
+ex:code[?r, ?c], ex:length[?r, ?n], ex:sign[?r, ?s] :-
+    ex:wing[?r, ?w], ex:door[?r, ?d], BIND(CONCAT(?w, "-", ?d) AS ?c), BIND(STRLEN(?c) AS ?n), BIND(UCASE(?c) AS ?s) .
+'''
+sparql-rl = '''
+RULE { ?r ex:code ?c ; ex:length ?n ; ex:sign ?s }
+WHERE { ?r ex:wing ?w ; ex:door ?d SET(?c := CONCAT(?w, "-", ?d)) SET(?n := STRLEN(?c)) SET(?s := UCASE(?c)) }
+'''
+facts = '''
+ex:kitchen ex:code "north-k2" ; ex:length 8 ; ex:sign "NORTH-K2" .
+'''
+
+[[case]]
+id = "built-in-counter"
+title = "A rule that makes new numbers from its own conclusions, up to 4"
+level = "positive"
+needs = ["built-ins"]
+fails = ["sparql-rl"]
+follows = ["rdfox:bind-atom", "classic:calculations", "sparql-rl:x4-4-stratification"]
+why = "From 1 the rule makes 2, 3 and 4. Then the filter stops it. In SPARQL RL, a rule with SET runs once, after all rules that it reads. So it can't read its own conclusion."
+data = '''
+ex:clock ex:tick 1 .
+'''
+rdfox = '''
+ex:tick[?x, ?m] :- ex:tick[?x, ?n], FILTER(?n < 4), BIND(?n + 1 AS ?m) .
+'''
+classic = '''
+tick(X, M) :- tick(X, N), N < 4, M = N + 1.
+'''
+sparql-rl = '''
+RULE { ?x ex:tick ?m } WHERE { ?x ex:tick ?n FILTER(?n < 4) SET(?m := ?n + 1) }
+'''
+facts = '''
+ex:clock ex:tick 2 , 3 , 4 .
+'''

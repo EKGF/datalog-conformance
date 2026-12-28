@@ -1,0 +1,4 @@
+<http://example.org/anna> <http://example.org/mark> <http://example.org/long-class> .
+<http://example.org/anna> <http://example.org/mark> <http://example.org/long> .
+<http://example.org/anna> <http://example.org/mark> <http://example.org/short-class> .
+<http://example.org/anna> <http://example.org/mark> <http://example.org/short> .

@@ -1,0 +1,4 @@
+<http://example.org/step-0> <http://example.org/next> <http://example.org/step-1> .
+<http://example.org/step-0> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Even> .
+<http://example.org/step-1> <http://example.org/next> <http://example.org/step-2> .
+<http://example.org/step-2> <http://example.org/next> <http://example.org/step-3> .

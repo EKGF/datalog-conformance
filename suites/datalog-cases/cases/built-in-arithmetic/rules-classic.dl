@@ -1,0 +1,3 @@
+% Multiplication comes before addition.
+% https://ekgf.org/datalog-conformance/classic/#calculations
+total(X, T) :- pieces(X, N), price(X, P), sending(X, S), T = S + N * P.

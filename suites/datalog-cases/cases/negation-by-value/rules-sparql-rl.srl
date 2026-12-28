@@ -1,0 +1,4 @@
+# One predicate in two layers: a door without `shut` is `open`.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x4-3-rule-dependency
+PREFIX ex: <http://example.org/>
+RULE { ?x ex:state ex:open } WHERE { ?x a ex:Door NOT { ?x ex:state ex:shut } }

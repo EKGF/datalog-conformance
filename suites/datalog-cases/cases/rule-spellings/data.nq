@@ -1,0 +1,2 @@
+<http://example.org/anna> <http://example.org/knows> <http://example.org/ben> .
+<http://example.org/anna> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Person> .

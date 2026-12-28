@@ -1,0 +1,6 @@
+# With equality, all that is said of one is true of the other.
+# https://ekgf.org/datalog-conformance/features/#equality
+PREFIX ex: <http://example.org/>
+PREFIX owl: <http://www.w3.org/2002/07/owl#>
+DATA { ex:anna owl:sameAs ex:ann ; a ex:Doctor . ex:ann ex:lives-in ex:ghent }
+RULE { ?x ex:doctor-in ?y } WHERE { ?x a ex:Doctor ; ex:lives-in ?y }

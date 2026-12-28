@@ -1,0 +1,3 @@
+% NOT holds if the fact is absent.
+% https://ekgf.org/datalog-conformance/classic/#not
+gets(X, reminder) :- <http://example.org/Guest>(X), not <http://example.org/Paid>(X).

@@ -1,0 +1,5 @@
+% NOT waits until the recursion before it is done.
+% https://ekgf.org/datalog-conformance/classic/#layers
+<http://example.org/CutOff>(X) :- <http://example.org/Town>(X), not <http://example.org/Served>(X).
+<http://example.org/Served>(Y) :- <http://example.org/Served>(X), road(X, Y).
+<http://example.org/Served>(Y) :- road(depot, Y).

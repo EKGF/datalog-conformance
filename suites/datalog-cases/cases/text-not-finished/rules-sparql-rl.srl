@@ -1,0 +1,5 @@
+# The last rule stops halfway.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x7-6-grammar
+PREFIX ex: <http://example.org/>
+RULE { ?x a ex:Person } WHERE { ?x ex:knows ?y }
+RULE { ?y a ex:Person } WHERE { ?x ex:knows ?y

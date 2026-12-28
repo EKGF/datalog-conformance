@@ -1,0 +1,4 @@
+<http://example.org/anna> <http://example.org/likes> <http://example.org/anna> .
+<http://example.org/ben> <http://example.org/likes> <http://example.org/anna> .
+<http://example.org/ben> <http://example.org/likes> <http://example.org/tea> .
+<http://example.org/cas> <http://example.org/likes> "tea" .

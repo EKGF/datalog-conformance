@@ -1,0 +1,1 @@
+<http://example.org/counted>[?x, ?n] :- AGGREGATE(<http://example.org/member>[?c, ?x] ON ?c BIND COUNT(?x) AS ?n) .

@@ -1,0 +1,4 @@
+# A rule that makes new numbers from its own conclusions, up to 4.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x4-4-stratification
+PREFIX ex: <http://example.org/>
+RULE { ?x ex:tick ?m } WHERE { ?x ex:tick ?n FILTER(?n < 4) SET(?m := ?n + 1) }

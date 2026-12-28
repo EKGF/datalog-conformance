@@ -1,0 +1,3 @@
+<http://example.org/acme> <http://example.org/employs> <http://example.org/ben> .
+<http://example.org/ben> <http://example.org/active> "true"^^<http://www.w3.org/2001/XMLSchema#boolean> .
+<http://example.org/ben> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Employee> .

@@ -1,0 +1,1 @@
+<http://example.org/gets>[?x, ?y] <http://example.org/final> :- <http://example.org/asks>[?x, ?y] <http://example.org/draft> .

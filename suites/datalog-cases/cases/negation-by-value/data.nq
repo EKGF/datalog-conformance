@@ -1,0 +1,3 @@
+<http://example.org/left> <http://example.org/state> <http://example.org/shut> .
+<http://example.org/left> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Door> .
+<http://example.org/right> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Door> .

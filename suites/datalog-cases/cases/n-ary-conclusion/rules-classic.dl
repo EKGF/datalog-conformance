@@ -1,0 +1,3 @@
+% A conclusion with three terms.
+% https://ekgf.org/datalog-conformance/classic/#facts
+result(X, C, M) :- took(X, E), about(E, C), mark(E, M).

@@ -1,0 +1,3 @@
+<http://example.org/clock> <http://example.org/tick> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/clock> <http://example.org/tick> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<http://example.org/clock> <http://example.org/tick> "4"^^<http://www.w3.org/2001/XMLSchema#integer> .

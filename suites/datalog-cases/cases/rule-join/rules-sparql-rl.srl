@@ -1,0 +1,4 @@
+# Two atoms with the same variable are joined.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x6-5-evaluation-of-a-rule
+PREFIX ex: <http://example.org/>
+RULE { ?x ex:grandparent ?z } WHERE { ?x ex:parent ?y . ?y ex:parent ?z }

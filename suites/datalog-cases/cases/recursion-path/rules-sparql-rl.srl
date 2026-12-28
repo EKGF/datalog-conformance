@@ -1,0 +1,5 @@
+# All places that can be reached, on a map with a circle.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x6-6-evaluation-of-a-rule-set
+PREFIX ex: <http://example.org/>
+RULE { ?x ex:reaches ?y } WHERE { ?x ex:road ?y }
+RULE { ?x ex:reaches ?z } WHERE { ?x ex:reaches ?y . ?y ex:road ?z }

@@ -1,0 +1,3932 @@
+{
+  "format": 1,
+  "suite": {
+    "id": "datalog-cases",
+    "title": "Small cases for Datalog: which facts follow, in several ways of writing rules",
+    "source": "https://ekgf.org/datalog-conformance/cases/",
+    "retrieved": null,
+    "licence": "https://spdx.org/licenses/MIT",
+    "archive": null
+  },
+  "cases": [
+    {
+      "id": "aggregate-circle",
+      "name": "aggregate-circle",
+      "iri": null,
+      "title": "A rule that counts its own conclusions has no layers",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/aggregate-circle/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "0990916094f7e6cbf29a85eef0d287a9b24be52f2fbf4168ea69b9aa16808f03",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/aggregate-circle/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "200a1a8273b46abf184197ff94948a5800c9c793a8138840802b9b42bea36c20",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/aggregate-circle/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "e3dc64eb99fdcfad96d8fd4ff6df47bd6be6af4346dd8817c33d006c114934d6",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "aggregate-circle/rdfox",
+          "kind": "derive-fails",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "aggregate-circle/rdfox-not-member-stratified-aggregates",
+          "kind": "not-member",
+          "documents": [
+            "rules-rdfox"
+          ],
+          "profile": "datalog-stratified-aggregates",
+          "profiles": [
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "aggregate-circle/sparql-rl",
+          "kind": "derive-fails",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "aggregate-circle/sparql-rl-not-member-stratified-aggregates",
+          "kind": "not-member",
+          "documents": [
+            "rules-sparql-rl"
+          ],
+          "profile": "datalog-stratified-aggregates",
+          "profiles": [
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "aggregate-count",
+      "name": "aggregate-count",
+      "iri": null,
+      "title": "Count for each key, also over conclusions of other rules",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/aggregate-count/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "b981e3f666aa9a5b285487078ee2e8ba13260a7d510727ede6990a3b75cb6e95",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/aggregate-count/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "a3fea08190744b7b9d8f2f2012e2f9a3803e9cb0a8b0ce63cf7386c2d5d1f93b",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/aggregate-count/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "c97d70cb86cea0471420e9f8f7aa124050618aee9d681e953cbd44bd17d6718c",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/aggregate-count/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "4da7c32f524a5cdac597b97d0050f3279878d43eca8a44c194f4dc0521fe9ba1",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "aggregate-count/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "aggregate-count/sparql-rl",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "facts": "facts",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "aggregate-functions",
+      "name": "aggregate-functions",
+      "iri": null,
+      "title": "The sum, the least and the greatest value of each group",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/aggregate-functions/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "b4491067a65fbf3dc8bb5ec8fbc087316a37ba758a3eca05601e93c6e86c5d94",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/aggregate-functions/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "f2433b12b1b770ee1b107a90af04487409a3cf2ef74bb86e60f5a1e3c4e8d7de",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/aggregate-functions/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "33e45827948833986ccbad0ef5593d05f3b102b9377ee3fdb1f0865a4543b0b6",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/aggregate-functions/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "418d74d426d68ab7eb3b6afdbbc2ea46e9ca6ea22a025e5e1029adc5a923a9c2",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "aggregate-functions/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "aggregate-functions/sparql-rl",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "facts": "facts",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "aggregate-key-without-solutions",
+      "name": "aggregate-key-without-solutions",
+      "iri": null,
+      "title": "A key without solutions has no group, so there is no count of 0",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/aggregate-key-without-solutions/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "08eb4fa4b6855d248a9bdd951e5e260e578a2b79d7a63ece1cf2867a3ab104a6",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/aggregate-key-without-solutions/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "6045470454a0bdcf76cd68501dfd36c75758bb994ccf9fab6b91dca676d8e3f1",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/aggregate-key-without-solutions/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "ce5a1545f6ca77d652f632c41868e0e8125ba0f5690b66f372bd2f83d75b0e30",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/aggregate-key-without-solutions/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "afb9d248e66ff00390f0a6c40794491734c2a9b0286bd1ba8f911d1e2aa55645",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "aggregate-key-without-solutions/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "aggregate-key-without-solutions/sparql-rl",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "facts": "facts",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "built-in-arithmetic",
+      "name": "built-in-arithmetic",
+      "iri": null,
+      "title": "Multiplication comes before addition",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/built-in-arithmetic/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "b6dabdfc1a18990af97c0bd4c745eed83f49124cd70b082de0791bc8d1665cbd",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/built-in-arithmetic/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "2e3b34f3ca01196e5e046d3abf2935fe9a94b9c702d3be2a4d48183c5aaf4144",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/built-in-arithmetic/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "d68230bf236041699b7789d8e211e4a5b113a6f8028a92137c768d3bf32ce4d5",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/built-in-arithmetic/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "c386219f0685ec89897ae0b535b53c5edc7fc46b42fad6cdb472aa0d460b39c7",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/built-in-arithmetic/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "2b80fcf116e6c2054ecef497099ebf0688b7d16ca664a78a8f63e66a4c3afeff",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "built-in-arithmetic/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-built-ins"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "built-in-arithmetic/classic",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-classic",
+          "facts": "facts",
+          "profiles": [
+            "datalog-classic-syntax",
+            "datalog-built-ins"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "built-in-arithmetic/sparql-rl",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "facts": "facts",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-built-ins"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "built-in-comparison",
+      "name": "built-in-comparison",
+      "iri": null,
+      "title": "Numbers are compared by value",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/built-in-comparison/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "2f782814d72b8f571298c90bbda4d43a57dec82cdde7a9e1ea8e0b7b3fae3488",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/built-in-comparison/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "70a3c94ca106d5f9ddfc5d6ddcd8d6507551d8371a970602b30b5a726077d0db",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/built-in-comparison/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "0e373ac0f21aa28e827b8d024194a210f2442fc257e3624a778c6bd61e6f9549",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/built-in-comparison/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "9e3016d06b139cac7a4eff7ea3a9808d8e9ae7c61386b9718092ba839047e572",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/built-in-comparison/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "6213de260524aac0b9e26ce483c9022a8a625febfbd4d54d0614690c4dab187d",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "built-in-comparison/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-built-ins"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "built-in-comparison/classic",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-classic",
+          "facts": "facts",
+          "profiles": [
+            "datalog-classic-syntax",
+            "datalog-built-ins"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "built-in-comparison/sparql-rl",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "facts": "facts",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-built-ins"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "built-in-counter",
+      "name": "built-in-counter",
+      "iri": null,
+      "title": "A rule that makes new numbers from its own conclusions, up to 4",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/built-in-counter/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "306978d4dfe5f6b88b0515a9eccd5c341aaa17dcca3e94c72d1dfb74851c3d3c",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/built-in-counter/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "0916f15fa29f80bf071123643694b19c3780373962a9fdb55e58849db985fa69",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/built-in-counter/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "44616329e8bfa8c1ea53af828c80b5111104d258eb61e68598c68d92df8acfa4",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/built-in-counter/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "6bf6a9657f85179e7ec568d2e105554bfc5f44165f150ab388e2be92627df12c",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/built-in-counter/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "73be68c3514944834ffc4f9fad1606d31e663f66b5bc414a0a63d86cf6589c86",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "built-in-counter/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-built-ins"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "built-in-counter/classic",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-classic",
+          "facts": "facts",
+          "profiles": [
+            "datalog-classic-syntax",
+            "datalog-built-ins"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "built-in-counter/sparql-rl",
+          "kind": "derive-fails",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-built-ins"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "built-in-text",
+      "name": "built-in-text",
+      "iri": null,
+      "title": "Texts: join, count the characters, and capitals",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/built-in-text/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "0167d847a705b6b46317ee2ee30364cd49d3aee4e166b75a56852161d7a3792a",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/built-in-text/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "4b5085e7584e1cc41d50b397c26785312c0c40da34fcff199cc64824ba5c146a",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/built-in-text/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "47debfdafa6a9f27e1464a48c1e6532d1e5b4e4de2e48b44a3d941db5162b624",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/built-in-text/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "fedccfcbf94e6623e9ecef2b0ef3a9ba1cb2b7bafe75f134ab41273effad3b19",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "built-in-text/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-built-ins"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "built-in-text/sparql-rl",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "facts": "facts",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-built-ins"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "equality-copies-facts",
+      "name": "equality-copies-facts",
+      "iri": null,
+      "title": "With equality, all that is said of one is true of the other",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "rules-rdfox",
+          "path": "cases/equality-copies-facts/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "e76d7656b8a7058f16367bf260d10826126757f338028901a48a8881776f7f29",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/equality-copies-facts/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "2825fc459d01bfcd0f7d8cfdc3d20d8482fb2471ef8fe314502d538294fc8f21",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/equality-copies-facts/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "8fc0066f6885778b06b9fac901cc1e425f2cdfbdb9940787c7998d274e18f460",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/equality-copies-facts/facts.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "5d4c0666ef046dec7049b88a179a99bd14de32cfb3dca9d9ac68e46e037c2281",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "equality-copies-facts/rdfox",
+          "kind": "entails",
+          "premise": "rules-rdfox",
+          "premise_alternatives": [],
+          "goal": "facts",
+          "goal_alternatives": [],
+          "profiles": [
+            "datalog-equality"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "equality-copies-facts/classic",
+          "kind": "entails",
+          "premise": "rules-classic",
+          "premise_alternatives": [],
+          "goal": "facts",
+          "goal_alternatives": [],
+          "profiles": [
+            "datalog-equality"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "equality-copies-facts/sparql-rl",
+          "kind": "entails",
+          "premise": "rules-sparql-rl",
+          "premise_alternatives": [],
+          "goal": "facts",
+          "goal_alternatives": [],
+          "profiles": [
+            "datalog-equality"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "equality-from-a-rule",
+      "name": "equality-from-a-rule",
+      "iri": null,
+      "title": "A rule finds that two names are one thing",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "rules-rdfox",
+          "path": "cases/equality-from-a-rule/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "7937bec12a36f359a421c52393d9b491b367d1671f19e3eb977e5f16d54dcf7b",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/equality-from-a-rule/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "eddb131be3f715a998e5feb2e3c9d823dfcd83f2980c85dd8a57a400879292f9",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/equality-from-a-rule/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "e656a27c4079c4f3414b29f490298a64beeffa4774ca4cb7459c4be8e26456af",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/equality-from-a-rule/facts.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "057ebf7fe27a6f0b2c3f7036711d5d303cf01de14728ee89891cb5b1b6d65637",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "equality-from-a-rule/rdfox",
+          "kind": "entails",
+          "premise": "rules-rdfox",
+          "premise_alternatives": [],
+          "goal": "facts",
+          "goal_alternatives": [],
+          "profiles": [
+            "datalog-equality"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "equality-from-a-rule/classic",
+          "kind": "entails",
+          "premise": "rules-classic",
+          "premise_alternatives": [],
+          "goal": "facts",
+          "goal_alternatives": [],
+          "profiles": [
+            "datalog-equality"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "equality-from-a-rule/sparql-rl",
+          "kind": "entails",
+          "premise": "rules-sparql-rl",
+          "premise_alternatives": [],
+          "goal": "facts",
+          "goal_alternatives": [],
+          "profiles": [
+            "datalog-equality"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "equality-has-no-more",
+      "name": "equality-has-no-more",
+      "iri": null,
+      "title": "Equality of two things says nothing about a third",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "rules-rdfox",
+          "path": "cases/equality-has-no-more/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "5ed9b16fcb3e8943c10098de106489e272e4e4bf1883ef3948521842a6c38a28",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/equality-has-no-more/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "db2ef66dfca34176aa636a51722bb66d3dd215715f1519b44f4cd353f14c3270",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/equality-has-no-more/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "c1bbb85caa90b21358323483da49df0f7f1e6ff87d9154223ef10b7815650425",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/equality-has-no-more/facts.nt",
+          "media_type": "application/n-triples",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "9bdf5aa7e0e32b21871428564f5e90f0338ad123712b0c6ad44858916fc62cdb",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "equality-has-no-more/rdfox",
+          "kind": "not-entails",
+          "premise": "rules-rdfox",
+          "premise_alternatives": [],
+          "goal": "facts",
+          "goal_alternatives": [],
+          "profiles": [
+            "datalog-equality"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "equality-has-no-more/classic",
+          "kind": "not-entails",
+          "premise": "rules-classic",
+          "premise_alternatives": [],
+          "goal": "facts",
+          "goal_alternatives": [],
+          "profiles": [
+            "datalog-equality"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "equality-has-no-more/sparql-rl",
+          "kind": "not-entails",
+          "premise": "rules-sparql-rl",
+          "premise_alternatives": [],
+          "goal": "facts",
+          "goal_alternatives": [],
+          "profiles": [
+            "datalog-equality"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "equality-is-off",
+      "name": "equality-is-off",
+      "iri": null,
+      "title": "Without equality, owl:sameAs is a predicate like any other",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/equality-is-off/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "5ba3b3e64e4de982eddd613d128d0cefd8332d09e8d4b84b862f6775204f3b63",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/equality-is-off/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "9460afb6ac5c58fc38dc24d424fb256c9ab8d9c9e8030cf7a51b2aa2cf76640f",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/equality-is-off/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "8f6b7716a3e2f34d724dfb47780692c17cee1b97cc66e0e07fcc2b6c4b4c4dc8",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/equality-is-off/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "5e2d6fc39284e215e9a5481d7b5148c0fb4850494e2e5c0f91672e679d215a1c",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/equality-is-off/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "a4487c549d0bf4681df3c4159064eaffa592e324f2cb687f2342466cc1653aa8",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "equality-is-off/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-nonrecursive",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "equality-is-off/classic",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-classic",
+          "facts": "facts",
+          "profiles": [
+            "datalog-classic-syntax",
+            "datalog-nonrecursive",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "equality-is-off/sparql-rl",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "facts": "facts",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-nonrecursive",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "equality-with-not",
+      "name": "equality-with-not",
+      "iri": null,
+      "title": "NOT does not go together with equality",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/equality-with-not/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "2a958482ad80a625f8ea9a7f3e03b64c5583dd9c300325447cc62e7d84e8034f",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/equality-with-not/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "204d577ff4f97005f65a05fcf78f2f835a9f5fd1c43bc91840fcb70b80f09068",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "equality-with-not/rdfox",
+          "kind": "derive-fails",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "profiles": [
+            "datalog-equality"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "graph-as-variable",
+      "name": "graph-as-variable",
+      "iri": null,
+      "title": "The name of the graph is a variable",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/graph-as-variable/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "8b4838740b963fd7754de7585023561bdc4c675b0bcd6737fea31e04ba9e67f5",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/graph-as-variable/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "49459b2c93d86690050369dd3c69baab396c27f16406d38cdff0c0b0891f427a",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/graph-as-variable/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "05eac08bb43ebe6f2b2b32332beca7dc7a020eb2c9db658cc4f31fea51aaded2",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/graph-as-variable/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "8bd4a3444f280f8699b31579377a78764d99a6080df60c5d4cab65083f538605",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "graph-as-variable/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-named-graphs"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "graph-as-variable/classic",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-classic",
+          "facts": "facts",
+          "profiles": [
+            "datalog-classic-syntax",
+            "datalog-named-graphs"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "graph-default-is-apart",
+      "name": "graph-default-is-apart",
+      "iri": null,
+      "title": "An atom without a graph reads only the default graph",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/graph-default-is-apart/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "2119a164915987c1ad689ce492466b86812254f0742b296ebd2bbce5ee5e9028",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/graph-default-is-apart/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "c6fc22414ad4b1408819f9aaa9f04a1a3c1fcdaaa2b62a4801002417600494bc",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/graph-default-is-apart/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "3a002625d919f753a62f729edb613caa7d79cc644d0197d027f9057030454796",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/graph-default-is-apart/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "37206352a7f94ce80ff1c43bc2441441c55b7243d0519fa6d6a5df0caa60edb3",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "graph-default-is-apart/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-named-graphs"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "graph-default-is-apart/classic",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-classic",
+          "facts": "facts",
+          "profiles": [
+            "datalog-classic-syntax",
+            "datalog-named-graphs"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "graph-read-and-write",
+      "name": "graph-read-and-write",
+      "iri": null,
+      "title": "Read one named graph and write to another",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/graph-read-and-write/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "c336053e4cbb9ca4734925098f9763c53b33f8c51a12312c3291b4a29a6fe7b4",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/graph-read-and-write/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "aeb062e30da26a4e9ccff857fc114f4e9e19d93640b4319dd92880904215012c",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/graph-read-and-write/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "0a974c4458d4ab76dece99eecb7ac858ee1313c9d301ad7b97d64a1a9d7f76ef",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/graph-read-and-write/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "616d6678e60ef672ca9c88676610fe86832186bc68aa199c7cd05c88dc7a56e8",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "graph-read-and-write/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-named-graphs"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "graph-read-and-write/classic",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-classic",
+          "facts": "facts",
+          "profiles": [
+            "datalog-classic-syntax",
+            "datalog-named-graphs"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "n-ary-all-triples",
+      "name": "n-ary-all-triples",
+      "iri": null,
+      "title": "The relation of all triples, with the predicate as a term",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/n-ary-all-triples/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "1def3825d2bc485d870ffb2f7ae03789eb5dd8e8038b02c1779d4c805b69b985",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/n-ary-all-triples/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "f429527ae5409c36a6110a2eb32e42c4cd227ac71004ec12a5a985afb844e82c",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/n-ary-all-triples/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "658b3cbbace7748d625b988752d4eb8706f95db9b3ba0a74380f4840e7c20cb1",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/n-ary-all-triples/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "40e7091db1bf788f41acd2cbf3a72971472795e3066ba5f6d761629b876fc2d9",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "n-ary-all-triples/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-n-ary"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "n-ary-all-triples/classic",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-classic",
+          "facts": "facts",
+          "profiles": [
+            "datalog-classic-syntax",
+            "datalog-n-ary"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "n-ary-conclusion",
+      "name": "n-ary-conclusion",
+      "iri": null,
+      "title": "A conclusion with three terms",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/n-ary-conclusion/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "bf348db694ada07cf2f9651c07c740295cf12d60e0b215c3aedfed80286e6119",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/n-ary-conclusion/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "4044f7c9681364838a198bc085d0c50bf69ae3a1bd7858f53ae3551952ac21d4",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/n-ary-conclusion/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "1a33af611e0e87d7124e5ba9602a8b76292e40b9850a5be1cdd25bc16b81a884",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/n-ary-conclusion/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "bfc8e530bf7d41c9f0c272eaad8d168952a76aaa6f7e5bd4d6be61c02f772b17",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/n-ary-conclusion/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "7040101acc16f592ecf8111f2aaa1fc985c442b5c41207948d6f0a7aea73a7c3",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "n-ary-conclusion/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-skolem-terms"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "n-ary-conclusion/classic",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-classic",
+          "facts": "facts",
+          "profiles": [
+            "datalog-classic-syntax",
+            "datalog-n-ary"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "n-ary-conclusion/sparql-rl",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "facts": "facts",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-skolem-terms"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "n-ary-read",
+      "name": "n-ary-read",
+      "iri": null,
+      "title": "Read facts with three terms",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/n-ary-read/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "d25e65ccfa3bc8c75ca6aed3d6bcd795a61c5c9927a7ab86bbc85f00891349ad",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/n-ary-read/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "f7c7f4572dfbc229f8c8d0df98cd7bcc6b63268b6c10b9b16ed787654c5c70ff",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/n-ary-read/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "99848aec89583323b6efefb3ec3a4da7951713fc98c147e512a1749012dccb1f",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/n-ary-read/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "060eaba6824915fd2ba07c743be875954542a53fac71450d8cd4fbe89cb9cef4",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/n-ary-read/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "d085a5b73a153d342c9ba21a083f93742cf42c81bfe9c6c6e8be77399458121d",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "n-ary-read/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-nonrecursive",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "n-ary-read/classic",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-classic",
+          "facts": "facts",
+          "profiles": [
+            "datalog-classic-syntax",
+            "datalog-n-ary"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "n-ary-read/sparql-rl",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "facts": "facts",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-nonrecursive",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "negation-absent-fact",
+      "name": "negation-absent-fact",
+      "iri": null,
+      "title": "NOT holds if the fact is absent",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/negation-absent-fact/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "eed951db0e8b88c8c0483a6589e8d936a0eef5ce0ff7814b59e52642c497cebd",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/negation-absent-fact/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "3e124760c020b4a4039f0794a4b55421c811455a6f5b295f7e959d5576d2de52",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/negation-absent-fact/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "b073a2acad25b7c3e453e618b5c3def5788a562adad30f715068abba39971d2c",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/negation-absent-fact/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "eebe3d91e7173db8cd085d02410fffdbec3c00ac9baec0887d3a50a70dd84a4c",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/negation-absent-fact/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "69946be1fd18ddead6f79f21b5e09e3ac4dac39dd635e708e804739c3a27fb0f",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "negation-absent-fact/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "negation-absent-fact/classic",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-classic",
+          "facts": "facts",
+          "profiles": [
+            "datalog-classic-syntax",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "negation-absent-fact/sparql-rl",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "facts": "facts",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "negation-after-recursion",
+      "name": "negation-after-recursion",
+      "iri": null,
+      "title": "NOT waits until the recursion before it is done",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/negation-after-recursion/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "20c4c7171fadf6785750d2b8f9a421e7cad3275f25b0d8aca00a419027bcffcd",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/negation-after-recursion/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "4ed460f0cc0bf5fda14145caa42812813db7410c49ce6ba6ee3f7689a054cc9a",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/negation-after-recursion/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "36907cfbaed1fc2e9829fc18b83dd52ef01d76065a7ca9cedc89d2ddde02036e",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/negation-after-recursion/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "78670cac7a8edec62b3c5ab40fcdfd5bf9cdccb04c06ac28d3a3d8cbf37179da",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/negation-after-recursion/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "21e85e520370bf7848e23678a3f35216bc8407046752c461e62aa48ed7b54b71",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "negation-after-recursion/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "negation-after-recursion/rdfox-member-stratified",
+          "kind": "member",
+          "documents": [
+            "rules-rdfox"
+          ],
+          "profile": "datalog-stratified",
+          "profiles": [
+            "datalog-stratified"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "negation-after-recursion/rdfox-not-member-positive",
+          "kind": "not-member",
+          "documents": [
+            "rules-rdfox"
+          ],
+          "profile": "datalog-positive",
+          "profiles": [
+            "datalog-positive"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "negation-after-recursion/classic",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-classic",
+          "facts": "facts",
+          "profiles": [
+            "datalog-classic-syntax",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "negation-after-recursion/classic-member-stratified",
+          "kind": "member",
+          "documents": [
+            "rules-classic"
+          ],
+          "profile": "datalog-stratified",
+          "profiles": [
+            "datalog-stratified"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "negation-after-recursion/classic-not-member-positive",
+          "kind": "not-member",
+          "documents": [
+            "rules-classic"
+          ],
+          "profile": "datalog-positive",
+          "profiles": [
+            "datalog-positive"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "negation-after-recursion/sparql-rl",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "facts": "facts",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "negation-after-recursion/sparql-rl-member-stratified",
+          "kind": "member",
+          "documents": [
+            "rules-sparql-rl"
+          ],
+          "profile": "datalog-stratified",
+          "profiles": [
+            "datalog-stratified"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "negation-after-recursion/sparql-rl-not-member-positive",
+          "kind": "not-member",
+          "documents": [
+            "rules-sparql-rl"
+          ],
+          "profile": "datalog-positive",
+          "profiles": [
+            "datalog-positive"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "negation-by-value",
+      "name": "negation-by-value",
+      "iri": null,
+      "title": "One predicate in two layers: a door without `shut` is `open`",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/negation-by-value/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "5f46d13d6fdbed7dd51435e08d051274adc4db9f5f64952c92437159e842d638",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/negation-by-value/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "7714c8388fe49bb60e679bdac5dcd8ecbf7e90ec85d49810a9ce63bcb1757616",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/negation-by-value/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "f531d2df1b0f24b2b1abf113956fbe490179f0f195b1b6dfd4f51247a48e8529",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/negation-by-value/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "79fa0c12a7a25584f242c24dbf1afa7bdb22f15f6ee866900ffb810b6f26e179",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "negation-by-value/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "negation-by-value/sparql-rl",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "facts": "facts",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "negation-circle",
+      "name": "negation-circle",
+      "iri": null,
+      "title": "A rule that waits for its own conclusion has no layers",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/negation-circle/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "971b8fd6c6246a4eca0c4efbe0d18280c478d212c949b478d956ae0967465bfd",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/negation-circle/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "dfb1f07d0dfc66341c24ec6b98e2a385e9f97353769126c000bab5b74b9fee5c",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/negation-circle/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "5e94fa23b228a6bc5df6e7b9583c1cb583a679cb4ec80edf8d62cc680cc78d30",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/negation-circle/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "950530526e90021a980a01104ccf142be09ef5798970b6c678a301c8c0196bde",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "negation-circle/rdfox",
+          "kind": "derive-fails",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "negation-circle/rdfox-not-member-stratified",
+          "kind": "not-member",
+          "documents": [
+            "rules-rdfox"
+          ],
+          "profile": "datalog-stratified",
+          "profiles": [
+            "datalog-stratified"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "negation-circle/rdfox-not-member-stratified-aggregates",
+          "kind": "not-member",
+          "documents": [
+            "rules-rdfox"
+          ],
+          "profile": "datalog-stratified-aggregates",
+          "profiles": [
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "negation-circle/classic",
+          "kind": "derive-fails",
+          "data": "data",
+          "rules": "rules-classic",
+          "profiles": [
+            "datalog-classic-syntax",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "negation-circle/classic-not-member-stratified",
+          "kind": "not-member",
+          "documents": [
+            "rules-classic"
+          ],
+          "profile": "datalog-stratified",
+          "profiles": [
+            "datalog-stratified"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "negation-circle/classic-not-member-stratified-aggregates",
+          "kind": "not-member",
+          "documents": [
+            "rules-classic"
+          ],
+          "profile": "datalog-stratified-aggregates",
+          "profiles": [
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "negation-circle/sparql-rl",
+          "kind": "derive-fails",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "negation-circle/sparql-rl-not-member-stratified",
+          "kind": "not-member",
+          "documents": [
+            "rules-sparql-rl"
+          ],
+          "profile": "datalog-stratified",
+          "profiles": [
+            "datalog-stratified"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "negation-circle/sparql-rl-not-member-stratified-aggregates",
+          "kind": "not-member",
+          "documents": [
+            "rules-sparql-rl"
+          ],
+          "profile": "datalog-stratified-aggregates",
+          "profiles": [
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "negation-local-variable",
+      "name": "negation-local-variable",
+      "iri": null,
+      "title": "NOT with a variable of its own: no value at all may fit",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/negation-local-variable/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "2f49cfb2933915e6e5ff8dc2c6a54c72f390a32d47ba7d18a3ef5f6d44227fc7",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/negation-local-variable/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "2954d7fa212b5852def47df0d3e52ffec465272790da05ba63b1ba70f0f2f4db",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/negation-local-variable/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "3e0e2a1ed9536df30df12836a4fcaf62530c97e3e54722d14af2380886d25341",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/negation-local-variable/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "457fb0ccab5588e00625091ee6fad55c54a112ae9e23fd38fa8a60f1223b012a",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "negation-local-variable/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "negation-local-variable/sparql-rl",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "facts": "facts",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "negation-three-layers",
+      "name": "negation-three-layers",
+      "iri": null,
+      "title": "Three layers, written from the last to the first",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/negation-three-layers/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "401c26fbeae51af1ca5496a9988f3cb8924be6b6591f77cdf7b4cc35411c6f68",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/negation-three-layers/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "88bd44c5b00ad821bf755ed7985249b8cff893c6c5c6c8eb4ef06e5a45db0b33",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/negation-three-layers/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "1cc7c7381ad3af17d17114655e39245dad7a85626341cac40239f10dc3de87e7",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/negation-three-layers/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "0d0d1765efce2862a6e65870f346967fffe68b42fc9c6ebf9e700571928c7214",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/negation-three-layers/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "47a65d0e6b9dd2e76d5cde0e003dd5866914199b61196b8aa49fe5b5eeb81195",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "negation-three-layers/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "negation-three-layers/classic",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-classic",
+          "facts": "facts",
+          "profiles": [
+            "datalog-classic-syntax",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "negation-three-layers/sparql-rl",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "facts": "facts",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "recursion-path",
+      "name": "recursion-path",
+      "iri": null,
+      "title": "All places that can be reached, on a map with a circle",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/recursion-path/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "52e5e6be4f3b6715a913fdc1ed502cc845d2b7c2aed0beefab4f287f0c40eb74",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/recursion-path/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "6710e6fd36195e1df6450c71db8d6ce625a9c70be3dc4b08196320e6e8dba02c",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/recursion-path/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "c251c2480b6014817c84498fc25d7d0c89b3eb61c9e2b96d5c068db5d320eaf4",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/recursion-path/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "a9abadded6d18762d010e48d339188f8749a09d31079a21802414570f99d3e5b",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/recursion-path/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "0837d567e91c8778cfccd070cfe79271503a945063b24319a06ed73887caed4c",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "recursion-path/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "recursion-path/rdfox-member-positive",
+          "kind": "member",
+          "documents": [
+            "rules-rdfox"
+          ],
+          "profile": "datalog-positive",
+          "profiles": [
+            "datalog-positive"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "recursion-path/rdfox-member-stratified",
+          "kind": "member",
+          "documents": [
+            "rules-rdfox"
+          ],
+          "profile": "datalog-stratified",
+          "profiles": [
+            "datalog-stratified"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "recursion-path/rdfox-not-member-nonrecursive",
+          "kind": "not-member",
+          "documents": [
+            "rules-rdfox"
+          ],
+          "profile": "datalog-nonrecursive",
+          "profiles": [
+            "datalog-nonrecursive"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "recursion-path/classic",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-classic",
+          "facts": "facts",
+          "profiles": [
+            "datalog-classic-syntax",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "recursion-path/classic-member-positive",
+          "kind": "member",
+          "documents": [
+            "rules-classic"
+          ],
+          "profile": "datalog-positive",
+          "profiles": [
+            "datalog-positive"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "recursion-path/classic-member-stratified",
+          "kind": "member",
+          "documents": [
+            "rules-classic"
+          ],
+          "profile": "datalog-stratified",
+          "profiles": [
+            "datalog-stratified"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "recursion-path/classic-not-member-nonrecursive",
+          "kind": "not-member",
+          "documents": [
+            "rules-classic"
+          ],
+          "profile": "datalog-nonrecursive",
+          "profiles": [
+            "datalog-nonrecursive"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "recursion-path/sparql-rl",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "facts": "facts",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "recursion-path/sparql-rl-member-positive",
+          "kind": "member",
+          "documents": [
+            "rules-sparql-rl"
+          ],
+          "profile": "datalog-positive",
+          "profiles": [
+            "datalog-positive"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "recursion-path/sparql-rl-member-stratified",
+          "kind": "member",
+          "documents": [
+            "rules-sparql-rl"
+          ],
+          "profile": "datalog-stratified",
+          "profiles": [
+            "datalog-stratified"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "recursion-path/sparql-rl-not-member-nonrecursive",
+          "kind": "not-member",
+          "documents": [
+            "rules-sparql-rl"
+          ],
+          "profile": "datalog-nonrecursive",
+          "profiles": [
+            "datalog-nonrecursive"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "recursion-two-rules",
+      "name": "recursion-two-rules",
+      "iri": null,
+      "title": "Two rules that need each other",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/recursion-two-rules/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "68b2840bfe47fbd4fc3977d1a158f3a4f14fe7e5b20686490140c0a28c83124c",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/recursion-two-rules/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "0eca551d5eed9210195b8b234b911f7e6a302ebc7e25fa732cf53440309ffd3f",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/recursion-two-rules/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "f4793c1663214ea21711d5fc3ce4ad510ece01491531c77fe42f4eea98c2f6f1",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/recursion-two-rules/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "b20cb08d9a712cfa7ef83bf9df7d3850e3bfa31f888d647e0e044aa8e326cea9",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/recursion-two-rules/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "7f2a7a39c88fe4fbb73424ca508ca57d16360b0fab1206359a18f164ed4493ac",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "recursion-two-rules/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "recursion-two-rules/classic",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-classic",
+          "facts": "facts",
+          "profiles": [
+            "datalog-classic-syntax",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "recursion-two-rules/sparql-rl",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "facts": "facts",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rule-constants",
+      "name": "rule-constants",
+      "iri": null,
+      "title": "A constant matches only itself, and a variable that is there twice matches only one term",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/rule-constants/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "de2a85549107bedaa0adb6899f5c5b671190b64e61724c16839a3ef15d19667b",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/rule-constants/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "727f9ca3b1efc8233888b37b9fc6e27b983b3ccc4fb5d8c1e98b92e67cba11e2",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/rule-constants/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "0c3ebc5acde27eedfff65beafe63e8ee8ed512f8046460b72b4e139f8c2972a0",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/rule-constants/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "801e33c385a100294e7b2567af42d7dce4b9673228c1de01935eff80a22d7fbd",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/rule-constants/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "3c28bb25262e7782f9b524605c3e334d29945f42fc2a5917b3f0152dee09655d",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rule-constants/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-nonrecursive",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rule-constants/classic",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-classic",
+          "facts": "facts",
+          "profiles": [
+            "datalog-classic-syntax",
+            "datalog-nonrecursive",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rule-constants/sparql-rl",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "facts": "facts",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-nonrecursive",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rule-facts-in-the-program",
+      "name": "rule-facts-in-the-program",
+      "iri": null,
+      "title": "Facts in the program are conclusions, and rules use them",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/rule-facts-in-the-program/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "606c6adc1cd8225bf0fb8ae8662ac08055ddf1daa284e75a2c159b4330bacf19",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/rule-facts-in-the-program/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "35caf875bb9a32b22cc2c1d3ca2e7ff958be66cd4668981ea22d10956d6f7ce8",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/rule-facts-in-the-program/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "7e9b234f0553413f9c86ff7799e668245458e10069ae88e0215b03177fe41910",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/rule-facts-in-the-program/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "49fb9ffa9f05fd80c8bb095c2639a7e3b38022bab03bf8e2bd699c056168f9f3",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/rule-facts-in-the-program/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "2c92783870fa655f4bac55e6851688c317289dbd9769e957395183b8b8f118b7",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rule-facts-in-the-program/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-nonrecursive",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rule-facts-in-the-program/classic",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-classic",
+          "facts": "facts",
+          "profiles": [
+            "datalog-classic-syntax",
+            "datalog-nonrecursive",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rule-facts-in-the-program/sparql-rl",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "facts": "facts",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-nonrecursive",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rule-join",
+      "name": "rule-join",
+      "iri": null,
+      "title": "Two atoms with the same variable are joined",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/rule-join/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "2011edca9fae0027e4669f15e4eb5b947ad97c47f6ed91614ca9327f908fa8ee",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/rule-join/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "d865852d6086a779063cdb88a5c3fe3c6f0fde27bb1bfc47b0640490b9575c33",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/rule-join/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "f16fd35f5878c4f8008055a2e3808413240e9f59fad57760135e18c1dc16b99c",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/rule-join/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "75dd7267b41809999b574e2264b3fffc2bf95ab7041f6c23fda1dd4a0a336a33",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/rule-join/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "1ac82acf2c43e291b1325cd783110ee0b480f877ce8618d2609719e4537a58d1",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rule-join/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-nonrecursive",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rule-join/classic",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-classic",
+          "facts": "facts",
+          "profiles": [
+            "datalog-classic-syntax",
+            "datalog-nonrecursive",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rule-join/sparql-rl",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "facts": "facts",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-nonrecursive",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rule-several-heads",
+      "name": "rule-several-heads",
+      "iri": null,
+      "title": "A rule can have more than one conclusion",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/rule-several-heads/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "d0afaf1062f794efc8d5108fe85ebf971b3268d0f5162df4f4057adeeaf18aef",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/rule-several-heads/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "d183ef43df4a48ae037590e14d026d26eb23bf77695c87f5f9406a84b75be8d4",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/rule-several-heads/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "66827488b2e160cdc654db0ddd16dbe4bad2b898f72af2fc8db2e3aafc8a3243",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/rule-several-heads/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "6d91ea73dc56e99ba411d0c589621d91e5d1f6c3f590f6e5ae02487484fa6bf8",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/rule-several-heads/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "4c2402f1e57b49c10eab08effdc8de19e222e5233de82f5293ec5bd2cef97959",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rule-several-heads/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-nonrecursive",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rule-several-heads/classic",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-classic",
+          "facts": "facts",
+          "profiles": [
+            "datalog-classic-syntax",
+            "datalog-nonrecursive",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rule-several-heads/sparql-rl",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "facts": "facts",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-nonrecursive",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "rule-spellings",
+      "name": "rule-spellings",
+      "iri": null,
+      "title": "Each way to spell an atom means the same triple",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/rule-spellings/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "36e3bc97a23ba68f4c70886a05633a94f765307247817a04a43a3060a06f888c",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/rule-spellings/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "46e973f53cc67d7722506cfe4a0c48cbbb29db4a25ac9793b9cba575d0d962cf",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/rule-spellings/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "778ce38de59a25db35d1a336ef257892b93f263c76bc0233dced8132f33fad5f",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/rule-spellings/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "917513144b11c8f3ed3598ff5cdb6fd0846a99f8d88024f3158cec2bac55abb1",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/rule-spellings/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "2ddccabf364093edcbe8b1626638f3125b85519f9f02cbc277a2645f243420b0",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rule-spellings/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-nonrecursive",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rule-spellings/classic",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-classic",
+          "facts": "facts",
+          "profiles": [
+            "datalog-classic-syntax",
+            "datalog-nonrecursive",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rule-spellings/sparql-rl",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "facts": "facts",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-nonrecursive",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "skolem-new-node",
+      "name": "skolem-new-node",
+      "iri": null,
+      "title": "A new node for each solution",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/skolem-new-node/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "9c5facd5c9535dd25bc58d27c3ed45ed3b401b9f291d4cbc7025d72f6b3daea3",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/skolem-new-node/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "4fd7022b5b990fc338464dbda3504c24975ee7fac189888bbf97602c6f28c8ff",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/skolem-new-node/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "28df03dc48b208fa0992dea4820d44d2a4d85f4a9fc897cb7a14eeb0b75d0797",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/skolem-new-node/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "0e81e2d3cd4a39abfbd3499b9ec03dd95c1dc0180b2141c9de779ca79d06b849",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "skolem-new-node/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-skolem-terms"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "skolem-new-node/sparql-rl",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "facts": "facts",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-skolem-terms"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "skolem-parts-again",
+      "name": "skolem-parts-again",
+      "iri": null,
+      "title": "From a new node back to its parts",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/skolem-parts-again/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "9d0cea4561bc8cb9be480fe09f82df5c1ed43d8516b49fa4ddd2e890a0107032",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/skolem-parts-again/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "896d2ff013cf74cab9b928961ba463dc9838530d42fb131b1fb60ee7d3438c21",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/skolem-parts-again/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "3d3cc922982ea57fb7859f3efdb345597b8e2c358e6dd6c81a169904d9e06074",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "skolem-parts-again/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-skolem-terms"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "skolem-same-parts",
+      "name": "skolem-same-parts",
+      "iri": null,
+      "title": "The same parts give the same node, in every rule",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/skolem-same-parts/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "5029c71376b77da28e86b24f26eca39699f7a31d484fb4c5aaedae527ca2591c",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/skolem-same-parts/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "f3955dfa99d6330f194d7ee7417d077995f2f9875a1accad9befcb27a163cec6",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/skolem-same-parts/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "557716566056cfd2981f351ac2a64087ee84a8765ee807e27de045b01b2d1e67",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "skolem-same-parts/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-skolem-terms"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "text-not-finished",
+      "name": "text-not-finished",
+      "iri": null,
+      "title": "The last rule stops halfway",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "rules-rdfox",
+          "path": "cases/text-not-finished/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "86805982f730a0c5458ee9566bc2ccf08e300571fee0b825e33df469e8ebc951",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/text-not-finished/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "03d683b87d9577e4484cf33037cf0dd56ce68cf0a4812266d184eea50f3f49fd",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/text-not-finished/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "50c43ca078dfd15aac04279fd2e9feefc42c42cf33f5a05cc209f61f00f95747",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "text-not-finished/rdfox",
+          "kind": "refuse",
+          "document": "rules-rdfox",
+          "profiles": [
+            "compat-rdfox-7.7-datalog"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "text-not-finished/classic",
+          "kind": "refuse",
+          "document": "rules-classic",
+          "profiles": [
+            "datalog-classic-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "text-not-finished/sparql-rl",
+          "kind": "refuse",
+          "document": "rules-sparql-rl",
+          "profiles": [
+            "sparql12-rl"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "text-with-everything",
+      "name": "text-with-everything",
+      "iri": null,
+      "title": "One text with every part of the notation that the cases use",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "rules-rdfox",
+          "path": "cases/text-with-everything/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "bd2e79601ee92d0af7ff753971f60701496a3fa1dc220a1d61f9d7c3f85e18e3",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/text-with-everything/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "99d22362aac0969dc0411408e0b4a2049eb95a9cadc61f39c75acfad615274ea",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/text-with-everything/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "9ff3fcc91987a4336e444cc6e32193dd00d4dce50c0cd631594730c5514ee169",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "text-with-everything/rdfox",
+          "kind": "read",
+          "document": "rules-rdfox",
+          "profiles": [
+            "compat-rdfox-7.7-datalog"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "text-with-everything/classic",
+          "kind": "read",
+          "document": "rules-classic",
+          "profiles": [
+            "datalog-classic-syntax"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "text-with-everything/sparql-rl",
+          "kind": "read",
+          "document": "rules-sparql-rl",
+          "profiles": [
+            "sparql12-rl"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "unsafe-conclusion",
+      "name": "unsafe-conclusion",
+      "iri": null,
+      "title": "A variable of the conclusion has no value",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/unsafe-conclusion/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "43b52f806ddd8d04746505d4845faf86f259ab0f13d04e42fdaec30a72ec7af8",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/unsafe-conclusion/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "967c999dc57835c5cea244e8801f2d9a4eff50929f7dd3612e8ae30127c0b712",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/unsafe-conclusion/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "4d4f3a92512cba71de717af093dc4cf343e48bd70d5d010ceb72c4261cf24863",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/unsafe-conclusion/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "0c07f0ac5654fce87961e3c8338b45346bf778786c4566024196c6b62263dd11",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "unsafe-conclusion/rdfox",
+          "kind": "derive-fails",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-nonrecursive",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "unsafe-conclusion/classic",
+          "kind": "derive-fails",
+          "data": "data",
+          "rules": "rules-classic",
+          "profiles": [
+            "datalog-classic-syntax",
+            "datalog-nonrecursive",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "unsafe-conclusion/sparql-rl",
+          "kind": "derive-fails",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-nonrecursive",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "unsafe-inside-a-group",
+      "name": "unsafe-inside-a-group",
+      "iri": null,
+      "title": "A variable of a group that is not a key has no value outside",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/unsafe-inside-a-group/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "8e22a770be102310fb3ea8b2666aa0c0fe772188ded3ed4fc1162bb7c90b0648",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/unsafe-inside-a-group/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "0e611165cc1732a7000c904becfb5b25568c8cf3dabbb4a360d0675fbf4c7ae0",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/unsafe-inside-a-group/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "9e6fbf07b759d5bd3099d699a2758ae3932e56c611ecf2929376933715cad704",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "unsafe-inside-a-group/rdfox",
+          "kind": "derive-fails",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "unsafe-inside-a-group/sparql-rl",
+          "kind": "derive-fails",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
+      "id": "unsafe-not",
+      "name": "unsafe-not",
+      "iri": null,
+      "title": "A variable has a value only inside NOT",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/unsafe-not/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "43b52f806ddd8d04746505d4845faf86f259ab0f13d04e42fdaec30a72ec7af8",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/unsafe-not/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "78d3d98db25427a13dbd9a580a3ca219fd06c53073c5d327b935e2ab84e2e118",
+          "derived_from": null
+        },
+        {
+          "name": "rules-classic",
+          "path": "cases/unsafe-not/rules-classic.dl",
+          "media_type": "application/x-datalog-classic",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "52f540daacaf32583dbe283cd9f57f5c28c540e25592ec9ab7fcdaec61a8fa4c",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/unsafe-not/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "5fcb140d60c8a9ac4c2a672045fef1d89a47615e8a6a825234d18a3624554018",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "unsafe-not/rdfox",
+          "kind": "derive-fails",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "unsafe-not/classic",
+          "kind": "derive-fails",
+          "data": "data",
+          "rules": "rules-classic",
+          "profiles": [
+            "datalog-classic-syntax",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "unsafe-not/sparql-rl",
+          "kind": "derive-fails",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    }
+  ],
+  "errata": []
+}

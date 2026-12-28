@@ -1,0 +1,3 @@
+% A rule that waits for its own conclusion has no layers.
+% https://ekgf.org/datalog-conformance/classic/#layers
+<http://example.org/Wins>(X) :- move(X, Y), not <http://example.org/Wins>(Y).

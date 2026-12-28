@@ -1,0 +1,2 @@
+<urn:conformance:predicate>[?r, <http://example.org/result>], <http://www.w3.org/1999/02/22-rdf-syntax-ns#_1>[?r, ?x], <http://www.w3.org/1999/02/22-rdf-syntax-ns#_2>[?r, ?c], <http://www.w3.org/1999/02/22-rdf-syntax-ns#_3>[?r, ?m] :-
+    <http://example.org/took>[?x, ?e], <http://example.org/about>[?e, ?c], <http://example.org/mark>[?e, ?m], SKOLEM("result", ?x, ?c, ?m, ?r) .

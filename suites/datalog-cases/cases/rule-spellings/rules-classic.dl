@@ -1,0 +1,6 @@
+% Each way to spell an atom means the same triple.
+% https://ekgf.org/datalog-conformance/classic/#facts
+mark(X, short) :- knows(X, _).
+triple(X, mark, long) :- triple(X, knows, _).
+mark(X, <http://example.org/short-class>) :- <http://example.org/Person>(X).
+mark(X, <http://example.org/long-class>) :- triple(X, <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, <http://example.org/Person>).

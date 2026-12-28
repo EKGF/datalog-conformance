@@ -1,0 +1,2 @@
+<http://example.org/e1> <http://example.org/visa> <http://example.org/v> .
+<http://example.org/e1> <http://www.w3.org/2002/07/owl#sameAs> <http://example.org/e3> .

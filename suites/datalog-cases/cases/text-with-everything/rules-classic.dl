@@ -1,0 +1,10 @@
+% One text with every part of the notation that the cases use.
+% https://ekgf.org/datalog-conformance/classic/#rules
+% A remark goes to the end of its line.
+<http://example.org/Person>(anna).
+age(anna, 30).
+adult(X, true) :- <http://example.org/Person>(X), age(X, N), N >= 18, N < 150.
+trip(X, Y, "by bus") :- road(X, Y), X != Y.
+quad(X, knows, Y, now) :- triple(X, knows, Y), not blocks(Y, X).
+later(X, M) :- age(X, N), M = (N + 1) * 2.
+alarm :- trip(_, _, "by bus").

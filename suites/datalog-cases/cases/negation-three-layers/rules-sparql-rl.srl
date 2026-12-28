@@ -1,0 +1,6 @@
+# Three layers, written from the last to the first.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x4-4-stratification
+PREFIX ex: <http://example.org/>
+RULE { ?x a ex:D } WHERE { ?x a ex:Item NOT { ?x a ex:C } }
+RULE { ?x a ex:C } WHERE { ?x a ex:Item NOT { ?x a ex:B } }
+RULE { ?x a ex:B } WHERE { ?x a ex:Item NOT { ?x a ex:A } }

@@ -1,0 +1,5 @@
+# The sum, the least and the greatest value of each group.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x6-5-evaluation-of-a-rule
+PREFIX ex: <http://example.org/>
+RULE { ?o ex:total ?sum ; ex:least ?min ; ex:most ?max }
+WHERE { GROUP BY ?o { ?o ex:line ?l . ?l ex:price ?p } [ ?sum := SUM(?p), ?min := MIN(?p), ?max := MAX(?p) ] }

@@ -1,0 +1,113 @@
+# Rules that can be read, but have no result; and texts that are not in the notation.
+
+[[case]]
+id = "unsafe-conclusion"
+title = "A variable of the conclusion has no value"
+level = "nonrecursive"
+fails = ["rdfox", "classic", "sparql-rl"]
+origin = "datalog-structural-model: src/ir/tests/safety.rs"
+follows = ["rdfox:the-rule-language-of-rdfox", "classic:safe", "sparql-rl:x4-2-well-formedness-conditions"]
+why = "Nothing says which ?y is meant. The conclusion would hold for everything."
+data = '''
+ex:anna a ex:Person .
+'''
+rdfox = '''
+ex:knows[?x, ?y] :- ex:Person[?x] .
+'''
+classic = '''
+knows(X, Y) :- ex:Person(X).
+'''
+sparql-rl = '''
+RULE { ?x ex:knows ?y } WHERE { ?x a ex:Person }
+'''
+
+[[case]]
+id = "unsafe-not"
+title = "A variable has a value only inside NOT"
+level = "stratified"
+fails = ["rdfox", "classic", "sparql-rl"]
+origin = "datalog-structural-model: tests/scoped_negation.rs"
+follows = ["rdfox:negation", "classic:safe", "sparql-rl:x4-2-well-formedness-conditions"]
+why = "NOT gives no values. So nothing says which ?x is meant in the conclusion."
+data = '''
+ex:anna a ex:Person .
+'''
+rdfox = '''
+ex:Stranger[?x] :- NOT ex:Person[?x] .
+'''
+classic = '''
+ex:Stranger(X) :- not ex:Person(X).
+'''
+sparql-rl = '''
+RULE { ?x a ex:Stranger } WHERE { NOT { ?x a ex:Person } }
+'''
+
+[[case]]
+id = "unsafe-inside-a-group"
+title = "A variable of a group that is not a key has no value outside"
+level = "stratified-aggregates"
+fails = ["rdfox", "sparql-rl"]
+origin = "datalog-structural-model: src/ir/tests/aggregates.rs"
+follows = ["rdfox:aggregate", "sparql-rl:x4-2-well-formedness-conditions"]
+why = "?x stands for each member in turn. After the counting, there is no ?x any more."
+data = '''
+ex:club ex:member ex:anna .
+'''
+rdfox = '''
+ex:counted[?x, ?n] :- AGGREGATE(ex:member[?c, ?x] ON ?c BIND COUNT(?x) AS ?n) .
+'''
+sparql-rl = '''
+RULE { ?x ex:counted ?n } WHERE { GROUP BY ?c { ?c ex:member ?x } [ ?n := COUNT(?x) ] }
+'''
+
+[[case]]
+id = "text-not-finished"
+title = "The last rule stops halfway"
+kind = "refuse"
+follows = ["rdfox:grammar", "classic:rules", "sparql-rl:x7-6-grammar"]
+why = "A bracket is open at the end of the text."
+rdfox = '''
+ex:Person[?x] :- ex:knows[?x, ?y] .
+ex:Person[?y] :- ex:knows[?x, ?y
+'''
+classic = '''
+ex:Person(X) :- knows(X, Y).
+ex:Person(Y) :- knows(X, Y
+'''
+sparql-rl = '''
+RULE { ?x a ex:Person } WHERE { ?x ex:knows ?y }
+RULE { ?y a ex:Person } WHERE { ?x ex:knows ?y
+'''
+
+[[case]]
+id = "text-with-everything"
+title = "One text with every part of the notation that the cases use"
+kind = "read"
+follows = ["rdfox:grammar", "classic:rules", "sparql-rl:x7-6-grammar"]
+why = "Each rule follows the grammar. Here nobody asks what follows from them."
+rdfox = '''
+ex:Person[ex:anna] .
+[ex:anna, ex:age, 30] .
+ex:adult[?x, true], [?x, ex:label, ?l] ex:labels :-
+    ex:Person[?x], [?x, ex:age, ?n], FILTER(?n >= 18 && ?n < 150), BIND(CONCAT("adult ", STR(?x)) AS ?l) .
+ex:Alone[?x] :- ex:Person[?x], NOT EXISTS ?y, ?g IN (ex:knows[?x, ?y], ex:knows[?y, ?x] ?g) .
+ex:friends[?x, ?n] :- AGGREGATE(ex:knows[?x, ?y], ex:Person[?y] ON ?x BIND COUNT(DISTINCT ?y) AS ?n) .
+ex:key[?x, ?k] :- ex:Person[?x], NOT ex:Alone[?x], SKOLEM("key", ?x, ?k) .
+'''
+classic = '''
+% A remark goes to the end of its line.
+ex:Person(anna).
+age(anna, 30).
+adult(X, true) :- ex:Person(X), age(X, N), N >= 18, N < 150.
+trip(X, Y, "by bus") :- road(X, Y), X != Y.
+quad(X, knows, Y, now) :- triple(X, knows, Y), not blocks(Y, X).
+later(X, M) :- age(X, N), M = (N + 1) * 2.
+alarm :- trip(_, _, "by bus").
+'''
+sparql-rl = '''
+DATA { ex:anna a ex:Person ; ex:age 30 }
+RULE { ?x ex:adult true ; ex:label ?l } WHERE { ?x a ex:Person ; ex:age ?n FILTER(?n >= 18 && ?n < 150) SET(?l := CONCAT("adult ", STR(?x))) }
+RULE { ?x a ex:Alone } WHERE { ?x a ex:Person NOT { ?x ex:knows ?y . ?y ex:knows ?x } }
+RULE { ?x ex:friends ?n } WHERE { GROUP BY ?x { ?x ex:knows ?y } [ ?n := COUNT(DISTINCT ?y) ] }
+RULE { [] ex:key-of ?x } WHERE { ?x a ex:Person }
+'''

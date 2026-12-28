@@ -1,0 +1,1 @@
+<http://example.org/state>[?x, <http://example.org/open>] :- <http://example.org/Door>[?x], NOT <http://example.org/state>[?x, <http://example.org/shut>] .

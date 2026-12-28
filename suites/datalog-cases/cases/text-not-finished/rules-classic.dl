@@ -1,0 +1,4 @@
+% The last rule stops halfway.
+% https://ekgf.org/datalog-conformance/classic/#rules
+<http://example.org/Person>(X) :- knows(X, Y).
+<http://example.org/Person>(Y) :- knows(X, Y

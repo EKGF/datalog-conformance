@@ -1,0 +1,4 @@
+<http://example.org/mark>[?x, <http://example.org/short>] :- <http://example.org/knows>[?x, ?y] .
+[?x, <http://example.org/mark>, <http://example.org/long>] :- [?x, <http://example.org/knows>, ?y] .
+<http://example.org/mark>[?x, <http://example.org/short-class>] :- <http://example.org/Person>[?x] .
+<http://example.org/mark>[?x, <http://example.org/long-class>] :- [?x, <http://www.w3.org/1999/02/22-rdf-syntax-ns#type>, <http://example.org/Person>] .
