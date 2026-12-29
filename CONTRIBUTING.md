@@ -47,6 +47,7 @@ A case in `sources/datalog-cases` has:
 
 - Work out the facts by hand first, and write down `why`. Then run the evaluator. If it disagrees, find out which of the two is wrong.
 - A case says what is right by a description that everybody can read, and never what a product does. If the text leaves a choice, don't make a case of it.
+- The text decides whether there is a case, never what a product can do. So never leave out a case because a product fails it, also if that product is ours.
 - For the notation of RDFox, use only its public documentation. Write your own examples: never copy text or examples from it, and never run the
   product to get an answer.
 - The evaluator stays simple. It takes nothing from a product.

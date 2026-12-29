@@ -54,6 +54,10 @@ that say so, for each notation.
 Some ideas for cases come from the tests of two products, `inference-engine` and `datalog-structural-model`, which are ours. `origin` names the
 test. The answers were worked out again.
 
+The choice of the cases never comes from a product either: **the text decides whether there is a case, never what a product can do.** If the
+text settles an answer, a case belongs here, also if no product that we know passes it. A product that fails it can say so in its list of
+known failures, with the reason. If the text leaves the answer open, there is no case, also if all products agree.
+
 ## Are they right?
 
 `scripts/check_cases.py` finds each answer a second time, with the small evaluator in `scripts/small_datalog`. It tries every fact for every
