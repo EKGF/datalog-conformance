@@ -75,4 +75,6 @@ the public documentation, and were not compared with the product.
 
 ## Licence
 
-[MIT](https://github.com/EKGF/datalog-conformance/blob/main/LICENSE).
+- **The code and our own cases:** [MIT](https://github.com/EKGF/datalog-conformance/blob/main/LICENSE).
+- **The texts: this page, `CONTRIBUTING.md` and the pages in `docs/`:** [CC BY-SA 4.0](https://github.com/EKGF/datalog-conformance/blob/main/LICENSE-CC-BY-SA-4.0.txt). The examples of code in them are MIT too, so
+  you can copy them into your product.

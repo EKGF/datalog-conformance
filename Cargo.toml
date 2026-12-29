@@ -4,13 +4,14 @@ description = "Conformance suite for Datalog: which facts follow, asked in sever
 version = "0.0.0"
 edition = "2024"
 rust-version = "1.99.1"
-license = "MIT"
+# Code and data are MIT (LICENSE), and the texts are CC BY-SA 4.0 (LICENSE-CC-BY-SA-4.0.txt). See README.md.
+license = "MIT AND CC-BY-SA-4.0"
 repository = "https://github.com/EKGF/datalog-conformance"
 homepage = "https://ekgf.org/datalog-conformance/"
 readme = "README.md"
 keywords = ["datalog", "rdf", "conformance", "rules", "reasoning"]
 categories = ["development-tools::testing"]
-include = ["/src/**", "/suites/**", "/tests/**", "/docs/**", "/build.rs", "/Cargo.toml", "/Cargo.lock", "/LICENSE", "/README.md"]
+include = ["/src/**", "/suites/**", "/tests/**", "/docs/**", "/build.rs", "/Cargo.toml", "/Cargo.lock", "/LICENSE", "/LICENSE-CC-BY-SA-4.0.txt", "/README.md"]
 # The release gate. It is closed: nothing can be released or published.
 # `publish = ["crates-io"]` opens it. See CONTRIBUTING.md.
 publish = false
