@@ -1,7 +1,7 @@
 [package]
 name = "datalog-conformance"
 description = "Conformance suite for Datalog: which facts follow, asked in several ways of writing rules over RDF"
-version = "0.0.1"
+version = "0.0.2"
 edition = "2024"
 rust-version = "1.99.1"
 # Code and data are MIT (LICENSE), and the texts are CC BY-SA 4.0 (LICENSE-CC-BY-SA-4.0.txt). See README.md.
