@@ -201,7 +201,7 @@ dependencies = [
 
 [[package]]
 name = "datalog-conformance"
-version = "0.0.2"
+version = "0.0.3"
 dependencies = [
  "conformance-core",
  "tokio",
