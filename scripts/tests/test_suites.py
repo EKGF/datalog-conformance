@@ -31,7 +31,7 @@ class Suite(unittest.TestCase):
         cls.checks = [check for case in cls.index['cases'] for check in case['checks']]
 
     def test_the_numbers(self):
-        self.assertEqual((len(self.index['cases']), len(self.checks)), (66, 178))
+        self.assertEqual((len(self.index['cases']), len(self.checks)), (67, 180))
 
     def test_every_file_is_named_and_has_its_checksum(self):
         named = {document['path']: document['sha256'] for case in self.index['cases'] for document in case['documents']}

@@ -73,7 +73,7 @@ async fn the_suite_is_whole() {
     let suite = DatalogSuite::datalog_cases().unwrap();
     suite.suite().verify().await.unwrap();
     let index = suite.suite().index();
-    assert_eq!(index.cases.len(), 66);
+    assert_eq!(index.cases.len(), 67);
     let path = Path::new(env!("CARGO_MANIFEST_DIR"))
         .join("suites/datalog-cases/index.json");
     let text = std::fs::read_to_string(path).unwrap();
@@ -83,7 +83,7 @@ async fn the_suite_is_whole() {
 #[tokio::test(flavor = "multi_thread")]
 async fn each_notation_has_its_checks() {
     has(Notation::Rdfox, &[
-        ("derive", 46),
+        ("derive", 47),
         ("derive-fails", 8),
         ("read", 1),
         ("refuse", 1),
@@ -97,7 +97,7 @@ async fn each_notation_has_its_checks() {
     ])
     .await;
     has(Notation::SparqlRl, &[
-        ("derive", 44),
+        ("derive", 45),
         ("derive-fails", 8),
         ("read", 1),
         ("refuse", 1),
@@ -108,27 +108,27 @@ async fn each_notation_has_its_checks() {
 #[tokio::test(flavor = "multi_thread")]
 async fn each_level_has_its_checks() {
     has(Level::Nonrecursive, &[
-        ("derive", 20),
+        ("derive", 22),
         ("derive-fails", 3),
         ("not-member", 3),
     ])
     .await;
     has(Level::Positive, &[
-        ("derive", 26),
+        ("derive", 28),
         ("derive-fails", 3),
         ("member", 3),
         ("not-member", 3),
     ])
     .await;
     has(Level::Stratified, &[
-        ("derive", 43),
+        ("derive", 45),
         ("derive-fails", 16),
         ("member", 6),
         ("not-member", 6),
     ])
     .await;
     has(Level::StratifiedAggregates, &[
-        ("derive", 59),
+        ("derive", 61),
         ("derive-fails", 20),
         ("not-member", 5),
     ])

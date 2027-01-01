@@ -1,0 +1,7 @@
+# A rule without a condition always holds.
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x3-8-data-blocks
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x7-6-grammar
+# https://www.w3.org/TR/2026/WD-sparql12-rl-20261222/#x6-5-evaluation-of-a-rule
+PREFIX ex: <http://example.org/>
+RULE { ex:shop ex:state ex:open } WHERE { }
+RULE { ?x a ex:Welcome } WHERE { ?x a ex:Person . ex:shop ex:state ex:open }

@@ -5299,6 +5299,90 @@
       ]
     },
     {
+      "id": "rule-without-a-body",
+      "name": "rule-without-a-body",
+      "iri": null,
+      "title": "A rule without a condition always holds",
+      "origin": "own",
+      "documents": [
+        {
+          "name": "data",
+          "path": "cases/rule-without-a-body/data.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "43b52f806ddd8d04746505d4845faf86f259ab0f13d04e42fdaec30a72ec7af8",
+          "derived_from": null
+        },
+        {
+          "name": "rules-rdfox",
+          "path": "cases/rule-without-a-body/rules-rdfox.dlog",
+          "media_type": "application/x.datalog",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "d5f90a2cb15df1694a138ed6a56811d8c0d154d7021dedb328aae50c05d12a67",
+          "derived_from": null
+        },
+        {
+          "name": "rules-sparql-rl",
+          "path": "cases/rule-without-a-body/rules-sparql-rl.srl",
+          "media_type": "application/sparql-rl",
+          "base": "http://example.org/",
+          "declared_encoding": null,
+          "sha256": "8b6e8fd3a93d4c5f041ce323d1bf93df90a64e2e8a7999a7608fcc4e717277cc",
+          "derived_from": null
+        },
+        {
+          "name": "facts",
+          "path": "cases/rule-without-a-body/facts.nq",
+          "media_type": "application/n-quads",
+          "base": null,
+          "declared_encoding": null,
+          "sha256": "7c95c0aaa25dd9096f6d3ef60306aa9dd874ceaf16a4a76b6a22e1858dda0ea7",
+          "derived_from": null
+        }
+      ],
+      "imports": [],
+      "checks": [
+        {
+          "id": "rule-without-a-body/rdfox",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-rdfox",
+          "facts": "facts",
+          "profiles": [
+            "compat-rdfox-7.7-datalog",
+            "datalog-nonrecursive",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        },
+        {
+          "id": "rule-without-a-body/sparql-rl",
+          "kind": "derive",
+          "data": "data",
+          "rules": "rules-sparql-rl",
+          "facts": "facts",
+          "profiles": [
+            "sparql12-rl",
+            "datalog-nonrecursive",
+            "datalog-positive",
+            "datalog-stratified",
+            "datalog-stratified-aggregates"
+          ],
+          "semantics": [],
+          "recognized_datatypes": null,
+          "errata": [],
+          "corrected": null
+        }
+      ]
+    },
+    {
       "id": "skolem-new-node",
       "name": "skolem-new-node",
       "iri": null,
