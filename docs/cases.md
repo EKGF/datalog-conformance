@@ -7,11 +7,11 @@ description: What the suite datalog-cases asks, where its answers come from, and
 
 # The cases
 
-The suite `datalog-cases` has 66 small cases with 178 checks. This is a first version, not a complete test of Datalog.
+The suite `datalog-cases` has 67 small cases with 180 checks. This is a first version, not a complete test of Datalog.
 
 | Name starts with | Cases | What it asks |
 | --- | --- | --- |
-| `rule-` | 5 | Do atoms match and join as they should? |
+| `rule-` | 6 | Do atoms match and join as they should? |
 | `recursion-` | 2 | Do rules run until nothing is new? |
 | `negation-` | 12 | NOT, and the layers that it needs |
 | `aggregate-` | 10 | Count, sum, least and greatest for each group, and groups with an error or without a key |

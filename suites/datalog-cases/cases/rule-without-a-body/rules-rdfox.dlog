@@ -1,0 +1,2 @@
+<http://example.org/state>[<http://example.org/shop>, <http://example.org/open>] :- .
+<http://example.org/Welcome>[?x] :- <http://example.org/Person>[?x], <http://example.org/state>[<http://example.org/shop>, <http://example.org/open>] .

@@ -137,6 +137,28 @@ ex:cas ex:has ex:card .
 '''
 
 [[case]]
+id = "rule-without-a-body"
+title = "A rule without a condition always holds"
+level = "nonrecursive"
+follows = ["rdfox:the-rule-language-of-rdfox", "rdfox:grammar", "sparql-rl:x3-8-data-blocks", "sparql-rl:x7-6-grammar", "sparql-rl:x6-5-evaluation-of-a-rule"]
+why = "No part of the body can fail, and the conclusion has no variable. So the shop is open, whatever the data says, and the second rule uses that. The classic notation has no rule like this: after `:-` there is at least one part."
+data = '''
+ex:anna a ex:Person .
+'''
+rdfox = '''
+ex:state[ex:shop, ex:open] :- .
+ex:Welcome[?x] :- ex:Person[?x], ex:state[ex:shop, ex:open] .
+'''
+sparql-rl = '''
+RULE { ex:shop ex:state ex:open } WHERE { }
+RULE { ?x a ex:Welcome } WHERE { ?x a ex:Person . ex:shop ex:state ex:open }
+'''
+facts = '''
+ex:shop ex:state ex:open .
+ex:anna a ex:Welcome .
+'''
+
+[[case]]
 id = "recursion-path"
 title = "All places that can be reached, on a map with a circle"
 level = "positive"

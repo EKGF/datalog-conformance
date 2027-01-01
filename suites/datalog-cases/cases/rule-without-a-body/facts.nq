@@ -1,0 +1,2 @@
+<http://example.org/anna> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://example.org/Welcome> .
+<http://example.org/shop> <http://example.org/state> <http://example.org/open> .
